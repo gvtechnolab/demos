@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="gu" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SitaramTransports — Gvtechnolab | લાઈવ વેબ અને મોબાઈલ ડેમો</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              700: '#1e3a5f',
+              800: '#102a43',
+              900: '#0b1d30',
+              950: '#06121f'
+            },
+            saffron: {
+              50: '#fff8eb',
+              100: '#ffebc6',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c'
+            }
+          },
+          fontFamily: {
+            gu: ['"Noto Sans Gujarati"', '"Nirmala UI"', '"Shruti"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Noto Sans Gujarati -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Gujarati', 'Nirmala UI', 'Shruti', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Smooth scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.5);
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: rgba(71, 85, 105, 0.8);
+    }
+
+    /* Drawer & modal transitions */
+    .fade-in {
+      animation: fadeIn 0.18s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- ======================= TOP HEADER ======================= -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+
+        <!-- Branding: Gvtechnolab on top of SitaramTransports logo -->
+        <div class="flex items-center gap-3">
+          <div class="flex flex-col items-start">
+            <!-- Top Gvtechnolab badge -->
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 mb-1 rounded-md bg-navy-800 dark:bg-saffron-600 text-white text-[10px] font-bold tracking-wide shadow-sm">
+              <svg class="w-3 h-3 text-saffron-400 dark:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <path d="M9 9h6v6H9z"/>
+              </svg>
+              <span>Gvtechnolab • SaaS Demo</span>
+            </div>
+
+            <!-- SitaramTransports Logo & Title -->
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-navy-800 to-blue-700 dark:from-saffron-500 dark:to-orange-700 flex items-center justify-center text-white shadow-md shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                  <path d="M15 18H9"/>
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                  <circle cx="17" cy="18" r="2"/>
+                  <circle cx="7" cy="18" r="2"/>
+                </svg>
+              </div>
+              <div>
+                <h1 class="text-base sm:text-lg font-extrabold leading-tight text-navy-900 dark:text-white">
+                  SitaramTransports
+                </h1>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
+                  ઓનલાઈન ટ્રાન્સપોર્ટ મેનેજમેન્ટ • વેબ &amp; મોબાઈલ
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Controls: Action Buttons + Dark/Light Mode Toggle -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            onclick="openDieselModal()"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60 dark:hover:bg-amber-900/50 transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span>+ ડીઝલ એન્ટ્રી</span>
+          </button>
+          <button
+            onclick="openTripModal()"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-navy-800 to-blue-700 hover:from-navy-900 hover:to-blue-800 dark:from-saffron-500 dark:to-orange-600 dark:hover:from-saffron-600 dark:hover:to-orange-700 shadow-sm transition cursor-pointer flex items-center gap-1.5"
+          >
+            <span>+ નવી ટ્રીપ ઉમેરો</span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button
+            id="themeToggleBtn"
+            onclick="toggleTheme()"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer"
+            title="લાઈટ / ડાર્ક મોડ બદલો"
+            aria-label="થીમ બદલો"
+          >
+            <svg id="iconSun" class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="iconMoon" class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="મુખ્ય મેનુ">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          ડેશબોર્ડ
+        </button>
+        <button data-tab="trips" onclick="switchTab('trips')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          ટ્રીપ ગ્રુપ
+        </button>
+        <button data-tab="diesel" onclick="switchTab('diesel')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          ડીઝલ ખર્ચ
+        </button>
+        <button data-tab="parties" onclick="switchTab('parties')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          પાર્ટી ખાતાવહી
+        </button>
+        <button data-tab="trucks" onclick="switchTab('trucks')" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer">
+          ટ્રક યાદી
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======================= MAIN WORKSPACE ======================= -->
+  <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- ======== TAB 1: DASHBOARD ======== -->
+    <section id="tab-dashboard" class="tab-panel space-y-6 fade-in">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4" id="kpiGrid"></div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Truck-wise Income vs Expense vs Profit Bar Chart -->
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-navy-900 dark:text-white">ટ્રક મુજબ આવક vs ખર્ચ અને નફો</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">બધા સક્રિય ટ્રીપ ગ્રુપના આધારે લાઈવ ગણતરી</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-semibold">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span>આવક</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-saffron-500 inline-block"></span>ખર્ચ</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block"></span>નફો</span>
+            </div>
+          </div>
+          <div id="truckChartContainer" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- Expense Breakdown SVG Chart -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm flex flex-col">
+          <h2 class="text-sm sm:text-base font-extrabold text-navy-900 dark:text-white">ખર્ચનું વિભાજન</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">ડીઝલ, ટ્રીપ (Local/Line/General) અને પાર્ટી ખર્ચ</p>
+          <div id="expenseBreakdownContainer" class="flex-1 flex flex-col justify-center gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Recent Trip Groups Quick View -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy-900 dark:text-white">તાજેતરના ટ્રીપ ગ્રુપ (જાવક + આવક)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">કોઈ પણ લાઈન પર ક્લિક કરીને પૂરી વિગત અને WhatsApp શેર જુઓ</p>
+          </div>
+          <button onclick="switchTab('trips')" class="text-xs font-bold text-blue-700 dark:text-saffron-400 hover:underline cursor-pointer">
+            બધી ટ્રીપ જુઓ →
+          </button>
+        </div>
+        <div id="recentTripsContainer"></div>
+      </div>
+    </section>
+
+    <!-- ======== TAB 2: TRIP GROUPS ======== -->
+    <section id="tab-trips" class="tab-panel hidden space-y-4 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-navy-900 dark:text-white">ટ્રીપ ગ્રુપ (trip_group)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">જાવક (Dispatch) + આવક (Return) નું જોડાણ અને ઓટો નફો/નુકસાન</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full md:w-auto">
+            <input
+              id="tripSearch"
+              type="text"
+              oninput="renderTripGroups()"
+              placeholder="LR નં., રૂટ અથવા પાર્ટી શોધો..."
+              class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+            <select
+              id="tripTruckFilter"
+              onchange="renderTripGroups()"
+              class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            >
+              <option value="">બધી ટ્રકો</option>
+            </select>
+            <select
+              id="tripProfitFilter"
+              onchange="renderTripGroups()"
+              class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            >
+              <option value="">બધા પરિણામ</option>
+              <option value="profit">માત્ર નફાવાળી</option>
+              <option value="loss">માત્ર નુકસાનવાળી</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="tripGroupsContainer"></div>
+    </section>
+
+    <!-- ======== TAB 3: DIESEL EXPENSE ======== -->
+    <section id="tab-diesel" class="tab-panel hidden space-y-4 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-navy-900 dark:text-white">ડીઝલ ખર્ચ (diesel_expense)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">ટ્રક, પંપ પાર્ટી અને Cash / Credit મુજબ ડીઝલ એન્ટ્રી</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select
+            id="dieselPayFilter"
+            onchange="renderDiesel()"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+          >
+            <option value="">બધા પેમેન્ટ</option>
+            <option value="Cash">રોકડ (Cash)</option>
+            <option value="Credit">ઉધાર (Credit)</option>
+          </select>
+          <button onclick="openDieselModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-saffron-600 hover:bg-saffron-700 transition cursor-pointer">
+            + ડીઝલ ઉમેરો
+          </button>
+        </div>
+      </div>
+      <div id="dieselContainer"></div>
+    </section>
+
+    <!-- ======== TAB 4: PARTY ACCOUNTS ======== -->
+    <section id="tab-parties" class="tab-panel hidden space-y-4 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-navy-900 dark:text-white">પાર્ટી ખાતાવહી (party &amp; party_account)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">આવક (1), પાનો (2), ડીઝલ (3) અને જાવક (4) પાર્ટીની જમા/ઉધાર વિગત</p>
+        </div>
+        <select
+          id="partyTypeFilter"
+          onchange="renderParties()"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+        >
+          <option value="">બધા પ્રકારની પાર્ટી</option>
+          <option value="1">1 - આવક (Avak)</option>
+          <option value="2">2 - પાનો (Pano)</option>
+          <option value="3">3 - ડીઝલ (Diesel)</option>
+          <option value="4">4 - જાવક (Javak)</option>
+        </select>
+      </div>
+      <div id="partiesContainer"></div>
+    </section>
+
+    <!-- ======== TAB 5: TRUCKS ======== -->
+    <section id="tab-trucks" class="tab-panel hidden space-y-4 fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <h2 class="text-base sm:text-lg font-extrabold text-navy-900 dark:text-white">ટ્રક યાદી અને કામગીરી (truck)</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">દરેક ટ્રકની સક્રિય સ્થિતિ, કુલ ટ્રીપ, આવક, ડીઝલ અને ચોખ્ખો નફો</p>
+      </div>
+      <div id="trucksContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-[1440px] mx-auto px-3 sm:px-6 py-6 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 mt-8">
+    <p>
+      <strong class="text-navy-800 dark:text-saffron-400">Gvtechnolab</strong> દ્વારા તૈયાર કરેલ લાઈવ ડેમો —
+      <strong>SitaramTransports</strong> (`sitaram_transport` MySQL સ્કીમા આધારિત).
+    </p>
+  </footer>
+
+  <!-- ======================= TRIP DETAIL SLIDE-OVER DRAWER ======================= -->
+  <div id="tripDetailDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-[2px]" onclick="closeTripDetail()"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-xl bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
+      <div class="px-5 py-4 bg-navy-800 dark:bg-slate-950 text-white flex items-center justify-between border-b border-navy-700 dark:border-slate-800">
+        <div>
+          <h3 id="drawerTitle" class="text-base font-extrabold">ટ્રીપ વિગત</h3>
+          <p id="drawerSubtitle" class="text-xs text-slate-300"></p>
+        </div>
+        <button onclick="closeTripDetail()" class="p-1.5 rounded-lg hover:bg-white/10 text-xl leading-none cursor-pointer">×</button>
+      </div>
+      <div id="drawerBody" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-wrap gap-2 justify-between items-center">
+        <a
+          id="drawerWhatsappLink"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold text-center transition"
+        >
+          WhatsApp પર શેર કરો
+        </a>
+        <button onclick="closeTripDetail()" class="py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold cursor-pointer">
+          બંધ કરો
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ======================= ADD TRIP GROUP MODAL ======================= -->
+  <div id="addTripModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-[2px]">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <div class="px-5 py-4 bg-navy-800 dark:bg-slate-950 text-white flex items-center justify-between sticky top-0">
+        <h3 class="text-base font-extrabold">+ નવી ટ્રીપ ગ્રુપ ઉમેરો</h3>
+        <button onclick="closeTripModal()" class="text-xl leading-none hover:text-saffron-400 cursor-pointer">×</button>
+      </div>
+      <form id="addTripForm" class="p-5 space-y-4 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">ટ્રીપ તારીખ</label>
+            <input id="f_trip_date" type="date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">ટ્રક પસંદ કરો</label>
+            <select id="f_truck_id" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+          </div>
+        </div>
+
+        <!-- Dispatch (Javak) -->
+        <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 space-y-3">
+          <h4 class="font-extrabold text-blue-900 dark:text-blue-300">જાવક ટ્રીપ (Dispatch / type=1)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <input id="f_d_from" type="text" required placeholder="ક્યાંથી (From)" value="ભાવનગર" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <input id="f_d_to" type="text" required placeholder="ક્યાં સુધી (To)" value="અમદાવાદ" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <input id="f_d_lr" type="text" required placeholder="LR નંબર" value="LR-2026-109" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <input id="f_d_amount" type="number" min="0" required placeholder="ભાડું (₹)" value="24000" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="f_d_party" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+            <input id="f_d_site" type="text" placeholder="સાઈટ / માલ વિગત (ગુજરાતી અથવા English)" value="સિરામિક ટાઈલ્સ (18 ટન)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+        </div>
+
+        <!-- Return (Aavak) -->
+        <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/50 space-y-3">
+          <h4 class="font-extrabold text-emerald-900 dark:text-emerald-300">આવક ટ્રીપ (Return / type=2)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <input id="f_r_from" type="text" placeholder="ક્યાંથી (From)" value="અમદાવાદ" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <input id="f_r_to" type="text" placeholder="ક્યાં સુધી (To)" value="ભાવનગર" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <input id="f_r_lr" type="text" placeholder="LR નંબર" value="LR-2026-110" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <input id="f_r_amount" type="number" min="0" placeholder="ભાડું (₹)" value="19500" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <select id="f_r_party" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+        </div>
+
+        <!-- Expenses Quick Input -->
+        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 space-y-3">
+          <h4 class="font-extrabold text-amber-900 dark:text-amber-300">ખર્ચ (ડીઝલ + ટ્રીપ + પાર્ટી ખર્ચ)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">ડીઝલ લિટર</label>
+              <input id="f_diesel_liters" type="number" step="0.1" min="0" value="140" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">ડીઝલ ભાવ/લિ.</label>
+              <input id="f_diesel_rate" type="number" step="0.1" min="0" value="91.5" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">ટ્રીપ ખર્ચ (₹)</label>
+              <input id="f_trip_exp" type="number" min="0" value="3500" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1">ડ્રાઈવરનું નામ</label>
+              <input id="f_driver" type="text" placeholder="દા.ત. રમેશભાઈ" value="મહેશભાઈ પરમાર" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeTripModal()" class="px-4 py-2 rounded-xl font-bold bg-slate-100 dark:bg-slate-800 cursor-pointer">રદ કરો</button>
+          <button type="submit" class="px-5 py-2 rounded-xl font-bold text-white bg-navy-800 hover:bg-navy-900 dark:bg-saffron-600 dark:hover:bg-saffron-700 cursor-pointer">
+            સેવ કરો અને ડેશબોર્ડ અપડેટ કરો
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================= ADD DIESEL MODAL ======================= -->
+  <div id="addDieselModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-saffron-600 text-white flex items-center justify-between">
+        <h3 class="text-base font-extrabold">+ નવી ડીઝલ એન્ટ્રી</h3>
+        <button onclick="closeDieselModal()" class="text-xl leading-none cursor-pointer">×</button>
+      </div>
+      <form id="addDieselForm" class="p-5 space-y-3 text-xs sm:text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">તારીખ</label>
+            <input id="d_date" type="date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">પેમેન્ટ પ્રકાર</label>
+            <select id="d_pay_type" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="Cash">રોકડ (Cash)</option>
+              <option value="Credit">ઉધાર (Credit)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">ટ્રક</label>
+          <select id="d_truck_id" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">ડીઝલ પંપ / પાર્ટી</label>
+          <select id="d_party_id" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">લિટર</label>
+            <input id="d_liters" type="number" step="0.01" min="1" value="100" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">ભાવ (₹/લિ.)</label>
+            <input id="d_rate" type="number" step="0.01" min="1" value="91.50" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeDieselModal()" class="px-4 py-2 rounded-xl font-bold bg-slate-100 dark:bg-slate-800 cursor-pointer">રદ કરો</button>
+          <button type="submit" class="px-5 py-2 rounded-xl font-bold text-white bg-saffron-600 hover:bg-saffron-700 cursor-pointer">એન્ટ્રી ઉમેરો</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-navy-900 text-white text-xs sm:text-sm font-bold shadow-xl border border-saffron-500/40"></div>
+
+  <!-- ======================= JAVASCRIPT STATE & LOGIC ======================= -->
+  <script>
+    // Modeled directly on the user's `sitaram_transport` MySQL schema
+    const db = {
+      trucks: [
+        { id: 1, truck_number: 'GJ-04-AT-4821', status: 1 },
+        { id: 2, truck_number: 'GJ-04-BW-9102', status: 1 },
+        { id: 3, truck_number: 'GJ-01-HT-3315', status: 1 },
+        { id: 4, truck_number: 'GJ-03-BT-7740', status: 0 }
+      ],
+      parties: [
+        { id: 1, name: 'શ્રીનાથ ટ્રેડર્સ (ભાવનગર)', contact_no: '98250 11223', address: 'કુંભારવાડા, ભાવનગર', status: 1, party_type: 4 },
+        { id: 2, name: 'પટેલ સિરામિક્સ (મોરબી)', contact_no: '99099 44556', address: '8-A નેશનલ હાઈવે, મોરબી', status: 1, party_type: 1 },
+        { id: 3, name: 'જય અંબે પેટ્રોલિયમ', contact_no: '98980 77889', address: 'સિહોર રોડ, ભાવનગર', status: 1, party_type: 3 },
+        { id: 4, name: 'સુરત ટેક્સટાઈલ કાર્ગો', contact_no: '97255 33441', address: 'પાંડેસરા, સુરત', status: 1, party_type: 1 },
+        { id: 5, name: 'ગાયત્રી લોજિસ્ટિક્સ (પાનો)', contact_no: '98242 66778', address: 'અસલાલી, અમદાવાદ', status: 1, party_type: 2 },
+        { id: 6, name: 'હરિઓમ સ્ટીલ વર્ક્સ', contact_no: '99780 99001', address: 'જીઆઈડીસી ચિત્રા, ભાવનગર', status: 1, party_type: 4 }
+      ],
+      trips: [
+        { id: 1, type: 1, date: '2026-12-20', from: 'ભાવનગર', to: 'અમદાવાદ', party_id: 1, lr_no: 'LR-2026-101', site: 'MS સ્ટીલ પાઈપ', commission: 1000, weight: 18, rate: 1400, amount: 25200, truck_id: 1 },
+        { id: 2, type: 2, date: '2026-12-21', from: 'અમદાવાદ', to: 'ભાવનગર', party_id: 2, lr_no: 'LR-2026-102', site: 'ગ્રેનાઈટ ટાઈલ્સ', commission: 800, weight: 16, rate: 1200, amount: 19200, truck_id: 1 },
+        { id: 3, type: 1, date: '2026-12-21', from: 'ભાવનગર', to: 'સુરત', party_id: 6, lr_no: 'LR-2026-103', site: 'સ્ક્રેપ / આયર્ન', commission: 1200, weight: 20, rate: 1550, amount: 31000, truck_id: 2 },
+        { id: 4, type: 2, date: '2026-12-22', from: 'સુરત', to: 'રાજકોટ', party_id: 4, lr_no: 'LR-2026-104', site: 'ટેક્સટાઈલ ગાંસડી', commission: 900, weight: 15, rate: 1450, amount: 21750, truck_id: 2 },
+        { id: 5, type: 1, date: '2026-12-23', from: 'ભાવનગર', to: 'ગાંધીધામ', party_id: 1, lr_no: 'LR-2026-105', site: 'મીઠું / કેમિકલ', commission: 1000, weight: 19, rate: 1300, amount: 24700, truck_id: 3 },
+        { id: 6, type: 2, date: '2026-12-24', from: 'ગાંધીધામ', to: 'મુંબઈ', party_id: 2, lr_no: 'LR-2026-106', site: 'કોલસો / પાવડર', commission: 1500, weight: 21, rate: 1600, amount: 33600, truck_id: 3 }
+      ],
+      trip_groups: [
+        { id: 1, trip_date: '2026-12-20', truck_id: 1, dispatch_trip_id: 1, return_trip_id: 2 },
+        { id: 2, trip_date: '2026-12-21', truck_id: 2, dispatch_trip_id: 3, return_trip_id: 4 },
+        { id: 3, trip_date: '2026-12-23', truck_id: 3, dispatch_trip_id: 5, return_trip_id: 6 }
+      ],
+      diesel_expenses: [
+        { id: 1, truck_id: 1, trip_group_id: 1, party_id: 3, payment_type: 'Credit', expense_date: '2026-12-20', liters: 145, rate: 91.5, amount: 13267.5 },
+        { id: 2, truck_id: 2, trip_group_id: 2, party_id: 3, payment_type: 'Credit', expense_date: '2026-12-21', liters: 210, rate: 91.5, amount: 19215 },
+        { id: 3, truck_id: 3, trip_group_id: 3, party_id: 3, payment_type: 'Cash', expense_date: '2026-12-23', liters: 310, rate: 92.0, amount: 28520 }
+      ],
+      trip_expenses: [
+        { id: 1, trip_group_id: 1, type: 'Line', title: 'ટોલ ટેક્સ & બોર્ડર', amount: 2400, driver_name: 'રમેશભાઈ સોલંકી' },
+        { id: 2, trip_group_id: 1, type: 'Local', title: 'લોડિંગ/અનલોડિંગ મજૂરી', amount: 1600, driver_name: 'રમેશભાઈ સોલંકી' },
+        { id: 3, trip_group_id: 2, type: 'Line', title: 'ડ્રાઈવર ભથ્થું અને ટોલ', amount: 4200, driver_name: 'ભરતભાઈ વાઘેલા' },
+        { id: 4, trip_group_id: 3, type: 'General', title: 'પંચર / મેન્ટેનન્સ', amount: 3800, driver_name: 'જગદીશભાઈ પરમાર' }
+      ],
+      party_expenses: [
+        { id: 1, trip_group_id: 1, party_id: 5, weight: 18, rate: 100, amount: 1800, expense_date: '2026-12-20' },
+        { id: 2, trip_group_id: 2, party_id: 5, weight: 20, rate: 110, amount: 2200, expense_date: '2026-12-21' },
+        { id: 3, trip_group_id: 3, party_id: 5, weight: 19, rate: 120, amount: 2280, expense_date: '2026-12-23' }
+      ],
+      party_accounts: [
+        { id: 1, date: '2026-12-20', party_id: 1, pyment_type: 'credit', amount: 25200, payment_type: 'NEFT' },
+        { id: 2, date: '2026-12-21', party_id: 2, pyment_type: 'credit', amount: 19200, payment_type: 'UPI' },
+        { id: 3, date: '2026-12-21', party_id: 3, pyment_type: 'debit', amount: 32482.5, payment_type: 'Credit Bill' },
+        { id: 4, date: '2026-12-22', party_id: 4, pyment_type: 'credit', amount: 15000, payment_type: 'Bank Transfer' },
+        { id: 5, date: '2026-12-23', party_id: 5, pyment_type: 'debit', amount: 6280, payment_type: 'Cash' },
+        { id: 6, date: '2026-12-24', party_id: 6, pyment_type: 'credit', amount: 31000, payment_type: 'RTGS' }
+      ]
+    };
+
+    const PARTY_TYPE_MAP = {
+      1: { label: 'આવક (Avak)', cls: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' },
+      2: { label: 'પાનો (Pano)', cls: 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300' },
+      3: { label: 'ડીઝલ (Diesel)', cls: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300' },
+      4: { label: 'જાવક (Javak)', cls: 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300' }
+    };
+
+    let activeTab = 'dashboard';
+
+    function fmtINR(num) {
+      return '₹' + Math.round(Number(num) || 0).toLocaleString('en-IN');
+    }
+
+    function getTruck(id) {
+      return db.trucks.find(t => t.id === Number(id)) || { truck_number: '-', status: 0 };
+    }
+    function getParty(id) {
+      return db.parties.find(p => p.id === Number(id)) || { name: '-', party_type: 1 };
+    }
+    function getTrip(id) {
+      return db.trips.find(t => t.id === Number(id)) || null;
+    }
+
+    // Compute live financials for each trip_group (mirrors MySQL generated columns profit/loss)
+    function computeGroupStats(group) {
+      const dispatch = getTrip(group.dispatch_trip_id);
+      const ret = getTrip(group.return_trip_id);
+      const income = (dispatch ? Number(dispatch.amount) : 0) + (ret ? Number(ret.amount) : 0);
+
+      const diesels = db.diesel_expenses.filter(d => d.trip_group_id === group.id);
+      const dieselTotal = diesels.reduce((s, d) => s + Number(d.amount), 0);
+      const dieselLiters = diesels.reduce((s, d) => s + Number(d.liters), 0);
+
+      const tExps = db.trip_expenses.filter(e => e.trip_group_id === group.id);
+      const tripExpTotal = tExps.reduce((s, e) => s + Number(e.amount), 0);
+
+      const pExps = db.party_expenses.filter(e => e.trip_group_id === group.id);
+      const partyExpTotal = pExps.reduce((s, e) => s + Number(e.amount), 0);
+
+      const expense = dieselTotal + tripExpTotal + partyExpTotal;
+      const profit = income - expense;
+      return { dispatch, ret, income, expense, profit, dieselTotal, dieselLiters, tripExpTotal, partyExpTotal, diesels, tExps, pExps };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // ================= THEME TOGGLE =================
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      try { localStorage.setItem('st_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    // ================= TAB SWITCHING =================
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isAct = btn.dataset.tab === tab;
+        btn.className = isAct
+          ? 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-navy-800 text-white dark:bg-saffron-600 shadow-sm'
+          : 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+      });
+      renderAll();
+    }
+
+    // ================= RENDER KPIs & CHARTS =================
+    function renderDashboard() {
+      const allStats = db.trip_groups.map(computeGroupStats);
+      const totalIncome = allStats.reduce((s, x) => s + x.income, 0);
+      const totalExpense = allStats.reduce((s, x) => s + x.expense, 0);
+      const netProfit = totalIncome - totalExpense;
+      const activeTrucks = db.trucks.filter(t => t.status === 1).length;
+      const totalDieselLiters = db.diesel_expenses.reduce((s, d) => s + Number(d.liters), 0);
+      const totalDieselAmt = db.diesel_expenses.reduce((s, d) => s + Number(d.amount), 0);
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">કુલ આવક</div>
+          <div class="text-lg sm:text-2xl font-extrabold text-blue-700 dark:text-blue-400 mt-1">${fmtINR(totalIncome)}</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">કુલ ખર્ચ</div>
+          <div class="text-lg sm:text-2xl font-extrabold text-saffron-600 dark:text-saffron-400 mt-1">${fmtINR(totalExpense)}</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">ચોખ્ખો નફો</div>
+          <div class="text-lg sm:text-2xl font-extrabold ${netProfit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600'} mt-1">${fmtINR(netProfit)}</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">સક્રિય ટ્રકો</div>
+          <div class="text-lg sm:text-2xl font-extrabold text-navy-800 dark:text-white mt-1">${activeTrucks} / ${db.trucks.length}</div>
+        </div>
+        <div class="col-span-2 md:col-span-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">કુલ ડીઝલ વપરાશ</div>
+          <div class="text-lg sm:text-xl font-extrabold text-amber-700 dark:text-amber-400 mt-1">${totalDieselLiters.toFixed(0)} લિ.</div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${fmtINR(totalDieselAmt)}</div>
+        </div>
+      `;
+
+      // Truck-wise Bar Chart (SVG)
+      const truckStats = db.trucks.filter(t => t.status === 1).map(t => {
+        const g = db.trip_groups.filter(x => x.truck_id === t.id).map(computeGroupStats);
+        return {
+          truck: t.truck_number,
+          income: g.reduce((s, x) => s + x.income, 0),
+          expense: g.reduce((s, x) => s + x.expense, 0),
+          profit: g.reduce((s, x) => s + x.profit, 0)
+        };
+      });
+      const maxVal = Math.max(10000, ...truckStats.map(x => Math.max(x.income, x.expense, Math.abs(x.profit))));
+
+      document.getElementById('truckChartContainer').innerHTML = `
+        <svg viewBox="0 0 600 220" class="w-full min-w-[440px] h-52">
+          ${[0, 0.25, 0.5, 0.75, 1].map(f => {
+            const y = 180 - f * 150;
+            return `<line x1="55" y1="${y}" x2="585" y2="${y}" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-dasharray="3,3"/>
+                    <text x="50" y="${y + 4}" text-anchor="end" font-size="10" fill="currentColor" class="text-slate-400">${Math.round((maxVal * f)/1000)}k</text>`;
+          }).join('')}
+          ${truckStats.map((ts, i) => {
+            const xBase = 85 + i * (490 / Math.max(1, truckStats.length));
+            const hInc = (ts.income / maxVal) * 150;
+            const hExp = (ts.expense / maxVal) * 150;
+            const hPro = (Math.max(0, ts.profit) / maxVal) * 150;
+            return `
+              <g>
+                <rect x="${xBase}" y="${180 - hInc}" width="24" height="${hInc}" rx="4" fill="#2563eb"></rect>
+                <rect x="${xBase + 28}" y="${180 - hExp}" width="24" height="${hExp}" rx="4" fill="#f97316"></rect>
+                <rect x="${xBase + 56}" y="${180 - hPro}" width="24" height="${hPro}" rx="4" fill="#059669"></rect>
+                <text x="${xBase + 40}" y="198" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" class="text-slate-700 dark:text-slate-300">${ts.truck}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      `;
+
+      // Expense Breakdown Bars
+      const dTot = db.diesel_expenses.reduce((s, d) => s + Number(d.amount), 0);
+      const tTot = db.trip_expenses.reduce((s, e) => s + Number(e.amount), 0);
+      const pTot = db.party_expenses.reduce((s, e) => s + Number(e.amount), 0);
+      const grand = Math.max(1, dTot + tTot + pTot);
+      const items = [
+        { label: 'ડીઝલ ખર્ચ (Diesel)', amt: dTot, color: 'bg-saffron-500' },
+        { label: 'ટ્રીપ ખર્ચ (Local/Line/General)', amt: tTot, color: 'bg-blue-600' },
+        { label: 'પાર્ટી ખર્ચ (Party Exp.)', amt: pTot, color: 'bg-purple-600' }
+      ];
+
+      document.getElementById('expenseBreakdownContainer').innerHTML = items.map(it => {
+        const pct = Math.round((it.amt / grand) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span>${it.label}</span>
+              <span>${fmtINR(it.amt)} (${pct}%)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full ${it.color}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Recent Trips (top 4)
+      document.getElementById('recentTripsContainer').innerHTML = buildTripGroupsMarkup(db.trip_groups.slice(0, 4));
+    }
+
+    // ================= RESPONSIVE TABLE -> MOBILE CARDS BUILDER =================
+    function buildTripGroupsMarkup(groups) {
+      if (!groups.length) {
+        return `<div class="p-8 text-center text-sm text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">કોઈ ટ્રીપ ગ્રુપ મળ્યું નથી.</div>`;
+      }
+
+      const desktopTable = `
+        <div class="hidden md:block overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <th class="py-3 px-4 font-bold">તારીખ / ID</th>
+                <th class="py-3 px-4 font-bold">ટ્રક નંબર</th>
+                <th class="py-3 px-4 font-bold">જાવક (Dispatch)</th>
+                <th class="py-3 px-4 font-bold">આવક (Return)</th>
+                <th class="py-3 px-4 font-bold text-right">કુલ આવક</th>
+                <th class="py-3 px-4 font-bold text-right">કુલ ખર્ચ</th>
+                <th class="py-3 px-4 font-bold text-right">નફો / નુકસાન</th>
+                <th class="py-3 px-4 font-bold text-center">વિગત</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${groups.map(g => {
+                const st = computeGroupStats(g);
+                const tr = getTruck(g.truck_id);
+                const isProfit = st.profit >= 0;
+                return `
+                  <tr onclick="openTripDetail(${g.id})" class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition cursor-pointer">
+                    <td class="py-3 px-4">
+                      <div class="font-bold text-navy-900 dark:text-white">${g.trip_date}</div>
+                      <div class="text-[11px] text-slate-500">TG-${100 + g.id}</div>
+                    </td>
+                    <td class="py-3 px-4">
+                      <span class="px-2.5 py-1 rounded-lg bg-navy-50 dark:bg-slate-800 text-navy-800 dark:text-amber-300 font-bold text-xs border border-navy-100 dark:border-slate-700">${tr.truck_number}</span>
+                    </td>
+                    <td class="py-3 px-4">
+                      ${st.dispatch ? `<div class="font-semibold">${st.dispatch.from} → ${st.dispatch.to}</div><div class="text-[11px] text-slate-500">${st.dispatch.lr_no}</div>` : '-'}
+                    </td>
+                    <td class="py-3 px-4">
+                      ${st.ret ? `<div class="font-semibold">${st.ret.from} → ${st.ret.to}</div><div class="text-[11px] text-slate-500">${st.ret.lr_no}</div>` : '-'}
+                    </td>
+                    <td class="py-3 px-4 text-right font-bold text-blue-700 dark:text-blue-400">${fmtINR(st.income)}</td>
+                    <td class="py-3 px-4 text-right font-bold text-saffron-600 dark:text-saffron-400">${fmtINR(st.expense)}</td>
+                    <td class="py-3 px-4 text-right">
+                      <span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${isProfit ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300' : 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300'}">
+                        ${isProfit ? '+' : ''}${fmtINR(st.profit)}
+                      </span>
+                    </td>
+                    <td class="py-3 px-4 text-center">
+                      <button class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-navy-800 hover:text-white text-xs font-bold transition">જુઓ</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const mobileCards = `
+        <div class="grid grid-cols-1 gap-3 md:hidden">
+          ${groups.map(g => {
+            const st = computeGroupStats(g);
+            const tr = getTruck(g.truck_id);
+            const isProfit = st.profit >= 0;
+            return `
+              <article onclick="openTripDetail(${g.id})" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3 cursor-pointer active:scale-[0.99] transition">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-navy-50 dark:bg-slate-800 text-navy-800 dark:text-amber-300 font-extrabold text-xs border border-navy-100 dark:border-slate-700">${tr.truck_number}</span>
+                  <span class="text-xs font-semibold text-slate-500">${g.trip_date} • TG-${100 + g.id}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div class="p-2 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/40">
+                    <div class="text-[10px] font-bold text-blue-700 dark:text-blue-400">જાવક</div>
+                    <div class="font-bold mt-0.5">${st.dispatch ? `${st.dispatch.from} → ${st.dispatch.to}` : '-'}</div>
+                    <div class="text-[10px] text-slate-500">${st.dispatch ? st.dispatch.lr_no : ''}</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40">
+                    <div class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">આવક</div>
+                    <div class="font-bold mt-0.5">${st.ret ? `${st.ret.from} → ${st.ret.to}` : '-'}</div>
+                    <div class="text-[10px] text-slate-500">${st.ret ? st.ret.lr_no : ''}</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
+                  <div><span class="text-slate-500">આવક:</span> <strong class="text-blue-700 dark:text-blue-400">${fmtINR(st.income)}</strong></div>
+                  <div><span class="text-slate-500">ખર્ચ:</span> <strong class="text-saffron-600 dark:text-saffron-400">${fmtINR(st.expense)}</strong></div>
+                  <span class="px-2 py-0.5 rounded-full font-extrabold ${isProfit ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300' : 'bg-red-100 text-red-800 dark:bg-red-950/70 dark:text-red-300'}">
+                    ${isProfit ? '+' : ''}${fmtINR(st.profit)}
+                  </span>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      return desktopTable + mobileCards;
+    }
+
+    function renderTripGroups() {
+      const q = (document.getElementById('tripSearch').value || '').toLowerCase();
+      const truckF = document.getElementById('tripTruckFilter').value;
+      const profitF = document.getElementById('tripProfitFilter').value;
+
+      const filtered = db.trip_groups.filter(g => {
+        const st = computeGroupStats(g);
+        const tr = getTruck(g.truck_id);
+        if (truckF && String(g.truck_id) !== truckF) return false;
+        if (profitF === 'profit' && st.profit < 0) return false;
+        if (profitF === 'loss' && st.profit >= 0) return false;
+        if (q) {
+          const hay = [
+            tr.truck_number,
+            st.dispatch?.from, st.dispatch?.to, st.dispatch?.lr_no,
+            st.ret?.from, st.ret?.to, st.ret?.lr_no,
+            getParty(st.dispatch?.party_id).name,
+            getParty(st.ret?.party_id).name
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('tripGroupsContainer').innerHTML = buildTripGroupsMarkup(filtered);
+    }
+
+    // ================= DIESEL TAB =================
+    function renderDiesel() {
+      const payF = document.getElementById('dieselPayFilter').value;
+      const rows = db.diesel_expenses.filter(d => !payF || d.payment_type === payF);
+
+      document.getElementById('dieselContainer').innerHTML = `
+        <div class="hidden md:block overflow-x-auto bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+                <th class="py-3 px-4 font-bold">તારીખ</th>
+                <th class="py-3 px-4 font-bold">ટ્રક નંબર</th>
+                <th class="py-3 px-4 font-bold">ડીઝલ પંપ / પાર્ટી</th>
+                <th class="py-3 px-4 font-bold">પેમેન્ટ</th>
+                <th class="py-3 px-4 font-bold text-right">લિટર</th>
+                <th class="py-3 px-4 font-bold text-right">ભાવ</th>
+                <th class="py-3 px-4 font-bold text-right">કુલ રકમ</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              ${rows.map(d => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                  <td class="py-3 px-4 font-semibold">${d.expense_date}</td>
+                  <td class="py-3 px-4 font-bold text-navy-800 dark:text-amber-300">${getTruck(d.truck_id).truck_number}</td>
+                  <td class="py-3 px-4">${getParty(d.party_id).name}</td>
+                  <td class="py-3 px-4">
+                    <span class="px-2 py-0.5 rounded-full text-xs font-bold ${d.payment_type === 'Cash' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'}">${d.payment_type === 'Cash' ? 'રોકડ (Cash)' : 'ઉધાર (Credit)'}</span>
+                  </td>
+                  <td class="py-3 px-4 text-right font-semibold">${Number(d.liters).toFixed(1)} લિ.</td>
+                  <td class="py-3 px-4 text-right">₹${Number(d.rate).toFixed(2)}</td>
+                  <td class="py-3 px-4 text-right font-extrabold text-saffron-600 dark:text-saffron-400">${fmtINR(d.amount)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-1 gap-3 md:hidden">
+          ${rows.map(d => `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex items-center justify-between gap-3">
+              <div>
+                <div class="font-extrabold text-sm text-navy-800 dark:text-amber-300">${getTruck(d.truck_id).truck_number}</div>
+                <div class="text-xs text-slate-500">${getParty(d.party_id).name} • ${d.expense_date}</div>
+                <div class="mt-1 text-xs font-semibold">${Number(d.liters).toFixed(1)} લિ. × ₹${Number(d.rate).toFixed(2)}</div>
+              </div>
+              <div class="text-right">
+                <div class="font-extrabold text-saffron-600 dark:text-saffron-400">${fmtINR(d.amount)}</div>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${d.payment_type === 'Cash' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${d.payment_type}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ================= PARTIES TAB =================
+    function renderParties() {
+      const typeF = document.getElementById('partyTypeFilter').value;
+      const list = db.parties.filter(p => !typeF || String(p.party_type) === typeF);
+
+      document.getElementById('partiesContainer').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${list.map(p => {
+            const acc = db.party_accounts.filter(a => a.party_id === p.id);
+            const credit = acc.filter(a => a.pyment_type === 'credit').reduce((s, a) => s + Number(a.amount), 0);
+            const debit = acc.filter(a => a.pyment_type === 'debit').reduce((s, a) => s + Number(a.amount), 0);
+            const bal = credit - debit;
+            const meta = PARTY_TYPE_MAP[p.party_type] || PARTY_TYPE_MAP[1];
+            return `
+              <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 class="font-extrabold text-sm text-navy-900 dark:text-white">${p.name}</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${p.address}</p>
+                    <p class="text-[11px] text-slate-500">${p.contact_no}</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap ${meta.cls}">${meta.label}</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div><div class="text-[10px] text-slate-500">જમા</div><div class="font-bold text-emerald-600">${fmtINR(credit)}</div></div>
+                  <div><div class="text-[10px] text-slate-500">ઉધાર</div><div class="font-bold text-red-600">${fmtINR(debit)}</div></div>
+                  <div><div class="text-[10px] text-slate-500">બાકી</div><div class="font-extrabold text-navy-800 dark:text-amber-300">${fmtINR(bal)}</div></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // ================= TRUCKS TAB =================
+    function renderTrucks() {
+      document.getElementById('trucksContainer').innerHTML = db.trucks.map(t => {
+        const g = db.trip_groups.filter(x => x.truck_id === t.id).map(computeGroupStats);
+        const inc = g.reduce((s, x) => s + x.income, 0);
+        const exp = g.reduce((s, x) => s + x.expense, 0);
+        const prof = inc - exp;
+        const lit = db.diesel_expenses.filter(d => d.truck_id === t.id).reduce((s, d) => s + Number(d.liters), 0);
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-base text-navy-900 dark:text-white">${t.truck_number}</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${t.status === 1 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}">${t.status === 1 ? 'સક્રિય' : 'નિષ્ક્રિય'}</span>
+            </div>
+            <div class="text-xs space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex justify-between"><span class="text-slate-500">કુલ ટ્રીપ ગ્રુપ</span><span class="font-bold">${g.length}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">કુલ ડીઝલ</span><span class="font-bold">${lit.toFixed(0)} લિ.</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">કુલ આવક</span><span class="font-bold text-blue-700 dark:text-blue-400">${fmtINR(inc)}</span></div>
+              <div class="flex justify-between"><span class="text-slate-500">ચોખ્ખો નફો</span><span class="font-extrabold text-emerald-600 dark:text-emerald-400">${fmtINR(prof)}</span></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================= TRIP DETAIL DRAWER =================
+    function openTripDetail(groupId) {
+      const group = db.trip_groups.find(g => g.id === groupId);
+      if (!group) return;
+      const st = computeGroupStats(group);
+      const tr = getTruck(group.truck_id);
+
+      document.getElementById('drawerTitle').textContent = `ટ્રીપ ગ્રુપ #TG-${100 + group.id} • ${tr.truck_number}`;
+      document.getElementById('drawerSubtitle').textContent = `તારીખ: ${group.trip_date}`;
+
+      const isProfit = st.profit >= 0;
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900">
+            <div class="text-[11px] font-bold text-blue-700 dark:text-blue-300">કુલ આવક</div>
+            <div class="text-base font-extrabold mt-0.5">${fmtINR(st.income)}</div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900">
+            <div class="text-[11px] font-bold text-amber-700 dark:text-amber-300">કુલ ખર્ચ</div>
+            <div class="text-base font-extrabold mt-0.5">${fmtINR(st.expense)}</div>
+          </div>
+          <div class="p-3 rounded-xl ${isProfit ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900' : 'bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-900'} border">
+            <div class="text-[11px] font-bold ${isProfit ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}">${isProfit ? 'નફો' : 'નુકસાન'}</div>
+            <div class="text-base font-extrabold mt-0.5">${fmtINR(Math.abs(st.profit))}</div>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-extrabold text-blue-800 dark:text-blue-300 mb-1">૧. જાવક (Dispatch)</h4>
+            ${st.dispatch ? `
+              <div><strong>રૂટ:</strong> ${st.dispatch.from} → ${st.dispatch.to}</div>
+              <div><strong>LR નં.:</strong> ${st.dispatch.lr_no} • <strong>માલ:</strong> ${st.dispatch.site || '-'}</div>
+              <div><strong>પાર્ટી:</strong> ${getParty(st.dispatch.party_id).name} • <strong>ભાડું:</strong> ${fmtINR(st.dispatch.amount)}</div>
+            ` : '<div>-</div>'}
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300 mb-1">૨. આવક (Return)</h4>
+            ${st.ret ? `
+              <div><strong>રૂટ:</strong> ${st.ret.from} → ${st.ret.to}</div>
+              <div><strong>LR નં.:</strong> ${st.ret.lr_no} • <strong>માલ:</strong> ${st.ret.site || '-'}</div>
+              <div><strong>પાર્ટી:</strong> ${getParty(st.ret.party_id).name} • <strong>ભાડું:</strong> ${fmtINR(st.ret.amount)}</div>
+            ` : '<div>-</div>'}
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-extrabold text-saffron-700 dark:text-saffron-400 mb-1">૩. ખર્ચની વિગત</h4>
+            <ul class="space-y-1">
+              <li class="flex justify-between"><span>ડીઝલ (${st.dieselLiters.toFixed(1)} લિ.)</span><strong>${fmtINR(st.dieselTotal)}</strong></li>
+              ${st.tExps.map(e => `<li class="flex justify-between"><span>${e.title} (${e.type})</span><strong>${fmtINR(e.amount)}</strong></li>`).join('')}
+              ${st.pExps.map(e => `<li class="flex justify-between"><span>પાર્ટી ખર્ચ (પાનો)</span><strong>${fmtINR(e.amount)}</strong></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+
+      const waText = `SitaramTransports - ટ્રીપ રિપોર્ટ%0Aટ્રક: ${tr.truck_number}%0Aતારીખ: ${group.trip_date}%0Aજાવક: ${st.dispatch ? st.dispatch.from + ' → ' + st.dispatch.to : '-'} (${fmtINR(st.dispatch?.amount || 0)})%0Aઆવક: ${st.ret ? st.ret.from + ' → ' + st.ret.to : '-'} (${fmtINR(st.ret?.amount || 0)})%0Aકુલ ખર્ચ: ${fmtINR(st.expense)}%0A${isProfit ? 'ચોખ્ખો નફો' : 'નુકસાન'}: ${fmtINR(Math.abs(st.profit))}`;
+      document.getElementById('drawerWhatsappLink').href = `https://wa.me/?text=${waText}`;
+
+      document.getElementById('tripDetailDrawer').classList.remove('hidden');
+    }
+
+    function closeTripDetail() {
+      document.getElementById('tripDetailDrawer').classList.add('hidden');
+    }
+
+    // ================= MODALS & FORMS =================
+    function populateSelects() {
+      const truckOpts = db.trucks.filter(t => t.status === 1).map(t => `<option value="${t.id}">${t.truck_number}</option>`).join('');
+      document.getElementById('tripTruckFilter').innerHTML = `<option value="">બધી ટ્રકો</option>` + truckOpts;
+      document.getElementById('f_truck_id').innerHTML = truckOpts;
+      document.getElementById('d_truck_id').innerHTML = truckOpts;
+
+      const partyOpts = db.parties.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      document.getElementById('f_d_party').innerHTML = partyOpts;
+      document.getElementById('f_r_party').innerHTML = partyOpts;
+      document.getElementById('d_party_id').innerHTML = db.parties.filter(p => p.party_type === 3).map(p => `<option value="${p.id}">${p.name}</option>`).join('') || partyOpts;
+    }
+
+    function openTripModal() {
+      document.getElementById('f_trip_date').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('addTripModal').classList.remove('hidden');
+      document.getElementById('addTripModal').classList.add('flex');
+    }
+    function closeTripModal() {
+      document.getElementById('addTripModal').classList.add('hidden');
+      document.getElementById('addTripModal').classList.remove('flex');
+    }
+
+    function openDieselModal() {
+      document.getElementById('d_date').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('addDieselModal').classList.remove('hidden');
+      document.getElementById('addDieselModal').classList.add('flex');
+    }
+    function closeDieselModal() {
+      document.getElementById('addDieselModal').classList.add('hidden');
+      document.getElementById('addDieselModal').classList.remove('flex');
+    }
+
+    document.getElementById('addTripForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const date = document.getElementById('f_trip_date').value;
+      const truckId = Number(document.getElementById('f_truck_id').value);
+      const nextTripId = db.trips.length + 1;
+      const nextGroupId = db.trip_groups.length + 1;
+
+      const dTrip = {
+        id: nextTripId, type: 1, date,
+        from: document.getElementById('f_d_from').value.trim(),
+        to: document.getElementById('f_d_to').value.trim(),
+        party_id: Number(document.getElementById('f_d_party').value),
+        lr_no: document.getElementById('f_d_lr').value.trim(),
+        site: document.getElementById('f_d_site').value.trim(),
+        amount: Number(document.getElementById('f_d_amount').value) || 0,
+        truck_id: truckId
+      };
+      const rTrip = {
+        id: nextTripId + 1, type: 2, date,
+        from: document.getElementById('f_r_from').value.trim(),
+        to: document.getElementById('f_r_to').value.trim(),
+        party_id: Number(document.getElementById('f_r_party').value),
+        lr_no: document.getElementById('f_r_lr').value.trim(),
+        site: 'પરત માલ',
+        amount: Number(document.getElementById('f_r_amount').value) || 0,
+        truck_id: truckId
+      };
+      db.trips.push(dTrip, rTrip);
+      db.trip_groups.unshift({ id: nextGroupId, trip_date: date, truck_id: truckId, dispatch_trip_id: dTrip.id, return_trip_id: rTrip.id });
+
+      const dLiters = Number(document.getElementById('f_diesel_liters').value) || 0;
+      const dRate = Number(document.getElementById('f_diesel_rate').value) || 0;
+      if (dLiters > 0) {
+        db.diesel_expenses.unshift({
+          id: db.diesel_expenses.length + 1,
+          truck_id: truckId, trip_group_id: nextGroupId, party_id: 3,
+          payment_type: 'Credit', expense_date: date, liters: dLiters, rate: dRate, amount: dLiters * dRate
+        });
+      }
+      const tExp = Number(document.getElementById('f_trip_exp').value) || 0;
+      if (tExp > 0) {
+        db.trip_expenses.push({
+          id: db.trip_expenses.length + 1,
+          trip_group_id: nextGroupId, type: 'Line', title: 'ટોલ અને ભથ્થું', amount: tExp,
+          driver_name: document.getElementById('f_driver').value.trim() || 'ડ્રાઈવર'
+        });
+      }
+
+      closeTripModal();
+      renderAll();
+      showToast('નવી ટ્રીપ ગ્રુપ ઉમેરાઈ ગઈ અને ડેશબોર્ડ અપડેટ થયું!');
+    });
+
+    document.getElementById('addDieselForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const liters = Number(document.getElementById('d_liters').value) || 0;
+      const rate = Number(document.getElementById('d_rate').value) || 0;
+      db.diesel_expenses.unshift({
+        id: db.diesel_expenses.length + 1,
+        truck_id: Number(document.getElementById('d_truck_id').value),
+        trip_group_id: db.trip_groups[0]?.id || null,
+        party_id: Number(document.getElementById('d_party_id').value),
+        payment_type: document.getElementById('d_pay_type').value,
+        expense_date: document.getElementById('d_date').value,
+        liters, rate, amount: liters * rate
+      });
+      closeDieselModal();
+      renderAll();
+      showToast('નવી ડીઝલ એન્ટ્રી ઉમેરાઈ ગઈ!');
+    });
+
+    function renderAll() {
+      renderDashboard();
+      renderTripGroups();
+      renderDiesel();
+      renderParties();
+      renderTrucks();
+    }
+
+    // Init
+    try {
+      if (localStorage.getItem('st_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+    populateSelects();
+    switchTab('dashboard');
+  </script>
+</body>
+</html>

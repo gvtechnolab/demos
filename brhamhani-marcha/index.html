@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brhamhani marcha — Gvtechnolab Demo & Order Board</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --chilli-deep: #7f1d1d;
+      --chilli-mid: #991b1b;
+      --saffron: #d97706;
+      --turmeric: #f59e0b;
+      --cream-bg: #fdf8f2;
+      --cream-card: #fffdf9;
+      --ink-dark: #1c1917;
+      --ink-muted: #57534e;
+      --border-warm: #e7d8c9;
+    }
+
+    html, body {
+      font-family: 'Noto Sans Gujarati', 'Nirmala UI', 'Shruti', system-ui, -apple-system, sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+
+    /* Subtle warm spice grain / radial sheen */
+    .spice-backdrop {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(217, 119, 6, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(153, 27, 27, 0.07) 0%, transparent 45%);
+    }
+
+    /* Phone frame on desktop for crisp presentation screenshots */
+    .phone-frame {
+      border-radius: 36px;
+      border: 10px solid #292524;
+      box-shadow:
+        0 24px 50px -18px rgba(127, 29, 29, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+      background: #fffdf9;
+    }
+
+    .phone-notch {
+      width: 112px;
+      height: 20px;
+      background: #292524;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      margin: 0 auto;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #d6c5b3;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="spice-backdrop min-h-screen flex flex-col">
+  <!-- Top Bar (Gvtechnolab + Controls) -->
+  <header class="sticky top-0 z-30 bg-[#fffdf9]/95 backdrop-blur border-b border-[#e7d8c9]">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#7f1d1d] text-amber-50 shadow-sm shrink-0">
+          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="4" width="16" height="16" rx="2" />
+            <path d="M9 9h6v6H9z" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3" />
+          </svg>
+          <span class="text-xs sm:text-sm font-bold tracking-wide">Gvtechnolab</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold text-[#7f1d1d] truncate">Brhamhani marcha</h1>
+          <p class="text-[11px] sm:text-xs text-[#57534e] truncate">લાઈવ ક્લાયન્ટ ડેમો — મોબાઈલ વેબસાઈટ અને ૪-સ્ટેપ ઓર્ડર બોર્ડ</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher + Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl bg-[#f5ebe0] p-1 border border-[#e7d8c9]" role="tablist" aria-label="દૃશ્ય પસંદગી">
+          <button
+            type="button"
+            data-mode="split"
+            class="mode-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition"
+          >
+            બંને સાથે (Split View)
+          </button>
+          <button
+            type="button"
+            data-mode="mobile"
+            class="mode-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition"
+          >
+            મોબાઈલ વેબસાઈટ
+          </button>
+          <button
+            type="button"
+            data-mode="board"
+            class="mode-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition"
+          >
+            ઓર્ડર ટ્રેકિંગ બોર્ડ
+          </button>
+        </div>
+
+        <button
+          id="openOrderModalBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#991b1b] to-[#b45309] hover:from-[#7f1d1d] hover:to-[#92400e] shadow-sm transition cursor-pointer"
+        >
+          + નવો ડેમો ઓર્ડર ઉમેરો
+        </button>
+
+        <button
+          id="resetDemoBtn"
+          type="button"
+          class="px-2.5 py-2 rounded-xl text-xs font-semibold text-[#57534e] bg-white border border-[#e7d8c9] hover:bg-[#faf3ea] transition cursor-pointer"
+          title="સેમ્પલ ડેટા ફરી સેટ કરો"
+        >
+          Reset Demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5">
+    <div id="workspaceGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT / PRIMARY PANEL: Mobile Informative Website Mockup -->
+      <section id="mobilePanel" class="lg:col-span-5 xl:col-span-4 flex justify-center">
+        <div id="phoneContainer" class="w-full max-w-[410px] phone-frame overflow-hidden">
+          <div class="phone-notch hidden sm:block"></div>
+
+          <!-- Phone Screen Content -->
+          <div class="bg-[#fffdf9] text-[#1c1917]">
+            <!-- Mobile Header -->
+            <div class="px-4 pt-3 pb-3 bg-gradient-to-r from-[#7f1d1d] via-[#991b1b] to-[#b45309] text-white flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center shrink-0">
+                  <!-- Chilli / Flame SVG -->
+                  <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2c.8 2.2.3 4.1-1.3 5.7 2.8.1 5.8 1.9 6.9 5.1 1.4 4.1-1.2 8.7-5.7 9.2-3.7.4-6.9-1.9-7.8-5.2-.3-1.1.5-2.1 1.6-2.1.9 0 1.6.6 1.8 1.5.4 1.5 1.8 2.4 3.3 2.2 2.4-.3 3.9-2.9 3.1-5.3-.7-2.1-2.8-3.2-5-3-1.3.1-2.4-.8-2.4-2.1 0-1.9 1.6-3.7 3.8-5.1.8-.5 1.7-1.4 2.7-4z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-extrabold leading-tight truncate">Brhamhani marcha</div>
+                  <div class="text-[11px] text-amber-100/90 truncate">ભાવનગર • શુદ્ધ મસાલા એકમ</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-[#451a03] whitespace-nowrap shadow-sm">
+                સીઝન તાજા મરચાં
+              </span>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="p-4 bg-gradient-to-b from-[#fef3c7]/65 to-[#fffdf9] border-b border-[#e7d8c9]">
+              <p class="text-[15px] font-extrabold text-[#7f1d1d] leading-snug">
+                ગામડાના સીધા ખેતરથી તાજા દળેલા મરચાં — ઑફ-સીઝન માટે પણ તૈયાર
+              </p>
+              <p class="mt-1.5 text-xs text-[#57534e] leading-relaxed">
+                કોઈ ભેળસેળ વગર, બેચ મુજબ દળણ અને સીધો સ્ટોર/પાર્સલ ઓર્ડર સ્ટેટસ.
+              </p>
+              <div class="mt-3 flex items-center gap-2">
+                <button
+                  id="heroWhatsappBtn"
+                  type="button"
+                  class="flex-1 py-2.5 px-3 rounded-xl bg-[#15803d] hover:bg-[#166534] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.76 14.07c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.42-.13-.97-.32-1.67-.62-2.94-1.27-4.86-4.23-5.01-4.43-.15-.2-1.2-1.59-1.2-3.04 0-1.44.76-2.15 1.03-2.45.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+                  </svg>
+                  WhatsApp પર ઓર્ડર કરો
+                </button>
+              </div>
+            </div>
+
+            <!-- Product Cards (3 items) -->
+            <div class="p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-[#7f1d1d]">મુખ્ય સીઝન પેક</h2>
+                <span class="text-[11px] text-[#57534e]">વજન પસંદ કરો</span>
+              </div>
+              <div id="productsList" class="space-y-3"></div>
+            </div>
+
+            <!-- Trust Strip -->
+            <div class="px-4 pb-4 space-y-2.5">
+              <div class="rounded-2xl bg-[#faf3ea] border border-[#e7d8c9] p-3 space-y-2 text-xs">
+                <div class="flex items-center gap-2 font-bold text-[#7f1d1d]">
+                  <svg class="w-4 h-4 text-[#b45309] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span>FSSAI પ્રમાણિત • બેચ મુજબ તાજું દળણ</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[11px] text-[#57534e]">
+                  <div class="bg-white/80 rounded-xl p-2 border border-[#e7d8c9]">
+                    <strong class="text-[#1c1917] block">લોકલ પિકઅપ &amp; પાર્સલ</strong>
+                    ગામ/શહેર ડિલિવરી અને કુરિયર
+                  </div>
+                  <div class="bg-white/80 rounded-xl p-2 border border-[#e7d8c9]">
+                    <strong class="text-[#1c1917] block">Google Maps લોકેશન</strong>
+                    Brhamhani marcha, ભાવનગર
+                  </div>
+                </div>
+              </div>
+              <div class="text-center text-[10px] text-[#78716c]">
+                Demo Preview by <strong class="text-[#7f1d1d]">Gvtechnolab</strong> • ઑફ-સીઝન રિમાઈન્ડર સપોર્ટ
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT / SECONDARY PANEL: 4-Status Order Tracking Board -->
+      <section id="boardPanel" class="lg:col-span-7 xl:col-span-8 space-y-4">
+        <!-- Board Header + KPI Strip -->
+        <div class="rounded-2xl bg-[#fffdf9] border border-[#e7d8c9] p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-[#7f1d1d]">
+                ૪-સ્ટેટસ ઓર્ડર ટ્રેકિંગ બોર્ડ (Store Operations)
+              </h2>
+              <p class="text-xs text-[#57534e]">
+                દરેક ઓર્ડર પર એક ક્લિકમાં સ્ટેટસ બદલો અથવા WhatsApp અપડેટ કોપી કરો
+              </p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#fef3c7] text-[#92400e] border border-[#f59e0b]/40">
+              Local Storage Active
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+            <div class="rounded-xl bg-[#faf3ea] border border-[#e7d8c9] p-3">
+              <div class="text-[11px] font-semibold text-[#57534e]">કુલ ઓર્ડર</div>
+              <div id="kpiTotalOrders" class="text-xl sm:text-2xl font-extrabold text-[#7f1d1d] mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-[#fffbeb] border border-amber-200 p-3">
+              <div class="text-[11px] font-semibold text-[#92400e]">સીઝન પેક</div>
+              <div id="kpiSeasonPacks" class="text-xl sm:text-2xl font-extrabold text-[#b45309] mt-0.5">0 kg</div>
+            </div>
+            <div class="rounded-xl bg-[#f0fdf4] border border-emerald-200 p-3">
+              <div class="text-[11px] font-semibold text-[#166534]">અંદાજિત આવક (₹)</div>
+              <div id="kpiRevenue" class="text-xl sm:text-2xl font-extrabold text-[#15803d] mt-0.5">₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Columns -->
+        <div id="boardColumns" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 items-start"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Quick Demo Order Modal -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-[2px] p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#fffdf9] border border-[#e7d8c9] shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#7f1d1d] text-white flex items-center justify-between">
+        <h3 class="text-sm sm:text-base font-extrabold">નવો ડેમો ઓર્ડર ઉમેરો</h3>
+        <button id="closeModalBtn" type="button" class="text-amber-100 hover:text-white text-lg font-bold leading-none cursor-pointer">
+          ×
+        </button>
+      </div>
+      <form id="orderForm" class="p-5 space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-[#57534e] mb-1">ગ્રાહકનું નામ</label>
+          <input
+            id="custName"
+            type="text"
+            required
+            placeholder="દા.ત. રમેશભાઈ પટેલ"
+            class="w-full px-3 py-2 rounded-xl border border-[#d6c5b3] bg-white focus:outline-none focus:ring-2 focus:ring-[#991b1b]"
+          />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#57534e] mb-1">ગામ / શહેર</label>
+            <input
+              id="custCity"
+              type="text"
+              required
+              placeholder="દા.ત. મહુવા / ભાવનગર"
+              class="w-full px-3 py-2 rounded-xl border border-[#d6c5b3] bg-white focus:outline-none focus:ring-2 focus:ring-[#991b1b]"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#57534e] mb-1">મરચાંનો પ્રકાર</label>
+            <select
+              id="custItem"
+              class="w-full px-3 py-2 rounded-xl border border-[#d6c5b3] bg-white focus:outline-none focus:ring-2 focus:ring-[#991b1b]"
+            >
+              <option value="રેશમપટ્ટો મરચું">રેશમપટ્ટો મરચું</option>
+              <option value="કાશ્મીરી મરચું">કાશ્મીરી મરચું</option>
+              <option value="તેજા મરચું">તેજા મરચું</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#57534e] mb-1">પેક / વજન</label>
+            <select
+              id="custWeight"
+              class="w-full px-3 py-2 rounded-xl border border-[#d6c5b3] bg-white focus:outline-none focus:ring-2 focus:ring-[#991b1b]"
+            >
+              <option value="500g">500g</option>
+              <option value="1kg" selected>1kg</option>
+              <option value="Combo (2kg)">Combo (2kg)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#57534e] mb-1">રકમ (₹)</label>
+            <input
+              id="custAmount"
+              type="number"
+              min="100"
+              step="10"
+              required
+              value="420"
+              class="w-full px-3 py-2 rounded-xl border border-[#d6c5b3] bg-white focus:outline-none focus:ring-2 focus:ring-[#991b1b]"
+            />
+          </div>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            id="cancelModalBtn"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-[#57534e] bg-[#f5ebe0] hover:bg-[#ead9c8] cursor-pointer"
+          >
+            રદ કરો
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#7f1d1d] hover:bg-[#991b1b] cursor-pointer"
+          >
+            બોર્ડમાં ઉમેરો
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-[#1c1917] text-amber-50 px-4 py-3 shadow-xl border border-amber-400/30 text-xs sm:text-sm"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'brhamhani_marcha_demo_v1';
+
+      const STATUSES = [
+        { key: 'new', label: 'નવો ઓર્ડર', badge: 'bg-red-100 text-[#7f1d1d] border-red-200', dot: 'bg-[#991b1b]' },
+        { key: 'grinding', label: 'દળવાનું / પેકિંગ', badge: 'bg-amber-100 text-[#92400e] border-amber-200', dot: 'bg-[#d97706]' },
+        { key: 'dispatch', label: 'ડિસ્પેચ', badge: 'bg-sky-100 text-sky-900 border-sky-200', dot: 'bg-sky-600' },
+        { key: 'done', label: 'પૂર્ણ', badge: 'bg-emerald-100 text-emerald-900 border-emerald-200', dot: 'bg-emerald-600' }
+      ];
+
+      const PRODUCTS = [
+        {
+          id: 'reshampatto',
+          name: 'રેશમપટ્ટો મરચું',
+          tag: 'કલર + હળવી તીખાશ',
+          prices: { '500g': 230, '1kg': 440, 'Combo (2kg)': 840 },
+          accent: 'from-[#991b1b] to-[#dc2626]'
+        },
+        {
+          id: 'kashmiri',
+          name: 'કાશ્મીરી મરચું',
+          tag: 'શાહી લાલ રંગ',
+          prices: { '500g': 250, '1kg': 480, 'Combo (2kg)': 920 },
+          accent: 'from-[#7f1d1d] to-[#b91c1c]'
+        },
+        {
+          id: 'teja',
+          name: 'તેજા મરચું',
+          tag: 'તીખાશ અને સુગંધ',
+          prices: { '500g': 210, '1kg': 390, 'Combo (2kg)': 750 },
+          accent: 'from-[#92400e] to-[#d97706]'
+        }
+      ];
+
+      const DEFAULT_ORDERS = [
+        { id: 'BM-101', name: 'કિશોરભાઈ ગોહિલ', city: 'ભાવનગર', item: 'રેશમપટ્ટો મરચું', weight: 'Combo (2kg)', amount: 840, status: 'new' },
+        { id: 'BM-102', name: 'મીનાબેન શાહ', city: 'તળાજા', item: 'કાશ્મીરી મરચું', weight: '1kg', amount: 480, status: 'new' },
+        { id: 'BM-103', name: 'હરેશભાઈ ચૌહાણ', city: 'મહુવા', item: 'તેજા મરચું', weight: 'Combo (2kg)', amount: 750, status: 'grinding' },
+        { id: 'BM-104', name: 'પરેશભાઈ જોશી', city: 'સિહોર', item: 'રેશમપટ્ટો મરચું', weight: '1kg', amount: 440, status: 'dispatch' },
+        { id: 'BM-105', name: 'ગીતાબેન પટેલ', city: 'સુરત (પાર્સલ)', item: 'કાશ્મીરી મરચું', weight: 'Combo (2kg)', amount: 920, status: 'done' }
+      ];
+
+      let state = loadState();
+      let toastTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.orders) && parsed.orders.length) {
+              return {
+                mode: parsed.mode || 'split',
+                orders: parsed.orders
+              };
+            }
+          }
+        } catch (e) {
+          // Fallback to defaults if storage is unavailable
+        }
+        return { mode: 'split', orders: DEFAULT_ORDERS.map(o => ({ ...o })) };
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.innerHTML = message;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3400);
+      }
+
+      function copyTextFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {
+          // Ignore
+        }
+        document.body.removeChild(ta);
+      }
+
+      function parsePackKg(weightStr) {
+        if (weightStr.includes('2kg')) return 2;
+        if (weightStr.includes('1kg')) return 1;
+        return 0.5;
+      }
+
+      function nextOrderId() {
+        const nums = state.orders
+          .map(o => parseInt(String(o.id).replace(/\D+/g, ''), 10))
+          .filter(n => !Number.isNaN(n));
+        const next = (nums.length ? Math.max(...nums) : 100) + 1;
+        return `BM-${next}`;
+      }
+
+      function applyMode() {
+        const mobilePanel = document.getElementById('mobilePanel');
+        const boardPanel = document.getElementById('boardPanel');
+        const phoneContainer = document.getElementById('phoneContainer');
+
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+          const active = btn.dataset.mode === state.mode;
+          btn.className = active
+            ? 'mode-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#7f1d1d] text-white shadow-sm transition cursor-pointer'
+            : 'mode-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-[#57534e] hover:text-[#1c1917] transition cursor-pointer';
+        });
+
+        mobilePanel.classList.remove('hidden', 'lg:col-span-5', 'xl:col-span-4', 'lg:col-span-12');
+        boardPanel.classList.remove('hidden', 'lg:col-span-7', 'xl:col-span-8', 'lg:col-span-12');
+        phoneContainer.classList.remove('max-w-[440px]');
+
+        if (state.mode === 'mobile') {
+          boardPanel.classList.add('hidden');
+          mobilePanel.classList.add('lg:col-span-12');
+          phoneContainer.classList.add('max-w-[440px]');
+        } else if (state.mode === 'board') {
+          mobilePanel.classList.add('hidden');
+          boardPanel.classList.add('lg:col-span-12');
+        } else {
+          mobilePanel.classList.add('lg:col-span-5', 'xl:col-span-4');
+          boardPanel.classList.add('lg:col-span-7', 'xl:col-span-8');
+        }
+      }
+
+      function renderProducts() {
+        const container = document.getElementById('productsList');
+        container.innerHTML = PRODUCTS.map(prod => {
+          const defaultWeight = '1kg';
+          const defaultPrice = prod.prices[defaultWeight];
+          return `
+            <div class="rounded-2xl border border-[#e7d8c9] bg-white p-3 shadow-[0_2px_10px_rgba(127,29,29,0.04)]" data-prod-id="${prod.id}">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold text-[#1c1917]">${prod.name}</h3>
+                  <p class="text-[11px] text-[#57534e]">${prod.tag}</p>
+                </div>
+                <span class="price-readout px-2.5 py-1 rounded-lg bg-gradient-to-r ${prod.accent} text-white text-xs font-extrabold">
+                  ₹${defaultPrice}
+                </span>
+              </div>
+
+              <div class="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label="${prod.name} વજન">
+                ${Object.keys(prod.prices).map(w => `
+                  <button
+                    type="button"
+                    data-weight="${w}"
+                    data-price="${prod.prices[w]}"
+                    class="weight-pill px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                      w === defaultWeight
+                        ? 'bg-[#fef3c7] text-[#7f1d1d] border-[#d97706]'
+                        : 'bg-[#faf3ea] text-[#57534e] border-[#e7d8c9] hover:bg-[#f5ebe0]'
+                    }"
+                  >
+                    ${w} • ₹${prod.prices[w]}
+                  </button>
+                `).join('')}
+              </div>
+
+              <button
+                type="button"
+                class="send-to-board-btn mt-2.5 w-full py-2 px-3 rounded-xl bg-[#7f1d1d] hover:bg-[#991b1b] text-white text-xs font-bold transition cursor-pointer"
+              >
+                ઓર્ડર બોર્ડમાં મોકલો
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.weight-pill').forEach(pill => {
+          pill.addEventListener('click', () => {
+            const card = pill.closest('[data-prod-id]');
+            card.querySelectorAll('.weight-pill').forEach(p => {
+              p.className = 'weight-pill px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer bg-[#faf3ea] text-[#57534e] border-[#e7d8c9] hover:bg-[#f5ebe0]';
+            });
+            pill.className = 'weight-pill px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer bg-[#fef3c7] text-[#7f1d1d] border-[#d97706]';
+            card.querySelector('.price-readout').textContent = `₹${pill.dataset.price}`;
+          });
+        });
+
+        container.querySelectorAll('.send-to-board-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const card = btn.closest('[data-prod-id]');
+            const prod = PRODUCTS.find(p => p.id === card.dataset.prodId);
+            const activePill = card.querySelector('.weight-pill.bg-\\[\\#fef3c7\\]');
+            const weight = activePill ? activePill.dataset.weight : '1kg';
+            const amount = activePill ? Number(activePill.dataset.price) : prod.prices['1kg'];
+
+            const order = {
+              id: nextOrderId(),
+              name: 'ડેમો ગ્રાહક',
+              city: 'ભાવનગર',
+              item: prod.name,
+              weight,
+              amount,
+              status: 'new'
+            };
+            state.orders.unshift(order);
+            saveState();
+            renderBoard();
+            showToast(`<strong>${order.id}</strong> — ${prod.name} (${weight}) બોર્ડમાં ઉમેરાયો.`);
+          });
+        });
+      }
+
+      function renderKPIs() {
+        const total = state.orders.length;
+        const packsKg = state.orders.reduce((sum, o) => sum + parsePackKg(o.weight), 0);
+        const revenue = state.orders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+        document.getElementById('kpiTotalOrders').textContent = String(total);
+        document.getElementById('kpiSeasonPacks').textContent = `${packsKg % 1 === 0 ? packsKg : packsKg.toFixed(1)} kg`;
+        document.getElementById('kpiRevenue').textContent = `₹${revenue.toLocaleString('en-IN')}`;
+      }
+
+      function renderBoard() {
+        renderKPIs();
+        const colsEl = document.getElementById('boardColumns');
+
+        colsEl.innerHTML = STATUSES.map((col, idx) => {
+          const cards = state.orders.filter(o => o.status === col.key);
+          const nextStatus = STATUSES[idx + 1];
+
+          return `
+            <div class="rounded-2xl bg-[#fffdf9] border border-[#e7d8c9] p-3 min-h-[320px] flex flex-col">
+              <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#e7d8c9]">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full ${col.dot} shrink-0"></span>
+                  <h3 class="text-xs sm:text-sm font-extrabold text-[#1c1917] truncate">${col.label}</h3>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${col.badge}">
+                  ${cards.length}
+                </span>
+              </div>
+
+              <div class="space-y-2.5 flex-1 custom-scroll">
+                ${cards.length ? cards.map(order => `
+                  <article class="rounded-xl bg-white border border-[#e7d8c9] p-3 shadow-[0_1px_4px_rgba(0,0,0,0.04)] space-y-2">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-[11px] font-extrabold text-[#7f1d1d] bg-[#fef2f2] px-2 py-0.5 rounded-md border border-red-100">
+                        ${order.id}
+                      </span>
+                      <span class="text-xs font-extrabold text-[#15803d]">₹${Number(order.amount).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-[#1c1917] leading-tight">${order.name}</div>
+                      <div class="text-[11px] text-[#57534e]">${order.city}</div>
+                    </div>
+                    <div class="text-xs font-semibold text-[#7f1d1d] bg-[#faf3ea] px-2.5 py-1.5 rounded-lg border border-[#e7d8c9]">
+                      ${order.item} • <span class="text-[#1c1917]">${order.weight}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 pt-1">
+                      ${nextStatus ? `
+                        <button
+                          type="button"
+                          data-advance="${order.id}"
+                          class="flex-1 py-1.5 px-2 rounded-lg bg-[#7f1d1d] hover:bg-[#991b1b] text-white text-[11px] font-bold transition cursor-pointer"
+                        >
+                          આગળનું સ્ટેપ →
+                        </button>
+                      ` : `
+                        <span class="flex-1 text-center py-1.5 px-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">
+                          ✓ પૂર્ણ થયેલ
+                        </span>
+                      `}
+                      <button
+                        type="button"
+                        data-wa="${order.id}"
+                        class="py-1.5 px-2 rounded-lg bg-[#f0fdf4] hover:bg-emerald-100 text-[#15803d] border border-emerald-200 text-[11px] font-bold transition cursor-pointer"
+                        title="WhatsApp અપડેટ કોપી કરો"
+                      >
+                        WhatsApp અપડેટ
+                      </button>
+                    </div>
+                  </article>
+                `).join('') : `
+                  <div class="h-28 rounded-xl border border-dashed border-[#e7d8c9] flex items-center justify-center text-xs text-[#a8a29e]">
+                    કોઈ ઓર્ડર નથી
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        colsEl.querySelectorAll('[data-advance]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.advance;
+            const order = state.orders.find(o => o.id === id);
+            if (!order) return;
+            const idx = STATUSES.findIndex(s => s.key === order.status);
+            if (idx >= 0 && idx < STATUSES.length - 1) {
+              order.status = STATUSES[idx + 1].key;
+              saveState();
+              renderBoard();
+              showToast(`<strong>${order.id}</strong> હવે "<strong>${STATUSES[idx + 1].label}</strong>" માં છે.`);
+            }
+          });
+        });
+
+        colsEl.querySelectorAll('[data-wa]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.wa;
+            const order = state.orders.find(o => o.id === id);
+            if (!order) return;
+            const statusLabel = (STATUSES.find(s => s.key === order.status) || {}).label || '';
+            const msg = `નમસ્તે ${order.name}, Brhamhani marcha તરફથી તમારા ઓર્ડર (${order.id} - ${order.item}, ${order.weight}) નું હાલનું સ્ટેટસ: ${statusLabel}.`;
+            copyTextFallback(msg);
+            showToast(`WhatsApp અપડેટ કોપી થયું: <em>${statusLabel}</em>`);
+          });
+        });
+      }
+
+      // Modal Controls
+      const modal = document.getElementById('orderModal');
+      function openModal(prefillItem) {
+        if (prefillItem) {
+          document.getElementById('custItem').value = prefillItem;
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('openOrderModalBtn').addEventListener('click', () => openModal());
+      document.getElementById('heroWhatsappBtn').addEventListener('click', () => openModal('રેશમપટ્ટો મરચું'));
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById('orderForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const order = {
+          id: nextOrderId(),
+          name: document.getElementById('custName').value.trim() || 'ગ્રાહક',
+          city: document.getElementById('custCity').value.trim() || 'ભાવનગર',
+          item: document.getElementById('custItem').value,
+          weight: document.getElementById('custWeight').value,
+          amount: Number(document.getElementById('custAmount').value) || 440,
+          status: 'new'
+        };
+        state.orders.unshift(order);
+        saveState();
+        renderBoard();
+        closeModal();
+        e.target.reset();
+        showToast(`નવો ઓર્ડર <strong>${order.id}</strong> ઉમેરાયો.`);
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          saveState();
+          applyMode();
+        });
+      });
+
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        state = { mode: 'split', orders: DEFAULT_ORDERS.map(o => ({ ...o })) };
+        saveState();
+        applyMode();
+        renderProducts();
+        renderBoard();
+        showToast('ડેમો ડેટા ફરી સેટ કરવામાં આવ્યો છે.');
+      });
+
+      // Initial Render
+      applyMode();
+      renderProducts();
+      renderBoard();
+    })();
+  </script>
+</body>
+</html>
