@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>DarjiDesk — Tailor Shop Management Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0f294a",
+            saffron: "#ea580c",
+            tealbrand: "#0d9488"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Gujarati"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+  <div class="flex min-h-screen">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:static lg:translate-x-0 dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex items-center gap-3 border-b border-slate-200 px-4 py-4 dark:border-slate-800">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy to-tealbrand text-white shadow-sm">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="truncate text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">DarjiDesk</div>
+          <div id="brandSub" class="truncate text-[11px] text-slate-500 dark:text-slate-400">Bhavnagar Tailor ERP</div>
+        </div>
+      </div>
+
+      <nav id="navList" class="flex-1 space-y-1 overflow-y-auto px-3 py-4 text-sm font-semibold"></nav>
+
+      <div class="border-t border-slate-200 p-3 dark:border-slate-800">
+        <button type="button" id="resetDataBtn" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          Reset Demo Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+        <div class="flex items-center gap-3">
+          <button type="button" id="openSidebarBtn" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-700 lg:hidden dark:border-slate-700 dark:text-slate-200" aria-label="Open menu">
+            ☰
+          </button>
+          <div>
+            <h1 id="pageTitle" class="text-base font-extrabold text-slate-900 sm:text-lg dark:text-white">Dashboard</h1>
+            <p id="pageSub" class="text-xs text-slate-500 dark:text-slate-400">Tailor shop operations, trials &amp; stitching</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="openOrderModalBtn" class="rounded-xl bg-saffron px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-orange-700">
+            + New Order
+          </button>
+          <button type="button" id="langToggleBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            English
+          </button>
+          <button type="button" id="themeToggleBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            <span id="themeIcon">🌙</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6">
+        <!-- DASHBOARD -->
+        <section id="sec-dashboard" class="space-y-6">
+          <div id="kpiGrid" class="grid grid-cols-2 gap-3 lg:grid-cols-4"></div>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+              <div class="mb-3 flex items-center justify-between">
+                <h2 id="dashOrdersTitle" class="text-sm font-extrabold">Upcoming Trials &amp; Deliveries</h2>
+                <button type="button" data-go="orders" class="text-xs font-bold text-teal-600 hover:underline dark:text-teal-400">View All →</button>
+              </div>
+              <div id="dashScheduleList" class="divide-y divide-slate-200 dark:divide-slate-800"></div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="dashDailyTitle" class="mb-3 text-sm font-extrabold">Daily Overview</h2>
+              <div id="dashOverviewBars" class="space-y-3 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="sec-customers" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <input type="search" id="customerSearch" placeholder="Search customer name or phone..." class="w-full max-w-sm rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900" />
+            <button type="button" id="openCustomerModalBtn" class="rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950">+ Add Customer</button>
+          </div>
+          <div id="customersGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <!-- MEASUREMENTS -->
+        <section id="sec-measurements" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="measureCustomerFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"></select>
+              <select id="measureGarmentFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
+                <option value="all">All Garments</option>
+                <option value="Shirt">Shirt</option>
+                <option value="Pant">Pant</option>
+                <option value="Suit">Suit</option>
+                <option value="Blouse">Blouse</option>
+              </select>
+            </div>
+            <button type="button" id="openMeasureModalBtn" class="rounded-xl bg-saffron px-4 py-2 text-xs font-bold text-white hover:bg-orange-700">+ Save Measurement</button>
+          </div>
+          <div id="measurementsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        </section>
+
+        <!-- ORDERS & SCHEDULING -->
+        <section id="sec-orders" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="orderStatusFilters" class="flex flex-wrap gap-2"></div>
+            <input type="search" id="orderSearch" placeholder="Order ID or customer..." class="w-full max-w-xs rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+          </div>
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/70">
+                  <tr>
+                    <th class="px-4 py-3">Order</th>
+                    <th class="px-4 py-3">Customer &amp; Garment</th>
+                    <th class="px-4 py-3">Trial / Delivery</th>
+                    <th class="px-4 py-3">Tailor</th>
+                    <th class="px-4 py-3">Amount</th>
+                    <th class="px-4 py-3">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAFF MANAGEMENT -->
+        <section id="sec-staff" class="hidden space-y-4">
+          <div id="staffGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        </section>
+
+        <!-- CUSTOMER SERVICE -->
+        <section id="sec-service" class="hidden space-y-4">
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <form id="serviceForm" class="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 class="text-sm font-extrabold">Log Complaint / Follow-up</h2>
+              <select id="srvCustomer" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+              <select id="srvType" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">
+                <option value="Alteration Request">Alteration Request</option>
+                <option value="Delivery Follow-up">Delivery Follow-up</option>
+                <option value="Fit Complaint">Fit Complaint</option>
+              </select>
+              <textarea id="srvNote" rows="3" required placeholder="Details..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></textarea>
+              <button type="submit" class="w-full rounded-xl bg-navy py-2.5 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950">Add Ticket</button>
+            </form>
+            <div id="serviceList" class="space-y-3 lg:col-span-2"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW ORDER -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+        <h2 class="text-base font-extrabold">Create Stitching Order</h2>
+        <button type="button" data-close="orderModal" class="text-xl text-slate-500">&times;</button>
+      </div>
+      <form id="orderForm" class="space-y-3">
+        <select id="ordCustomer" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+        <div class="grid grid-cols-2 gap-2.5">
+          <select id="ordGarment" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">
+            <option value="Shirt">Shirt</option>
+            <option value="Pant">Pant</option>
+            <option value="Suit">Suit</option>
+            <option value="Blouse">Blouse</option>
+          </select>
+          <input type="number" id="ordAmount" required min="200" value="1450" placeholder="Amount (₹)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="mb-1 block text-[11px] font-bold text-slate-500">Trial Date</label>
+            <input type="date" id="ordTrial" value="2026-12-30" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-bold text-slate-500">Delivery Date</label>
+            <input type="date" id="ordDelivery" value="2027-01-04" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+          </div>
+        </div>
+        <select id="ordStaff" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+        <button type="submit" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white hover:bg-orange-700">Save Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CUSTOMER -->
+  <div id="customerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+        <h2 class="text-base font-extrabold">Add Customer Profile</h2>
+        <button type="button" data-close="customerModal" class="text-xl text-slate-500">&times;</button>
+      </div>
+      <form id="customerForm" class="space-y-3">
+        <input type="text" id="custName" required placeholder="Full Name" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <input type="tel" id="custPhone" required placeholder="Mobile (98250...)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <input type="text" id="custArea" placeholder="Area (e.g. Nilambaug, Bhavnagar)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" class="w-full rounded-xl bg-navy py-2.5 text-sm font-bold text-white dark:bg-tealbrand dark:text-slate-950">Save Customer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SAVE MEASUREMENT -->
+  <div id="measureModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+        <h2 class="text-base font-extrabold">Save Garment Measurement</h2>
+        <button type="button" data-close="measureModal" class="text-xl text-slate-500">&times;</button>
+      </div>
+      <form id="measureForm" class="space-y-3">
+        <select id="msrCustomer" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+        <select id="msrGarment" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">
+          <option value="Shirt">Shirt</option>
+          <option value="Pant">Pant</option>
+          <option value="Suit">Suit</option>
+          <option value="Blouse">Blouse</option>
+        </select>
+        <input type="text" id="msrSpecs" required placeholder="e.g. Length 28.5, Chest 40, Shoulder 18, Sleeve 24.5" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <input type="text" id="msrNotes" placeholder="Fit notes (slim fit, extra margin)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white hover:bg-orange-700">Save Measurement</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed right-5 bottom-5 z-50 translate-y-2 rounded-xl border-l-4 border-saffron bg-navy px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-all duration-200"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "gv_tailor_hub_v1";
+      const THEME_KEY = "gv_demos_theme";
+
+      const I18N = {
+        gu: {
+          brandSub: "ભાવનગર ટેલર ERP",
+          langBtn: "English",
+          themeDark: "Dark",
+          themeLight: "Light",
+          newOrder: "+ નવો ઓર્ડર",
+          resetBtn: "ડેમો ડેટા રીસેટ",
+          nav: {
+            dashboard: "Dashboard • ડેશબોર્ડ",
+            customers: "Customers • ગ્રાહકો",
+            measurements: "Measurements • માપ",
+            orders: "Orders • ઓર્ડર",
+            staff: "Staff • કારીગર",
+            service: "Service • સર્વિસ"
+          },
+          titles: {
+            dashboard: ["Dashboard", "આજના ઓર્ડર, ટ્રાયલ, ડિલિવરી અને આવક"],
+            customers: ["Customers", "ગ્રાહક પ્રોફાઈલ અને સંપર્ક"],
+            measurements: ["Measurements", "શર્ટ, પેન્ટ, સૂટ અને બ્લાઉઝના માપ"],
+            orders: ["Orders & Scheduling", "ટ્રાયલ તારીખ, ડિલિવરી અને સ્ટેટસ"],
+            staff: ["Staff Management", "કારીગર કામગીરી અને લોડ"],
+            service: ["Customer Service", "ફરિયાદ, અલ્ટરેશન અને ફોલો-અપ"]
+          }
+        },
+        en: {
+          brandSub: "Bhavnagar Tailor ERP",
+          langBtn: "ગુજરાતી",
+          themeDark: "Dark",
+          themeLight: "Light",
+          newOrder: "+ New Order",
+          resetBtn: "Reset Demo Data",
+          nav: {
+            dashboard: "Dashboard",
+            customers: "Customers",
+            measurements: "Measurements",
+            orders: "Orders & Trials",
+            staff: "Staff & Workload",
+            service: "Customer Service"
+          },
+          titles: {
+            dashboard: ["Dashboard", "Daily orders, pending work, trials & revenue"],
+            customers: ["Customers", "Profiles, contact info & history"],
+            measurements: ["Measurements", "Saved shirt, pant, suit & blouse specs"],
+            orders: ["Orders & Scheduling", "Trial dates, deliveries & status"],
+            staff: ["Staff Management", "Stitching assignment & workload"],
+            service: ["Customer Service", "Complaints, alterations & follow-ups"]
+          }
+        }
+      };
+
+      const DEFAULTS = {
+        customers: [
+          { id: "C-101", name: "Jayeshbhai Gohil", phone: "9825011101", area: "Nilambaug, Bhavnagar" },
+          { id: "C-102", name: "Meenaben Shah", phone: "9825022202", area: "Kaliyabid, Bhavnagar" },
+          { id: "C-103", name: "Pratikbhai Joshi", phone: "9825033303", area: "Waghawadi Rd" }
+        ],
+        measurements: [
+          { id: "M-1", customerId: "C-101", garment: "Shirt", specs: "Length 28.5, Chest 40, Shoulder 18, Sleeve 24.5", notes: "Slim fit, fused collar" },
+          { id: "M-2", customerId: "C-101", garment: "Pant", specs: "Length 39.5, Waist 33, Hip 39, Bottom 15.5", notes: "Single pleat, no cuff" },
+          { id: "M-3", customerId: "C-102", garment: "Blouse", specs: "Length 14.5, Chest 36, Shoulder 14, Sleeve 10", notes: "Back hook, padded" },
+          { id: "M-4", customerId: "C-103", garment: "Suit", specs: "Coat Len 29.5, Chest 42, Waist 36, Trouser 40", notes: "Wedding double-vent" }
+        ],
+        staff: [
+          { id: "S-1", name: "Mahesh Master", role: "Cutting & Suit Specialist", capacity: 8 },
+          { id: "S-2", name: "Raju Bhai", role: "Shirt & Pant Karigar", capacity: 10 },
+          { id: "S-3", name: "Kavita Ben", role: "Blouse & Boutique Master", capacity: 7 }
+        ],
+        orders: [
+          { id: "ORD-501", customerId: "C-101", garment: "Shirt", trialDate: "2026-12-28", deliveryDate: "2027-01-02", staffId: "S-2", amount: 1150, status: "Stitching" },
+          { id: "ORD-502", customerId: "C-102", garment: "Blouse", trialDate: "2026-12-27", deliveryDate: "2026-12-30", staffId: "S-3", amount: 1850, status: "Trial Ready" },
+          { id: "ORD-503", customerId: "C-103", garment: "Suit", trialDate: "2026-12-29", deliveryDate: "2027-01-07", staffId: "S-1", amount: 6400, status: "Cutting" },
+          { id: "ORD-504", customerId: "C-101", garment: "Pant", trialDate: "2026-12-20", deliveryDate: "2026-12-24", staffId: "S-2", amount: 1350, status: "Delivered" }
+        ],
+        serviceTickets: [
+          { id: "SRV-11", customerId: "C-102", type: "Alteration Request", note: "Slightly tighten blouse armhole after trial", status: "Open" },
+          { id: "SRV-12", customerId: "C-103", type: "Delivery Follow-up", note: "Confirmed SMS reminder for 29 Dec suit trial", status: "Resolved" }
+        ]
+      };
+
+      let state = loadState();
+      let activeSection = "dashboard";
+      let orderStatusFilter = "all";
+      let lang = "gu";
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return Object.assign({}, JSON.parse(JSON.stringify(DEFAULTS)), JSON.parse(raw));
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(DEFAULTS));
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("opacity-0", "translate-y-2");
+        el.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.classList.remove("opacity-100", "translate-y-0"); el.classList.add("opacity-0", "translate-y-2"); }, 2200);
+      }
+      function getCustomer(id) { return state.customers.find((c) => c.id === id) || { name: "Customer", phone: "", area: "" }; }
+      function getStaff(id) { return state.staff.find((s) => s.id === id) || { name: "Unassigned", role: "" }; }
+
+      function statusBadge(st) {
+        if (st === "Delivered") return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+        if (st === "Trial Ready") return "bg-teal-500/15 text-teal-700 dark:text-teal-300";
+        if (st === "Stitching") return "bg-orange-500/15 text-orange-700 dark:text-orange-300";
+        return "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
+      }
+
+      function populateSelects() {
+        const custOpts = state.customers.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.id)})</option>`).join("");
+        document.getElementById("ordCustomer").innerHTML = custOpts;
+        document.getElementById("msrCustomer").innerHTML = custOpts;
+        document.getElementById("srvCustomer").innerHTML = custOpts;
+        document.getElementById("measureCustomerFilter").innerHTML = `<option value="all">All Customers</option>` + custOpts;
+        document.getElementById("ordStaff").innerHTML = state.staff.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+      }
+
+      function renderNav() {
+        const t = I18N[lang];
+        const keys = ["dashboard", "customers", "measurements", "orders", "staff", "service"];
+        document.getElementById("navList").innerHTML = keys.map((k) => {
+          const active = activeSection === k;
+          const cls = active
+            ? "bg-navy text-white dark:bg-tealbrand dark:text-slate-950"
+            : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800";
+          return `<button type="button" data-nav="${k}" class="flex w-full items-center rounded-xl px-3 py-2.5 text-left transition ${cls}">${esc(t.nav[k])}</button>`;
+        }).join("");
+
+        document.querySelectorAll("[data-nav]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeSection = btn.dataset.nav;
+            closeSidebar();
+            render();
+          });
+        });
+
+        const [title, sub] = t.titles[activeSection];
+        document.getElementById("pageTitle").textContent = title;
+        document.getElementById("pageSub").textContent = sub;
+        document.getElementById("brandSub").textContent = t.brandSub;
+        document.getElementById("langToggleBtn").textContent = t.langBtn;
+        document.getElementById("openOrderModalBtn").textContent = t.newOrder;
+        document.getElementById("resetDataBtn").textContent = t.resetBtn;
+      }
+
+      function renderDashboard() {
+        const pending = state.orders.filter((o) => o.status !== "Delivered").length;
+        const trials = state.orders.filter((o) => o.status === "Trial Ready").length;
+        const revenue = state.orders.reduce((s, o) => s + Number(o.amount || 0), 0);
+
+        document.getElementById("kpiGrid").innerHTML = [
+          { lbl: "Total Orders", val: state.orders.length, cls: "text-navy dark:text-blue-400" },
+          { lbl: "Pending Work", val: pending, cls: "text-saffron" },
+          { lbl: "Trial Ready", val: trials, cls: "text-teal-600 dark:text-teal-400" },
+          { lbl: "Order Value", val: "₹" + revenue.toLocaleString("en-IN"), cls: "text-slate-900 dark:text-white" }
+        ].map((k) => `<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="text-xs text-slate-500">${k.lbl}</div><div class="mt-1 text-2xl font-extrabold ${k.cls}">${k.val}</div></div>`).join("");
+
+        document.getElementById("dashScheduleList").innerHTML = state.orders.slice(0, 4).map((o) => {
+          const c = getCustomer(o.customerId);
+          return `<div class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"><div><div class="font-bold">${esc(o.id)} · ${esc(c.name)} (${esc(o.garment)})</div><div class="text-xs text-slate-500">Trial: ${esc(o.trialDate)} → Delivery: ${esc(o.deliveryDate)}</div></div><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${statusBadge(o.status)}">${esc(o.status)}</span></div>`;
+        }).join("");
+
+        const total = Math.max(state.orders.length, 1);
+        const statuses = ["Cutting", "Stitching", "Trial Ready", "Delivered"];
+        document.getElementById("dashOverviewBars").innerHTML = statuses.map((st) => {
+          const count = state.orders.filter((o) => o.status === st).length;
+          const pct = Math.round((count / total) * 100);
+          return `<div><div class="mb-1 flex justify-between font-semibold"><span>${st}</span><span>${count}</span></div><div class="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-tealbrand" style="width:${pct}%"></div></div></div>`;
+        }).join("");
+      }
+
+      function renderCustomers() {
+        const q = (document.getElementById("customerSearch").value || "").trim().toLowerCase();
+        const list = state.customers.filter((c) => !q || `${c.name} ${c.phone} ${c.area}`.toLowerCase().includes(q));
+        document.getElementById("customersGrid").innerHTML = list.map((c) => {
+          const ordCount = state.orders.filter((o) => o.customerId === c.id).length;
+          const msrCount = state.measurements.filter((m) => m.customerId === c.id).length;
+          return `<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="flex items-start justify-between"><div><h3 class="text-base font-extrabold">${esc(c.name)}</h3><div class="text-xs text-slate-500">${esc(c.phone)} · ${esc(c.area)}</div></div><span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold dark:bg-slate-800">${esc(c.id)}</span></div><div class="mt-4 flex gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300"><span>${ordCount} Orders</span><span>•</span><span>${msrCount} Saved Specs</span></div></div>`;
+        }).join("") || `<p class="text-sm text-slate-500">No matching customers.</p>`;
+      }
+
+      function renderMeasurements() {
+        const custFilter = document.getElementById("measureCustomerFilter").value;
+        const gFilter = document.getElementById("measureGarmentFilter").value;
+        const list = state.measurements.filter((m) =>
+          (custFilter === "all" || m.customerId === custFilter) &&
+          (gFilter === "all" || m.garment === gFilter)
+        );
+        document.getElementById("measurementsGrid").innerHTML = list.map((m) => {
+          const c = getCustomer(m.customerId);
+          return `<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="flex items-center justify-between"><span class="text-sm font-extrabold">${esc(c.name)}</span><span class="rounded-full bg-orange-500/15 px-2.5 py-0.5 text-xs font-bold text-orange-700 dark:text-orange-300">${esc(m.garment)}</span></div><p class="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200">${esc(m.specs)}</p><p class="mt-1.5 text-xs text-slate-500">${esc(m.notes || "")}</p></div>`;
+        }).join("") || `<p class="text-sm text-slate-500">No measurements found.</p>`;
+      }
+
+      function renderOrders() {
+        const statuses = ["all", "Cutting", "Stitching", "Trial Ready", "Delivered"];
+        document.getElementById("orderStatusFilters").innerHTML = statuses.map((st) => {
+          const active = orderStatusFilter === st;
+          return `<button type="button" data-ost="${st}" class="rounded-full border px-3 py-1 text-xs font-bold ${active ? "border-navy bg-navy text-white dark:border-tealbrand dark:bg-tealbrand dark:text-slate-950" : "border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900"}">${st === "all" ? "All" : st}</button>`;
+        }).join("");
+        document.querySelectorAll("[data-ost]").forEach((b) => b.addEventListener("click", () => { orderStatusFilter = b.dataset.ost; renderOrders(); }));
+
+        const q = (document.getElementById("orderSearch").value || "").trim().toLowerCase();
+        const list = state.orders.filter((o) => {
+          if (orderStatusFilter !== "all" && o.status !== orderStatusFilter) return false;
+          const c = getCustomer(o.customerId);
+          return !q || `${o.id} ${c.name} ${o.garment}`.toLowerCase().includes(q);
+        });
+
+        document.getElementById("ordersBody").innerHTML = list.map((o) => {
+          const c = getCustomer(o.customerId);
+          return `<tr><td class="px-4 py-3 font-mono text-xs font-bold">${esc(o.id)}</td><td class="px-4 py-3"><div class="font-bold">${esc(c.name)}</div><div class="text-xs text-slate-500">${esc(o.garment)}</div></td><td class="px-4 py-3 text-xs"><div>Trial: ${esc(o.trialDate)}</div><div class="text-slate-500">Due: ${esc(o.deliveryDate)}</div></td><td class="px-4 py-3 text-xs"><select data-oid="${esc(o.id)}" class="ord-staff rounded border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-800">${state.staff.map((s) => `<option value="${esc(s.id)}" ${o.staffId === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></td><td class="px-4 py-3 font-semibold">₹${Number(o.amount).toLocaleString("en-IN")}</td><td class="px-4 py-3"><select data-oid="${esc(o.id)}" class="ord-status rounded border border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-slate-700 dark:bg-slate-800">${["Cutting", "Stitching", "Trial Ready", "Delivered"].map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}</select></td></tr>`;
+        }).join("");
+
+        document.querySelectorAll(".ord-staff").forEach((sel) => sel.addEventListener("change", (e) => {
+          const ord = state.orders.find((x) => x.id === e.target.dataset.oid);
+          if (ord) { ord.staffId = e.target.value; saveState(); renderDashboard(); toast("Tailor assigned"); }
+        }));
+        document.querySelectorAll(".ord-status").forEach((sel) => sel.addEventListener("change", (e) => {
+          const ord = state.orders.find((x) => x.id === e.target.dataset.oid);
+          if (ord) { ord.status = e.target.value; saveState(); renderDashboard(); toast("Order status updated"); }
+        }));
+      }
+
+      function renderStaff() {
+        document.getElementById("staffGrid").innerHTML = state.staff.map((s) => {
+          const activeOrders = state.orders.filter((o) => o.staffId === s.id && o.status !== "Delivered");
+          const pct = Math.min(100, Math.round((activeOrders.length / Math.max(s.capacity, 1)) * 100));
+          return `<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="flex items-center justify-between"><div><h3 class="text-base font-extrabold">${esc(s.name)}</h3><div class="text-xs text-slate-500">${esc(s.role)}</div></div><span class="text-xs font-bold text-teal-600">${activeOrders.length}/${s.capacity} load</span></div><div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-saffron" style="width:${pct}%"></div></div><div class="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-300">${activeOrders.map((o) => `<div>• ${esc(o.id)} — ${esc(o.garment)} (${esc(o.status)})</div>`).join("") || "<div>No active tasks</div>"}</div></div>`;
+        }).join("");
+      }
+
+      function renderService() {
+        document.getElementById("serviceList").innerHTML = state.serviceTickets.map((t) => {
+          const c = getCustomer(t.customerId);
+          return `<div class="flex items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div><div class="text-xs font-bold text-slate-500">${esc(t.id)} · ${esc(c.name)} · ${esc(t.type)}</div><p class="mt-1 text-sm font-semibold">${esc(t.note)}</p></div><button type="button" data-srvid="${esc(t.id)}" class="srv-toggle rounded-lg px-3 py-1 text-xs font-bold ${t.status === "Resolved" ? "bg-emerald-500/15 text-emerald-700" : "bg-orange-500/15 text-orange-700"}">${esc(t.status)}</button></div>`;
+        }).join("");
+        document.querySelectorAll(".srv-toggle").forEach((btn) => btn.addEventListener("click", () => {
+          const t = state.serviceTickets.find((x) => x.id === btn.dataset.srvid);
+          if (t) { t.status = t.status === "Resolved" ? "Open" : "Resolved"; saveState(); renderService(); toast("Service ticket updated"); }
+        }));
+      }
+
+      function render() {
+        ["dashboard", "customers", "measurements", "orders", "staff", "service"].forEach((k) => {
+          document.getElementById("sec-" + k).classList.toggle("hidden", activeSection !== k);
+        });
+        renderNav();
+        renderDashboard();
+        renderCustomers();
+        renderMeasurements();
+        renderOrders();
+        renderStaff();
+        renderService();
+      }
+
+      // Modals & Sidebar
+      function openModal(id) { const el = document.getElementById(id); el.classList.remove("hidden"); el.classList.add("flex"); }
+      function closeModal(id) { const el = document.getElementById(id); el.classList.add("hidden"); el.classList.remove("flex"); }
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+      document.getElementById("openOrderModalBtn").addEventListener("click", () => openModal("orderModal"));
+      document.getElementById("openCustomerModalBtn").addEventListener("click", () => openModal("customerModal"));
+      document.getElementById("openMeasureModalBtn").addEventListener("click", () => openModal("measureModal"));
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      function closeSidebar() { sidebar.classList.add("-translate-x-full"); backdrop.classList.add("hidden"); }
+      document.getElementById("openSidebarBtn").addEventListener("click", () => { sidebar.classList.remove("-translate-x-full"); backdrop.classList.remove("hidden"); });
+      backdrop.addEventListener("click", closeSidebar);
+
+      // Forms
+      document.getElementById("orderForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.orders.unshift({
+          id: "ORD-" + Math.floor(600 + Math.random() * 399),
+          customerId: document.getElementById("ordCustomer").value,
+          garment: document.getElementById("ordGarment").value,
+          trialDate: document.getElementById("ordTrial").value,
+          deliveryDate: document.getElementById("ordDelivery").value,
+          staffId: document.getElementById("ordStaff").value,
+          amount: Number(document.getElementById("ordAmount").value || 1000),
+          status: "Cutting"
+        });
+        saveState(); closeModal("orderModal"); e.target.reset(); render(); toast("Order created!");
+      });
+
+      document.getElementById("customerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.customers.unshift({
+          id: "C-" + Math.floor(200 + Math.random() * 799),
+          name: document.getElementById("custName").value.trim(),
+          phone: document.getElementById("custPhone").value.trim(),
+          area: document.getElementById("custArea").value.trim() || "Bhavnagar"
+        });
+        saveState(); populateSelects(); closeModal("customerModal"); e.target.reset(); render(); toast("Customer added!");
+      });
+
+      document.getElementById("measureForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.measurements.unshift({
+          id: "M-" + Math.floor(100 + Math.random() * 899),
+          customerId: document.getElementById("msrCustomer").value,
+          garment: document.getElementById("msrGarment").value,
+          specs: document.getElementById("msrSpecs").value.trim(),
+          notes: document.getElementById("msrNotes").value.trim()
+        });
+        saveState(); closeModal("measureModal"); e.target.reset(); render(); toast("Measurement saved!");
+      });
+
+      document.getElementById("serviceForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.serviceTickets.unshift({
+          id: "SRV-" + Math.floor(20 + Math.random() * 79),
+          customerId: document.getElementById("srvCustomer").value,
+          type: document.getElementById("srvType").value,
+          note: document.getElementById("srvNote").value.trim(),
+          status: "Open"
+        });
+        saveState(); e.target.reset(); renderService(); toast("Service ticket logged!");
+      });
+
+      document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { activeSection = b.dataset.go; render(); }));
+      document.getElementById("customerSearch").addEventListener("input", renderCustomers);
+      document.getElementById("orderSearch").addEventListener("input", renderOrders);
+      document.getElementById("measureCustomerFilter").addEventListener("change", renderMeasurements);
+      document.getElementById("measureGarmentFilter").addEventListener("change", renderMeasurements);
+
+      document.getElementById("resetDataBtn").addEventListener("click", () => {
+        state = JSON.parse(JSON.stringify(DEFAULTS));
+        saveState(); populateSelects(); render(); toast("Demo data reset");
+      });
+
+      // Lang & Theme
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        lang = lang === "gu" ? "en" : "gu";
+        document.documentElement.lang = lang;
+        applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+        renderNav();
+      });
+
+      function applyTheme(theme) {
+        const dark = theme === "dark";
+        document.documentElement.classList.toggle("dark", dark);
+        document.getElementById("themeIcon").textContent = dark ? "☀️" : "🌙";
+        document.getElementById("themeLabel").textContent = dark ? I18N[lang].themeLight : I18N[lang].themeDark;
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+      }
+      document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark"));
+      try { applyTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"); } catch (_) { applyTheme("light"); }
+
+      populateSelects();
+      render();
+    })();
+  </script>
+</body>
+</html>

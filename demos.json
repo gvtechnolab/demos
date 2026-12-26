@@ -70,5 +70,29 @@
       "gu": "નમસ્તે SitaramTransports ટીમ, GvTechnolab તરફથી તમારા હાલના ડેટા માળખા પર આધારિત વેબ/મોબાઈલ ડેમો તૈયાર છે: {url}",
       "en": "Hello SitaramTransports team, your web/mobile dashboard demo from GvTechnolab is ready: {url}"
     }
+  },
+  {
+    "id": "tailor-hub",
+    "name": "DarjiDesk Tailor ERP",
+    "category": "retail",
+    "bannerClass": "bg-gradient-to-r from-navy to-tealbrand",
+    "badgeClass": "bg-teal-500/15 text-teal-700 dark:bg-teal-400/15 dark:text-teal-300",
+    "slug": "tailor-hub/",
+    "badge": {
+      "gu": "ટેલર • Tailor ERP",
+      "en": "Tailor Management"
+    },
+    "desc": {
+      "gu": "ગ્રાહક માપ (શર્ટ, પેન્ટ, સૂટ, બ્લાઉઝ), ટ્રાયલ-ડિલિવરી શેડ્યૂલ, કારીગર લોડ અને સર્વિસ ટિકિટ માટે વેબ એપ.",
+      "en": "Web app for garment measurements, trial & delivery scheduling, tailor workloads, and customer service."
+    },
+    "features": {
+      "gu": ["માપ બુક", "ટ્રાયલ શેડ્યૂલ", "કારીગર ટ્રેકર"],
+      "en": ["Measurement Book", "Trial Scheduling", "Staff Workload"]
+    },
+    "waMessage": {
+      "gu": "નમસ્તે, GvTechnolab તરફથી Tailor Shop Management નો લાઈવ ડેમો તૈયાર છે: {url}",
+      "en": "Hello, your Tailor Shop Management live demo from GvTechnolab is ready: {url}"
+    }
   }
 ]
