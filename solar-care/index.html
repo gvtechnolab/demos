@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SuryaCare Solar — Lead &amp; AMC Demo</title>
+  <title>SuryaCare Solar — Customer AMC App, Staff App &amp; Web Admin</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -34,16 +34,19 @@
         <div>
           <div class="flex items-center gap-2 text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
             <span>SuryaCare Solar</span>
-            <span class="rounded-full bg-teal-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:bg-teal-400/15 dark:text-teal-300">Demo</span>
+            <span class="rounded-full bg-teal-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:bg-teal-400/15 dark:text-teal-300">AMC + CRM</span>
           </div>
-          <div id="brandSub" class="text-xs text-slate-500 dark:text-slate-400">Lead Generation &amp; AMC • GvTechnolab</div>
+          <div id="brandSub" class="text-xs text-slate-500 dark:text-slate-400">Customer App, Staff App &amp; Web Admin • GvTechnolab</div>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800" role="tablist">
-          <button type="button" id="viewMobileBtn" role="tab" aria-selected="true" class="rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white transition dark:bg-tealbrand dark:text-slate-950">
-            Mobile App
+          <button type="button" id="viewCustomerBtn" role="tab" aria-selected="true" class="rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white transition dark:bg-tealbrand dark:text-slate-950">
+            Customer App
+          </button>
+          <button type="button" id="viewStaffBtn" role="tab" aria-selected="false" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition dark:text-slate-300">
+            Staff App
           </button>
           <button type="button" id="viewAdminBtn" role="tab" aria-selected="false" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition dark:text-slate-300">
             Web Admin
@@ -60,97 +63,289 @@
   </header>
 
   <main class="mx-auto max-w-6xl px-4 py-6">
-    <!-- MOBILE APP VIEW -->
-    <section id="mobileView" class="mx-auto max-w-md">
+    <!-- CUSTOMER APP (AMC Activated: Dashboard, AMC Purchase, Schedules, My Tickets) -->
+    <section id="customerView" class="mx-auto max-w-md">
       <div class="overflow-hidden rounded-[2rem] border-4 border-slate-900 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div class="bg-gradient-to-r from-navy to-tealbrand px-5 pt-5 pb-6 text-white">
-          <div class="flex items-center justify-between text-xs opacity-90">
-            <span>Bhavnagar Zone</span>
-            <span class="rounded-full bg-white/15 px-2.5 py-0.5 font-semibold">AMC Active</span>
+        <div class="bg-gradient-to-r from-navy to-tealbrand px-5 pt-5 pb-4 text-white">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold opacity-90">Kaliyabid, Bhavnagar</span>
+            <span class="rounded-full bg-emerald-400/20 px-2.5 py-0.5 font-bold text-emerald-200">AMC Active</span>
           </div>
-          <h1 id="mobTitle" class="mt-2 text-xl font-extrabold">સોલાર લીડ અને AMC સર્વિસ</h1>
-          <p id="mobSub" class="mt-1 text-xs text-slate-200">નવું સોલાર ઇન્સ્ટોલેશન ક્વોટ અથવા પેનલ ક્લીનિંગ બુક કરો.</p>
+          <h1 id="appTitle" class="mt-2 text-lg font-extrabold">રમેશભાઈ પટેલ • 5kW Rooftop</h1>
+          <p id="appPlanMeta" class="mt-0.5 text-xs text-slate-200">Plan: Gold AMC (4 Visits) • Valid till Dec 2027</p>
+
+          <div class="mt-4 grid grid-cols-4 gap-1 rounded-xl bg-black/20 p-1 text-[11px] font-bold">
+            <button type="button" data-tab="dashboard" class="app-tab rounded-lg bg-white py-1.5 text-navy shadow-sm">Dashboard</button>
+            <button type="button" data-tab="purchase" class="app-tab rounded-lg py-1.5 text-white/85 hover:bg-white/10">AMC Buy</button>
+            <button type="button" data-tab="schedules" class="app-tab rounded-lg py-1.5 text-white/85 hover:bg-white/10">Schedules</button>
+            <button type="button" data-tab="tickets" class="app-tab rounded-lg py-1.5 text-white/85 hover:bg-white/10">Tickets</button>
+          </div>
         </div>
 
-        <div class="space-y-5 p-5">
-          <!-- Lead Capture Form -->
-          <form id="leadForm" class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
-            <div class="flex items-center justify-between">
-              <h2 id="leadFormTitle" class="text-sm font-extrabold text-slate-900 dark:text-white">New Lead / AMC Request</h2>
-              <span class="text-[11px] font-semibold text-saffron">~₹2,499/yr AMC</span>
+        <div class="space-y-4 p-5">
+          <!-- Tab 1: Dashboard -->
+          <div id="tab-dashboard" class="app-panel space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/60">
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Today Gen</div>
+                <div class="mt-0.5 text-lg font-extrabold text-saffron">24.6 kWh</div>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-800/60">
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Visits Left</div>
+                <div id="visitsLeftVal" class="mt-0.5 text-lg font-extrabold text-teal-600 dark:text-teal-400">3 / 4</div>
+              </div>
             </div>
-            <input type="text" id="leadName" required placeholder="Customer Name / ગ્રાહકનું નામ" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900" />
-            <div class="grid grid-cols-2 gap-2">
-              <input type="tel" id="leadPhone" required placeholder="98250 XXXXX" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900" />
-              <select id="leadType" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900">
-                <option value="New 3kW Rooftop">New 3kW Rooftop</option>
-                <option value="New 5kW Rooftop">New 5kW Rooftop</option>
-                <option value="AMC Plan (4 Visits)">AMC Plan (4 Visits)</option>
-                <option value="Inverter Checkup">Inverter Checkup</option>
-              </select>
+            <div class="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-500 dark:text-slate-400">Next Preventive Visit</span>
+                <span class="font-bold text-navy dark:text-blue-400">14 Jan 2027</span>
+              </div>
+              <div class="mt-1 text-sm font-extrabold">Panel Cleaning + Inverter Health</div>
+              <div class="mt-0.5 text-xs text-slate-500">Assigned: Harsh (Solar Tech)</div>
             </div>
-            <input type="text" id="leadArea" placeholder="Area (e.g. Kaliyabid, Bhavnagar)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900" />
-            <button type="submit" id="submitLeadBtn" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700">
-              Submit Request • વિનંતી મોકલો
-            </button>
-          </form>
+            <div class="flex gap-2">
+              <button type="button" id="quickTicketBtn" class="flex-1 rounded-xl bg-saffron py-2.5 text-xs font-bold text-white hover:bg-orange-700">+ Raise Ticket</button>
+              <button type="button" id="quickRenewBtn" class="flex-1 rounded-xl border border-slate-300 py-2.5 text-xs font-bold dark:border-slate-700">AMC Plans</button>
+            </div>
+          </div>
 
-          <!-- Customer Service Tickets -->
-          <div>
-            <h3 id="myTicketsTitle" class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Recent Requests</h3>
-            <div id="mobileTickets" class="space-y-2.5"></div>
+          <!-- Tab 2: AMC Purchase -->
+          <div id="tab-purchase" class="app-panel hidden space-y-3">
+            <h2 class="text-sm font-extrabold">AMC Plans • એએમસી પ્લાન</h2>
+            <div class="space-y-2.5">
+              <div class="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold">Silver AMC (2 Visits)</span>
+                  <span class="text-sm font-extrabold text-navy dark:text-blue-400">₹1,799/yr</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-500">Half-yearly panel wash &amp; wiring check.</p>
+                <button type="button" data-plan="Silver AMC (2 Visits)" class="buy-plan-btn mt-2.5 w-full rounded-lg bg-slate-900 py-2 text-xs font-bold text-white dark:bg-slate-700">Activate / Renew</button>
+              </div>
+              <div class="rounded-xl border-2 border-saffron bg-orange-500/5 p-3.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-extrabold">Gold AMC (4 Visits + Priority)</span>
+                  <span class="text-sm font-extrabold text-saffron">₹2,999/yr</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Quarterly cleaning, inverter audit &amp; 24h ticket SLA.</p>
+                <button type="button" data-plan="Gold AMC (4 Visits)" class="buy-plan-btn mt-2.5 w-full rounded-lg bg-saffron py-2 text-xs font-bold text-white hover:bg-orange-700">Activate / Renew</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Schedules -->
+          <div id="tab-schedules" class="app-panel hidden space-y-2.5">
+            <h2 class="text-sm font-extrabold">Service Schedules • શેડ્યૂલ</h2>
+            <div id="schedulesList" class="space-y-2"></div>
+          </div>
+
+          <!-- Tab 4: My Tickets -->
+          <div id="tab-tickets" class="app-panel hidden space-y-3">
+            <form id="ticketForm" class="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
+              <div class="text-xs font-extrabold">Raise AMC Support Ticket</div>
+              <select id="ticketCategory" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900">
+                <option value="Inverter Fault / Red Blink">Inverter Fault / Red Blink</option>
+                <option value="Low Generation Drop">Low Generation Drop</option>
+                <option value="DCDB / Earthing Check">DCDB / Earthing Check</option>
+                <option value="Extra Panel Cleaning">Extra Panel Cleaning</option>
+              </select>
+              <input type="text" id="ticketNote" required placeholder="Short issue note / સમસ્યા લખો..." class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900" />
+              <button type="submit" class="w-full rounded-lg bg-navy py-2 text-xs font-bold text-white dark:bg-blue-700">Create Ticket</button>
+            </form>
+            <div id="customerTicketsList" class="space-y-2"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WEB ADMIN VIEW -->
-    <section id="adminView" class="hidden space-y-5">
-      <!-- KPI Strip -->
-      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <div class="text-xs text-slate-500 dark:text-slate-400">Total Leads</div>
-          <div id="kpiLeads" class="mt-1 text-2xl font-extrabold text-navy dark:text-blue-400">0</div>
+    <!-- STAFF APP (Field Sales & AMC Tech: Add Lead + Details, Leads, Tickets) -->
+    <section id="staffView" class="mx-auto hidden max-w-md">
+      <div class="overflow-hidden rounded-[2rem] border-4 border-slate-900 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+        <div class="bg-gradient-to-r from-saffron to-amber-500 px-5 pt-5 pb-4 text-white">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold opacity-95">Field Ops • Bhavnagar</span>
+            <span class="rounded-full bg-black/20 px-2.5 py-0.5 font-bold">On Duty</span>
+          </div>
+          <h1 id="staffTitle" class="mt-2 text-lg font-extrabold">હર્ષ પટેલ • Field Executive</h1>
+          <p id="staffMeta" class="mt-0.5 text-xs text-amber-50">Prospect Lead Capture, Site Details &amp; Ticket Updates</p>
+
+          <div class="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-black/20 p-1 text-[11px] font-bold">
+            <button type="button" data-stab="add-lead" class="staff-tab rounded-lg bg-white py-1.5 text-navy shadow-sm">Add Lead</button>
+            <button type="button" data-stab="leads" class="staff-tab rounded-lg py-1.5 text-white/90 hover:bg-white/10">Leads</button>
+            <button type="button" data-stab="tickets" class="staff-tab rounded-lg py-1.5 text-white/90 hover:bg-white/10">Tickets</button>
+          </div>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <div class="text-xs text-slate-500 dark:text-slate-400">Active AMC Contracts</div>
-          <div class="mt-1 text-2xl font-extrabold text-teal-600 dark:text-teal-400">38</div>
+
+        <div class="space-y-4 p-5">
+          <!-- Staff Tab 1: Add Lead & Prospect Details -->
+          <div id="stab-add-lead" class="staff-panel space-y-3">
+            <form id="staffLeadForm" class="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-800/50">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xs font-extrabold">New Prospect Customer</h2>
+                <span class="text-[10px] font-bold text-teal-600 dark:text-teal-400">Syncs to Admin</span>
+              </div>
+              <input type="text" id="stLeadName" required placeholder="Customer / Firm Name *" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900" />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="tel" id="stLeadPhone" required placeholder="Mobile (98250...) *" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900" />
+                <select id="stLeadCapacity" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900">
+                  <option value="3kW Rooftop">3kW Rooftop</option>
+                  <option value="5kW Rooftop">5kW Rooftop</option>
+                  <option value="10kW Commercial">10kW Commercial</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="stLeadArea" placeholder="Area (e.g. Subhashnagar)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900" />
+                <input type="text" id="stLeadBill" placeholder="Avg Bill (e.g. ₹4,500/mo)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <select id="stLeadRoof" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900">
+                  <option value="RCC Slab">RCC Slab</option>
+                  <option value="Tin Shed">Tin Shed</option>
+                  <option value="Elevated Structure">Elevated Structure</option>
+                </select>
+                <select id="stLeadSource" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900">
+                  <option value="Door-to-Door">Door-to-Door</option>
+                  <option value="Referral">Referral</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                </select>
+              </div>
+              <textarea id="stLeadNotes" rows="2" placeholder="Prospect notes (shadow, meter phase, follow-up date)..." class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900"></textarea>
+              <button type="submit" class="w-full rounded-xl bg-saffron py-2.5 text-xs font-bold text-white shadow-sm hover:bg-orange-700">
+                Save Prospect Lead
+              </button>
+            </form>
+          </div>
+
+          <!-- Staff Tab 2: Prospect Leads List -->
+          <div id="stab-leads" class="staff-panel hidden space-y-2.5">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Captured Prospects</h2>
+            <div id="staffLeadsList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Staff Tab 3: Assigned Tickets -->
+          <div id="stab-tickets" class="staff-panel hidden space-y-2.5">
+            <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">AMC Ticket Queue</h2>
+            <div id="staffTicketsList" class="space-y-2.5"></div>
+          </div>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <div class="text-xs text-slate-500 dark:text-slate-400">Due This Month</div>
-          <div class="mt-1 text-2xl font-extrabold text-saffron">9</div>
+      </div>
+    </section>
+
+    <!-- WEB ADMIN (Separately: AMC & Tickets vs Lead Generation) -->
+    <section id="adminView" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+          <button type="button" id="adminSectionAmcBtn" class="rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950">
+            AMC &amp; Tickets
+          </button>
+          <button type="button" id="adminSectionLeadsBtn" class="rounded-lg px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+            Lead Generation
+          </button>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-          <div class="text-xs text-slate-500 dark:text-slate-400">Est. AMC ARR</div>
-          <div class="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">₹94,962</div>
+        <button type="button" id="resetDataBtn" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+          Reset Sample Data
+        </button>
+      </div>
+
+      <!-- ADMIN PANEL A: AMC & TICKETS -->
+      <div id="adminAmcPanel" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div class="text-xs text-slate-500">Active AMC Plans</div>
+            <div id="kpiAmcCount" class="mt-1 text-2xl font-extrabold text-teal-600">39</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div class="text-xs text-slate-500">Open Tickets</div>
+            <div id="kpiOpenTickets" class="mt-1 text-2xl font-extrabold text-saffron">0</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div class="text-xs text-slate-500">Scheduled Visits</div>
+            <div id="kpiSchedules" class="mt-1 text-2xl font-extrabold text-navy dark:text-blue-400">0</div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div class="text-xs text-slate-500">AMC Revenue</div>
+            <div id="kpiAmcRevenue" class="mt-1 text-2xl font-extrabold">₹1,14,960</div>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+            <h2 class="text-base font-extrabold">AMC Tickets &amp; Dispatch Queue</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/70">
+                <tr>
+                  <th class="px-4 py-3">Ticket</th>
+                  <th class="px-4 py-3">Customer / Plan</th>
+                  <th class="px-4 py-3">Issue</th>
+                  <th class="px-4 py-3">Technician</th>
+                  <th class="px-4 py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminTicketsBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Active AMC Customers Table -->
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+            <h2 class="text-base font-extrabold">Active AMC Customers</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/70">
+                <tr>
+                  <th class="px-4 py-3">AMC ID</th>
+                  <th class="px-4 py-3">Customer</th>
+                  <th class="px-4 py-3">Plan</th>
+                  <th class="px-4 py-3">Visits Left</th>
+                  <th class="px-4 py-3">Area</th>
+                </tr>
+              </thead>
+              <tbody id="adminAmcCustomersBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- Leads & AMC Table -->
-      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
-          <div>
-            <h2 id="adminTableTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Leads &amp; AMC Dispatch Queue</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Change status to sync with the Mobile App preview instantly.</p>
-          </div>
-          <button type="button" id="resetDemoDataBtn" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
-            Reset Sample Data
-          </button>
-        </div>
+      <!-- ADMIN PANEL B: LEAD GENERATION (SEPARATE) -->
+      <div id="adminLeadsPanel" class="hidden space-y-4">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <form id="addLeadForm" class="space-y-2.5 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <h2 class="text-sm font-extrabold">Add New Solar Lead</h2>
+            <input type="text" id="newLeadName" required placeholder="Prospect Name" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+            <input type="tel" id="newLeadPhone" required placeholder="Phone (98250...)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+            <select id="newLeadCapacity" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">
+              <option value="3kW Rooftop">3kW Rooftop</option>
+              <option value="5kW Rooftop">5kW Rooftop</option>
+              <option value="10kW Commercial">10kW Commercial</option>
+            </select>
+            <input type="text" id="newLeadArea" placeholder="Area (Bhavnagar)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+            <input type="text" id="newLeadBill" placeholder="Avg Bill (e.g. ₹4,000/mo)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+            <textarea id="newLeadNotes" rows="2" placeholder="Site / follow-up details" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></textarea>
+            <button type="submit" class="w-full rounded-lg bg-saffron py-2 text-xs font-bold text-white hover:bg-orange-700">+ Save Lead</button>
+          </form>
 
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
-              <tr>
-                <th class="px-4 py-3">Customer</th>
-                <th class="px-4 py-3">Type</th>
-                <th class="px-4 py-3">Area</th>
-                <th class="px-4 py-3">Technician</th>
-                <th class="px-4 py-3">Status</th>
-              </tr>
-            </thead>
-            <tbody id="adminTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
-          </table>
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+            <div class="border-b border-slate-200 px-5 py-3.5 dark:border-slate-800">
+              <h2 class="text-base font-extrabold">Lead Generation Pipeline (Sales Only)</h2>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/70">
+                  <tr>
+                    <th class="px-4 py-3">Prospect</th>
+                    <th class="px-4 py-3">Capacity &amp; Bill</th>
+                    <th class="px-4 py-3">Area &amp; Details</th>
+                    <th class="px-4 py-3">Stage</th>
+                    <th class="px-4 py-3">AMC Action</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLeadsBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -161,203 +356,438 @@
   <script>
     (function () {
       "use strict";
+      const KEY = "gv_solar_care_v2";
+      const AMC_PLANS = {
+        "Silver AMC (2 Visits)": { visitsLeft: "2 / 2", price: 1799 },
+        "Gold AMC (4 Visits)": { visitsLeft: "4 / 4", price: 2999 }
+      };
 
-      const STORAGE_KEY = "gv_solar_care_records_v1";
-      const DEFAULT_RECORDS = [
-        { id: "SC-101", name: "Rameshbhai Patel", phone: "9825011223", type: "AMC Plan (4 Visits)", area: "Kaliyabid, Bhavnagar", tech: "Harsh", status: "Scheduled" },
-        { id: "SC-102", name: "Kiran Hardware", phone: "9825044556", type: "New 5kW Rooftop", area: "Waghawadi Rd", tech: "Unassigned", status: "New Lead" },
-        { id: "SC-103", name: "Mehta Residence", phone: "9825077889", type: "Inverter Checkup", area: "Subhashnagar", tech: "Devendra", status: "Completed" }
-      ];
+      const DEFAULTS = {
+        plan: "Gold AMC (4 Visits)",
+        visitsLeft: "3 / 4",
+        schedules: [
+          { date: "14 Jan 2027", title: "Q1 Panel Wash + Inverter Audit", tech: "Harsh", status: "Upcoming" },
+          { date: "14 Apr 2027", title: "Q2 Heat-Wave Cooling Check", tech: "Harsh", status: "Planned" },
+          { date: "18 Dec 2026", title: "Post-Winter Cleaning", tech: "Devendra", status: "Completed" }
+        ],
+        tickets: [
+          { id: "TKT-401", customer: "Rameshbhai Patel", plan: "Gold AMC", category: "Low Generation Drop", note: "Afternoon output down ~15%", tech: "Harsh", status: "In Progress" },
+          { id: "TKT-402", customer: "Rameshbhai Patel", plan: "Gold AMC", category: "DCDB / Earthing Check", note: "Annual safety check", tech: "Unassigned", status: "Open" }
+        ],
+        leads: [
+          { id: "LD-11", name: "Kiran Hardware", phone: "9825044556", capacity: "5kW Rooftop", area: "Waghawadi Rd", bill: "₹6,200/mo", roof: "Tin Shed", source: "Referral", notes: "Needs structural load check", stage: "Site Survey" },
+          { id: "LD-12", name: "Patel Cold Storage", phone: "9825099112", capacity: "10kW Commercial", area: "Chitra GIDC", bill: "₹18,500/mo", roof: "RCC Slab", source: "Door-to-Door", notes: "3-phase net metering inquiry", stage: "Quote Sent" }
+        ],
+        amcCustomers: [
+          { id: "AMC-101", leadId: null, name: "Rameshbhai Patel", phone: "9825011223", area: "Kaliyabid, Bhavnagar", capacity: "5kW Rooftop", plan: "Gold AMC (4 Visits)", visitsLeft: "3 / 4", validTill: "Dec 2027" }
+        ]
+      };
 
-      let records = loadRecords();
-      let activeLang = "gu";
-
-      function loadRecords() {
+      let state = loadState();
+      function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length) return parsed;
+            return Object.assign({}, DEFAULTS, parsed, {
+              leads: Array.isArray(parsed.leads) ? parsed.leads : DEFAULTS.leads.slice(),
+              tickets: Array.isArray(parsed.tickets) ? parsed.tickets : DEFAULTS.tickets.slice(),
+              schedules: Array.isArray(parsed.schedules) ? parsed.schedules : DEFAULTS.schedules.slice(),
+              amcCustomers: Array.isArray(parsed.amcCustomers) ? parsed.amcCustomers : DEFAULTS.amcCustomers.slice()
+            });
           }
         } catch (_) {}
-        return DEFAULT_RECORDS.slice();
+        return JSON.parse(JSON.stringify(DEFAULTS));
       }
-
-      function saveRecords() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-        } catch (_) {}
+      function saveState() {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
       }
-
-      function showToast(msg) {
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function toast(msg) {
         const el = document.getElementById("toast");
         el.textContent = msg;
         el.classList.remove("opacity-0", "translate-y-2");
         el.classList.add("opacity-100", "translate-y-0");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => {
-          el.classList.remove("opacity-100", "translate-y-0");
-          el.classList.add("opacity-0", "translate-y-2");
-        }, 2200);
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.classList.remove("opacity-100", "translate-y-0"); el.classList.add("opacity-0", "translate-y-2"); }, 2200);
       }
 
-      function escapeHtml(s) {
-        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      function isLeadConverted(lead) {
+        return state.amcCustomers.some((c) => (lead.id && c.leadId === lead.id) || c.phone === lead.phone);
       }
 
-      function badgeStyle(status) {
-        if (status === "Completed") return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
-        if (status === "Scheduled") return "bg-teal-500/15 text-teal-700 dark:text-teal-300";
-        return "bg-orange-500/15 text-orange-700 dark:text-orange-300";
+      function convertLeadToAmc(leadIndex, planName) {
+        const lead = state.leads[leadIndex];
+        if (!lead) return;
+        if (isLeadConverted(lead)) {
+          toast(`${lead.name} is already on an AMC plan.`);
+          return;
+        }
+        const planKey = AMC_PLANS[planName] ? planName : "Gold AMC (4 Visits)";
+        const planMeta = AMC_PLANS[planKey];
+        const amcId = "AMC-" + Math.floor(200 + Math.random() * 799);
+
+        state.amcCustomers.unshift({
+          id: amcId,
+          leadId: lead.id,
+          name: lead.name,
+          phone: lead.phone,
+          area: lead.area || "Bhavnagar",
+          capacity: lead.capacity || "5kW Rooftop",
+          plan: planKey,
+          visitsLeft: planMeta.visitsLeft,
+          validTill: "Dec 2027"
+        });
+
+        state.schedules.unshift({
+          date: "20 Jan 2027",
+          title: `${lead.name} — Commissioning & Visit 1 (${planKey})`,
+          tech: "Harsh",
+          status: "Upcoming"
+        });
+
+        saveState();
+        render();
+        toast(`${lead.name} converted to ${planKey} (${amcId})`);
       }
 
-      function renderAll() {
-        document.getElementById("kpiLeads").textContent = String(records.length);
+      // Customer App tabs
+      function setAppTab(tab) {
+        document.querySelectorAll(".app-panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById("tab-" + tab).classList.remove("hidden");
+        document.querySelectorAll(".app-tab").forEach((b) => {
+          const active = b.dataset.tab === tab;
+          b.className = active
+            ? "app-tab rounded-lg bg-white py-1.5 text-navy shadow-sm"
+            : "app-tab rounded-lg py-1.5 text-white/85 hover:bg-white/10";
+        });
+      }
+      document.querySelectorAll(".app-tab").forEach((b) => b.addEventListener("click", () => setAppTab(b.dataset.tab)));
+      document.getElementById("quickTicketBtn").addEventListener("click", () => setAppTab("tickets"));
+      document.getElementById("quickRenewBtn").addEventListener("click", () => setAppTab("purchase"));
 
-        document.getElementById("mobileTickets").innerHTML = records
-          .map((r) => `
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-slate-500">${escapeHtml(r.id)} • ${escapeHtml(r.area)}</span>
-                <span class="rounded-full px-2 py-0.5 text-[11px] font-bold ${badgeStyle(r.status)}">${escapeHtml(r.status)}</span>
+      // Staff App tabs
+      function setStaffTab(tab) {
+        document.querySelectorAll(".staff-panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById("stab-" + tab).classList.remove("hidden");
+        document.querySelectorAll(".staff-tab").forEach((b) => {
+          const active = b.dataset.stab === tab;
+          b.className = active
+            ? "staff-tab rounded-lg bg-white py-1.5 text-navy shadow-sm"
+            : "staff-tab rounded-lg py-1.5 text-white/90 hover:bg-white/10";
+        });
+      }
+      document.querySelectorAll(".staff-tab").forEach((b) => b.addEventListener("click", () => setStaffTab(b.dataset.stab)));
+
+      // AMC Purchase
+      document.querySelectorAll(".buy-plan-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const planKey = btn.dataset.plan;
+          state.plan = planKey;
+          state.visitsLeft = AMC_PLANS[planKey] ? AMC_PLANS[planKey].visitsLeft : "4 / 4";
+          if (state.amcCustomers[0]) {
+            state.amcCustomers[0].plan = planKey;
+            state.amcCustomers[0].visitsLeft = state.visitsLeft;
+          }
+          saveState();
+          render();
+          toast("AMC plan activated!");
+          setAppTab("dashboard");
+        });
+      });
+
+      // Raise ticket (Customer App)
+      document.getElementById("ticketForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const category = document.getElementById("ticketCategory").value;
+        const note = document.getElementById("ticketNote").value.trim();
+        if (!note) return;
+        state.tickets.unshift({
+          id: "TKT-" + Math.floor(500 + Math.random() * 499),
+          customer: "Rameshbhai Patel",
+          plan: state.plan,
+          category,
+          note,
+          tech: "Unassigned",
+          status: "Open"
+        });
+        saveState();
+        render();
+        e.target.reset();
+        toast("Ticket created!");
+      });
+
+      // Staff App: Add Lead with full prospect details
+      document.getElementById("staffLeadForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.leads.unshift({
+          id: "LD-" + Math.floor(20 + Math.random() * 79),
+          name: document.getElementById("stLeadName").value.trim(),
+          phone: document.getElementById("stLeadPhone").value.trim(),
+          capacity: document.getElementById("stLeadCapacity").value,
+          area: document.getElementById("stLeadArea").value.trim() || "Bhavnagar",
+          bill: document.getElementById("stLeadBill").value.trim() || "Not shared",
+          roof: document.getElementById("stLeadRoof").value,
+          source: document.getElementById("stLeadSource").value,
+          notes: document.getElementById("stLeadNotes").value.trim() || "Follow-up pending",
+          stage: "New"
+        });
+        saveState();
+        render();
+        e.target.reset();
+        toast("Prospect lead saved & synced!");
+        setStaffTab("leads");
+      });
+
+      // Admin: Add Lead
+      document.getElementById("addLeadForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.leads.unshift({
+          id: "LD-" + Math.floor(20 + Math.random() * 79),
+          name: document.getElementById("newLeadName").value.trim(),
+          phone: document.getElementById("newLeadPhone").value.trim(),
+          capacity: document.getElementById("newLeadCapacity").value,
+          area: document.getElementById("newLeadArea").value.trim() || "Bhavnagar",
+          bill: document.getElementById("newLeadBill").value.trim() || "Not shared",
+          roof: "RCC Slab",
+          source: "Admin",
+          notes: document.getElementById("newLeadNotes").value.trim() || "Added from Web Admin",
+          stage: "New"
+        });
+        saveState();
+        render();
+        e.target.reset();
+        toast("Lead added!");
+      });
+
+      // Top view switch (Customer / Staff / Admin)
+      const views = {
+        customer: { el: document.getElementById("customerView"), btn: document.getElementById("viewCustomerBtn") },
+        staff: { el: document.getElementById("staffView"), btn: document.getElementById("viewStaffBtn") },
+        admin: { el: document.getElementById("adminView"), btn: document.getElementById("viewAdminBtn") }
+      };
+      function setTopView(activeKey) {
+        Object.entries(views).forEach(([key, v]) => {
+          const isActive = key === activeKey;
+          v.el.classList.toggle("hidden", !isActive);
+          v.btn.setAttribute("aria-selected", String(isActive));
+          v.btn.className = isActive
+            ? "rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white transition dark:bg-tealbrand dark:text-slate-950"
+            : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition dark:text-slate-300";
+        });
+      }
+      views.customer.btn.addEventListener("click", () => setTopView("customer"));
+      views.staff.btn.addEventListener("click", () => setTopView("staff"));
+      views.admin.btn.addEventListener("click", () => setTopView("admin"));
+
+      // Admin sub-panels (AMC vs Leads)
+      const adminAmcPanel = document.getElementById("adminAmcPanel");
+      const adminLeadsPanel = document.getElementById("adminLeadsPanel");
+      document.getElementById("adminSectionAmcBtn").addEventListener("click", () => {
+        adminAmcPanel.classList.remove("hidden");
+        adminLeadsPanel.classList.add("hidden");
+        document.getElementById("adminSectionAmcBtn").className = "rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950";
+        document.getElementById("adminSectionLeadsBtn").className = "rounded-lg px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300";
+      });
+      document.getElementById("adminSectionLeadsBtn").addEventListener("click", () => {
+        adminLeadsPanel.classList.remove("hidden");
+        adminAmcPanel.classList.add("hidden");
+        document.getElementById("adminSectionLeadsBtn").className = "rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950";
+        document.getElementById("adminSectionAmcBtn").className = "rounded-lg px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300";
+      });
+
+      document.getElementById("resetDataBtn").addEventListener("click", () => {
+        state = JSON.parse(JSON.stringify(DEFAULTS));
+        saveState();
+        render();
+        toast("Sample data reset");
+      });
+
+      function render() {
+        document.getElementById("appPlanMeta").textContent = `Plan: ${state.plan} • Valid till Dec 2027`;
+        document.getElementById("visitsLeftVal").textContent = state.visitsLeft;
+
+        // Dynamic AMC KPIs (38 baseline + converted/active AMC customers)
+        const totalAmc = 38 + state.amcCustomers.length;
+        const estRevenue = state.amcCustomers.reduce((sum, c) => {
+          const meta = AMC_PLANS[c.plan];
+          return sum + (meta ? meta.price : 2999);
+        }, 111961);
+        document.getElementById("kpiAmcCount").textContent = String(totalAmc);
+        document.getElementById("kpiAmcRevenue").textContent = "₹" + estRevenue.toLocaleString("en-IN");
+        document.getElementById("kpiOpenTickets").textContent = String(state.tickets.filter((t) => t.status !== "Resolved").length);
+        document.getElementById("kpiSchedules").textContent = String(state.schedules.length);
+
+        document.getElementById("schedulesList").innerHTML = state.schedules
+          .map((s) => `<div class="rounded-xl border border-slate-200 p-3 dark:border-slate-800"><div class="flex justify-between text-xs"><span class="font-bold text-navy dark:text-blue-400">${esc(s.date)}</span><span class="font-semibold text-slate-500">${esc(s.status)}</span></div><div class="mt-0.5 text-sm font-bold">${esc(s.title)}</div><div class="text-xs text-slate-500">Tech: ${esc(s.tech)}</div></div>`)
+          .join("");
+
+        document.getElementById("customerTicketsList").innerHTML = state.tickets
+          .map((t) => `<div class="rounded-xl border border-slate-200 p-3 dark:border-slate-800"><div class="flex justify-between text-xs"><span class="font-bold text-slate-500">${esc(t.id)}</span><span class="rounded-full bg-orange-500/15 px-2 py-0.5 font-bold text-orange-700 dark:text-orange-300">${esc(t.status)}</span></div><div class="mt-0.5 text-sm font-bold">${esc(t.category)}</div><div class="text-xs text-slate-600 dark:text-slate-300">${esc(t.note)} • Tech: ${esc(t.tech)}</div></div>`)
+          .join("");
+
+        // Staff App: Leads list with Won -> Convert to AMC controls
+        document.getElementById("staffLeadsList").innerHTML = state.leads
+          .map((l, i) => {
+            const converted = isLeadConverted(l);
+            const wonBlock =
+              l.stage === "Won"
+                ? converted
+                  ? `<span class="mt-2.5 inline-flex rounded-md bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">Converted • AMC Active</span>`
+                  : `<div data-lead-row class="mt-2.5 flex gap-1.5">
+                       <select data-i="${i}" class="st-amc-plan flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-semibold dark:border-slate-700 dark:bg-slate-800">
+                         <option value="Gold AMC (4 Visits)">Gold AMC (₹2,999)</option>
+                         <option value="Silver AMC (2 Visits)">Silver AMC (₹1,799)</option>
+                       </select>
+                       <button type="button" data-i="${i}" class="st-convert-btn rounded-lg bg-tealbrand px-2.5 py-1.5 text-[11px] font-bold text-white hover:brightness-110">Convert to AMC</button>
+                     </div>`
+                : "";
+
+            return `
+              <div class="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-extrabold text-slate-900 dark:text-white">${esc(l.name)}</div>
+                    <div class="text-xs text-slate-500">${esc(l.id)} · ${esc(l.phone)} · ${esc(l.area)}</div>
+                  </div>
+                  <select data-i="${i}" class="st-l-stage rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold dark:border-slate-700 dark:bg-slate-800">
+                    ${["New", "Site Survey", "Quote Sent", "Won"].map((x) => `<option value="${x}" ${l.stage === x ? "selected" : ""}>${x}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                  <span class="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-800">${esc(l.capacity)}</span>
+                  <span class="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-800">${esc(l.bill || "Bill N/A")}</span>
+                  <span class="rounded-md bg-slate-100 px-2 py-0.5 dark:bg-slate-800">${esc(l.roof || "RCC Slab")}</span>
+                </div>
+                <div class="mt-1.5 text-xs text-slate-600 dark:text-slate-300">${esc(l.notes || "")}</div>
+                ${wonBlock}
               </div>
-              <div class="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(r.name)}</div>
-              <div class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(r.type)} • Tech: ${escapeHtml(r.tech)}</div>
+            `;
+          })
+          .join("");
+
+        // Staff App: Tickets list
+        document.getElementById("staffTicketsList").innerHTML = state.tickets
+          .map((t, i) => `
+            <div class="rounded-xl border border-slate-200 p-3.5 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-bold text-slate-500">${esc(t.id)} · ${esc(t.customer)}</span>
+                <select data-i="${i}" class="st-t-status rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] font-bold dark:border-slate-700 dark:bg-slate-800">
+                  ${["Open", "In Progress", "Resolved"].map((x) => `<option value="${x}" ${t.status === x ? "selected" : ""}>${x}</option>`).join("")}
+                </select>
+              </div>
+              <div class="mt-1 text-sm font-bold">${esc(t.category)}</div>
+              <div class="text-xs text-slate-500">${esc(t.note)} · Tech: ${esc(t.tech)}</div>
             </div>
           `)
           .join("");
 
-        document.getElementById("adminTableBody").innerHTML = records
-          .map((r, idx) => `
+        // Admin Tickets table
+        document.getElementById("adminTicketsBody").innerHTML = state.tickets
+          .map((t, i) => `<tr><td class="px-4 py-3 font-mono text-xs font-bold">${esc(t.id)}</td><td class="px-4 py-3"><div class="font-bold">${esc(t.customer)}</div><div class="text-xs text-slate-500">${esc(t.plan)}</div></td><td class="px-4 py-3 text-xs"><div class="font-semibold">${esc(t.category)}</div><div class="text-slate-500">${esc(t.note)}</div></td><td class="px-4 py-3"><select data-i="${i}" class="t-tech rounded border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800">${["Unassigned", "Harsh", "Devendra", "Pratik"].map((x) => `<option value="${x}" ${t.tech === x ? "selected" : ""}>${x}</option>`).join("")}</select></td><td class="px-4 py-3"><select data-i="${i}" class="t-status rounded border border-slate-300 bg-white px-2 py-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800">${["Open", "In Progress", "Resolved"].map((x) => `<option value="${x}" ${t.status === x ? "selected" : ""}>${x}</option>`).join("")}</select></td></tr>`)
+          .join("");
+
+        // Admin Leads table with AMC Action column
+        document.getElementById("adminLeadsBody").innerHTML = state.leads
+          .map((l, i) => {
+            const converted = isLeadConverted(l);
+            let actionCell = `<span class="text-xs text-slate-400">—</span>`;
+            if (converted) {
+              actionCell = `<span class="inline-flex rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">Converted</span>`;
+            } else if (l.stage === "Won") {
+              actionCell = `
+                <div data-lead-row class="flex items-center gap-1.5">
+                  <select data-i="${i}" class="adm-amc-plan rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800">
+                    <option value="Gold AMC (4 Visits)">Gold AMC</option>
+                    <option value="Silver AMC (2 Visits)">Silver AMC</option>
+                  </select>
+                  <button type="button" data-i="${i}" class="adm-convert-btn rounded-lg bg-tealbrand px-2.5 py-1 text-xs font-bold text-white hover:brightness-110">Convert</button>
+                </div>
+              `;
+            }
+
+            return `
+              <tr>
+                <td class="px-4 py-3"><div class="font-bold">${esc(l.name)}</div><div class="text-xs text-slate-500">${esc(l.id)} · ${esc(l.phone)}</div></td>
+                <td class="px-4 py-3 text-xs"><div class="font-semibold">${esc(l.capacity)}</div><div class="text-slate-500">${esc(l.bill || "Bill N/A")}</div></td>
+                <td class="px-4 py-3 text-xs"><div class="font-medium">${esc(l.area)} · ${esc(l.roof || "RCC Slab")}</div><div class="text-slate-500">${esc(l.source || "Direct")} — ${esc(l.notes || "")}</div></td>
+                <td class="px-4 py-3"><select data-i="${i}" class="l-stage rounded border border-slate-300 bg-white px-2 py-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800">${["New", "Site Survey", "Quote Sent", "Won"].map((x) => `<option value="${x}" ${l.stage === x ? "selected" : ""}>${x}</option>`).join("")}</select></td>
+                <td class="px-4 py-3">${actionCell}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        // Admin Active AMC Customers table
+        document.getElementById("adminAmcCustomersBody").innerHTML = state.amcCustomers
+          .map((c) => `
             <tr>
-              <td class="px-4 py-3">
-                <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(r.name)}</div>
-                <div class="text-xs text-slate-500">${escapeHtml(r.id)} · ${escapeHtml(r.phone)}</div>
-              </td>
-              <td class="px-4 py-3 text-xs font-semibold">${escapeHtml(r.type)}</td>
-              <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(r.area)}</td>
-              <td class="px-4 py-3">
-                <select data-idx="${idx}" class="tech-select rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800">
-                  ${["Unassigned", "Harsh", "Devendra", "Pratik"].map((t) => `<option value="${t}" ${r.tech === t ? "selected" : ""}>${t}</option>`).join("")}
-                </select>
-              </td>
-              <td class="px-4 py-3">
-                <select data-idx="${idx}" class="status-select rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800">
-                  ${["New Lead", "Scheduled", "Completed"].map((st) => `<option value="${st}" ${r.status === st ? "selected" : ""}>${st}</option>`).join("")}
-                </select>
-              </td>
+              <td class="px-4 py-3 font-mono text-xs font-bold">${esc(c.id)}</td>
+              <td class="px-4 py-3"><div class="font-bold">${esc(c.name)}</div><div class="text-xs text-slate-500">${esc(c.phone)} · ${esc(c.capacity)}</div></td>
+              <td class="px-4 py-3 text-xs font-semibold text-teal-700 dark:text-teal-300">${esc(c.plan)}</td>
+              <td class="px-4 py-3 text-xs font-bold">${esc(c.visitsLeft)}</td>
+              <td class="px-4 py-3 text-xs text-slate-500">${esc(c.area)}</td>
             </tr>
           `)
           .join("");
 
-        document.querySelectorAll(".tech-select").forEach((sel) => {
-          sel.addEventListener("change", (e) => {
-            const i = Number(e.target.dataset.idx);
-            records[i].tech = e.target.value;
-            saveRecords();
-            renderAll();
-            showToast("Technician updated");
-          });
-        });
-
-        document.querySelectorAll(".status-select").forEach((sel) => {
-          sel.addEventListener("change", (e) => {
-            const i = Number(e.target.dataset.idx);
-            records[i].status = e.target.value;
-            saveRecords();
-            renderAll();
-            showToast("Status updated");
-          });
-        });
+        // Events
+        document.querySelectorAll(".st-l-stage, .l-stage").forEach((el) =>
+          el.addEventListener("change", (e) => {
+            state.leads[e.target.dataset.i].stage = e.target.value;
+            saveState();
+            render();
+            toast("Lead stage updated");
+          })
+        );
+        document.querySelectorAll(".st-t-status, .t-status").forEach((el) =>
+          el.addEventListener("change", (e) => {
+            state.tickets[e.target.dataset.i].status = e.target.value;
+            saveState();
+            render();
+            toast("Ticket status updated");
+          })
+        );
+        document.querySelectorAll(".t-tech").forEach((el) =>
+          el.addEventListener("change", (e) => {
+            state.tickets[e.target.dataset.i].tech = e.target.value;
+            saveState();
+            render();
+            toast("Technician assigned");
+          })
+        );
+        document.querySelectorAll(".st-convert-btn, .adm-convert-btn").forEach((btn) =>
+          btn.addEventListener("click", (e) => {
+            const idx = Number(e.target.dataset.i);
+            const wrap = e.target.closest("[data-lead-row]");
+            const sel = wrap ? wrap.querySelector("select") : null;
+            convertLeadToAmc(idx, sel ? sel.value : "Gold AMC (4 Visits)");
+          })
+        );
       }
 
-      // View switcher
-      const mobileView = document.getElementById("mobileView");
-      const adminView = document.getElementById("adminView");
-      const viewMobileBtn = document.getElementById("viewMobileBtn");
-      const viewAdminBtn = document.getElementById("viewAdminBtn");
-
-      function setView(mode) {
-        const isAdmin = mode === "admin";
-        mobileView.classList.toggle("hidden", isAdmin);
-        adminView.classList.toggle("hidden", !isAdmin);
-
-        viewMobileBtn.className = isAdmin
-          ? "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition dark:text-slate-300"
-          : "rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white transition dark:bg-tealbrand dark:text-slate-950";
-        viewAdminBtn.className = isAdmin
-          ? "rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white transition dark:bg-tealbrand dark:text-slate-950"
-          : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition dark:text-slate-300";
-      }
-
-      viewMobileBtn.addEventListener("click", () => setView("mobile"));
-      viewAdminBtn.addEventListener("click", () => setView("admin"));
-
-      // Lead form submit
-      document.getElementById("leadForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("leadName").value.trim();
-        const phone = document.getElementById("leadPhone").value.trim();
-        const type = document.getElementById("leadType").value;
-        const area = document.getElementById("leadArea").value.trim() || "Bhavnagar";
-        if (!name || !phone) return;
-
-        records.unshift({
-          id: "SC-" + Math.floor(200 + Math.random() * 799),
-          name,
-          phone,
-          type,
-          area,
-          tech: "Unassigned",
-          status: "New Lead"
-        });
-        saveRecords();
-        renderAll();
-        e.target.reset();
-        showToast("Request added to Admin queue!");
-      });
-
-      document.getElementById("resetDemoDataBtn").addEventListener("click", () => {
-        records = DEFAULT_RECORDS.slice();
-        saveRecords();
-        renderAll();
-        showToast("Sample data reset");
-      });
-
-      // Language toggle
+      // Lang & Theme
+      let lang = "gu";
       document.getElementById("langToggleBtn").addEventListener("click", () => {
-        activeLang = activeLang === "gu" ? "en" : "gu";
-        const isGu = activeLang === "gu";
-        document.getElementById("langToggleBtn").textContent = isGu ? "English" : "ગુજરાતી";
-        document.getElementById("mobTitle").textContent = isGu ? "સોલાર લીડ અને AMC સર્વિસ" : "Solar Leads & AMC Service";
-        document.getElementById("mobSub").textContent = isGu
-          ? "નવું સોલાર ઇન્સ્ટોલેશન ક્વોટ અથવા પેનલ ક્લીનિંગ બુક કરો."
-          : "Request a rooftop quote or book quarterly panel maintenance.";
-        document.getElementById("adminTableTitle").textContent = isGu
-          ? "લીડ્સ અને AMC ડિસ્પેચ ક્યુ"
-          : "Leads & AMC Dispatch Queue";
+        lang = lang === "gu" ? "en" : "gu";
+        document.getElementById("langToggleBtn").textContent = lang === "gu" ? "English" : "ગુજરાતી";
+        document.getElementById("appTitle").textContent = lang === "gu" ? "રમેશભાઈ પટેલ • 5kW Rooftop" : "Rameshbhai Patel • 5kW Rooftop";
+        document.getElementById("staffTitle").textContent = lang === "gu" ? "હર્ષ પટેલ • Field Executive" : "Harsh Patel • Field Executive";
       });
 
-      // Theme toggle (shared key with hub)
       function applyTheme(theme) {
-        const isDark = theme === "dark";
-        document.documentElement.classList.toggle("dark", isDark);
-        document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
-        document.getElementById("themeLabel").textContent = isDark ? "Light" : "Dark";
+        const dark = theme === "dark";
+        document.documentElement.classList.toggle("dark", dark);
+        document.getElementById("themeIcon").textContent = dark ? "☀️" : "🌙";
+        document.getElementById("themeLabel").textContent = dark ? "Light" : "Dark";
         try { localStorage.setItem("gv_demos_theme", theme); } catch (_) {}
       }
+      document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark"));
+      try { applyTheme(localStorage.getItem("gv_demos_theme") === "dark" ? "dark" : "light"); } catch (_) { applyTheme("light"); }
 
-      document.getElementById("themeToggleBtn").addEventListener("click", () => {
-        applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
-      });
-
-      try {
-        applyTheme(localStorage.getItem("gv_demos_theme") === "dark" ? "dark" : "light");
-      } catch (_) {
-        applyTheme("light");
-      }
-
-      renderAll();
+      render();
     })();
   </script>
 </body>
