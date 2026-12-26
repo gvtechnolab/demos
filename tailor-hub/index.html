@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>DarjiDesk — Tailor Shop Management Demo</title>
+  <title>DarjiDesk — Tailor Shop Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -32,9 +32,9 @@
     <div id="sidebarBackdrop" class="fixed inset-0 z-30 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden"></div>
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-200 lg:static lg:translate-x-0 dark:border-slate-800 dark:bg-slate-900">
-      <div class="flex items-center gap-3 border-b border-slate-200 px-4 py-4 dark:border-slate-800">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy to-tealbrand text-white shadow-sm">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200/80 bg-white transition-transform duration-200 lg:static lg:translate-x-0 dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex items-center gap-3 border-b border-slate-200/80 px-4 py-4 dark:border-slate-800">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy via-slate-800 to-tealbrand text-white shadow-sm">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <circle cx="6" cy="6" r="3" />
             <circle cx="6" cy="18" r="3" />
@@ -43,43 +43,38 @@
         </div>
         <div class="min-w-0">
           <div class="truncate text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">DarjiDesk</div>
-          <div id="brandSub" class="truncate text-[11px] text-slate-500 dark:text-slate-400">Bhavnagar Tailor ERP</div>
+          <div id="brandSub" class="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400"></div>
         </div>
       </div>
 
       <nav id="navList" class="flex-1 space-y-1 overflow-y-auto px-3 py-4 text-sm font-semibold"></nav>
 
-      <div class="border-t border-slate-200 p-3 dark:border-slate-800">
-        <button type="button" id="resetDataBtn" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-          Reset Demo Data
-        </button>
+      <div class="space-y-2 border-t border-slate-200/80 p-3 dark:border-slate-800">
+        <div class="rounded-xl bg-slate-100/80 px-3 py-2 text-[11px] text-slate-600 dark:bg-slate-800/70 dark:text-slate-300">
+          <span id="storageHint"></span>
+        </div>
+        <button type="button" id="resetDataBtn" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"></button>
       </div>
     </aside>
 
     <!-- Main Column -->
     <div class="flex min-w-0 flex-1 flex-col">
       <!-- Topbar -->
-      <header class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+      <header class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
         <div class="flex items-center gap-3">
-          <button type="button" id="openSidebarBtn" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-700 lg:hidden dark:border-slate-700 dark:text-slate-200" aria-label="Open menu">
-            ☰
-          </button>
+          <button type="button" id="openSidebarBtn" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 text-slate-700 lg:hidden dark:border-slate-700 dark:text-slate-200" aria-label="Menu">☰</button>
           <div>
-            <h1 id="pageTitle" class="text-base font-extrabold text-slate-900 sm:text-lg dark:text-white">Dashboard</h1>
-            <p id="pageSub" class="text-xs text-slate-500 dark:text-slate-400">Tailor shop operations, trials &amp; stitching</p>
+            <h1 id="pageTitle" class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg dark:text-white"></h1>
+            <p id="pageSub" class="text-xs text-slate-500 dark:text-slate-400"></p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="openOrderModalBtn" class="rounded-xl bg-saffron px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-orange-700">
-            + New Order
-          </button>
-          <button type="button" id="langToggleBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
-            English
-          </button>
-          <button type="button" id="themeToggleBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <button type="button" id="openOrderModalBtn" class="rounded-xl bg-saffron px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-orange-700"></button>
+          <button type="button" id="langToggleBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"></button>
+          <button type="button" id="themeToggleBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
             <span id="themeIcon">🌙</span>
-            <span id="themeLabel">Dark</span>
+            <span id="themeLabel"></span>
           </button>
         </div>
       </header>
@@ -88,20 +83,30 @@
       <main class="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6">
         <!-- DASHBOARD -->
         <section id="sec-dashboard" class="space-y-6">
-          <div id="kpiGrid" class="grid grid-cols-2 gap-3 lg:grid-cols-4"></div>
+          <div id="kpiGrid" class="grid grid-cols-2 gap-3.5 lg:grid-cols-4"></div>
 
           <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
-              <div class="mb-3 flex items-center justify-between">
-                <h2 id="dashOrdersTitle" class="text-sm font-extrabold">Upcoming Trials &amp; Deliveries</h2>
-                <button type="button" data-go="orders" class="text-xs font-bold text-teal-600 hover:underline dark:text-teal-400">View All →</button>
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <div>
+                  <h2 id="dashOrdersTitle" class="text-sm font-extrabold"></h2>
+                  <p id="dashOrdersSub" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                </div>
+                <button type="button" data-go="orders" id="viewAllOrdersBtn" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold text-navy transition hover:bg-slate-200 dark:bg-slate-800 dark:text-teal-300"></button>
               </div>
-              <div id="dashScheduleList" class="divide-y divide-slate-200 dark:divide-slate-800"></div>
+              <div id="dashScheduleList" class="divide-y divide-slate-200/80 dark:divide-slate-800"></div>
             </div>
 
-            <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <h2 id="dashDailyTitle" class="mb-3 text-sm font-extrabold">Daily Overview</h2>
-              <div id="dashOverviewBars" class="space-y-3 text-xs"></div>
+            <div class="space-y-4">
+              <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <h2 id="dashDailyTitle" class="mb-3 text-sm font-extrabold"></h2>
+                <div id="dashOverviewBars" class="space-y-3.5 text-xs"></div>
+              </div>
+              <div class="rounded-2xl border border-amber-500/25 bg-amber-500/5 p-4 dark:bg-amber-400/10">
+                <div id="dashBalanceLbl" class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300"></div>
+                <div id="dashBalanceVal" class="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white"></div>
+                <p id="dashBalanceNote" class="mt-1 text-xs text-slate-600 dark:text-slate-300"></p>
+              </div>
             </div>
           </div>
         </section>
@@ -109,8 +114,8 @@
         <!-- CUSTOMERS -->
         <section id="sec-customers" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <input type="search" id="customerSearch" placeholder="Search customer name or phone..." class="w-full max-w-sm rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900" />
-            <button type="button" id="openCustomerModalBtn" class="rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950">+ Add Customer</button>
+            <input type="search" id="customerSearch" class="w-full max-w-sm rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900" />
+            <button type="button" id="openCustomerModalBtn" class="rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950"></button>
           </div>
           <div id="customersGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
         </section>
@@ -120,15 +125,9 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
               <select id="measureCustomerFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"></select>
-              <select id="measureGarmentFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900">
-                <option value="all">All Garments</option>
-                <option value="Shirt">Shirt</option>
-                <option value="Pant">Pant</option>
-                <option value="Suit">Suit</option>
-                <option value="Blouse">Blouse</option>
-              </select>
+              <select id="measureGarmentFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"></select>
             </div>
-            <button type="button" id="openMeasureModalBtn" class="rounded-xl bg-saffron px-4 py-2 text-xs font-bold text-white hover:bg-orange-700">+ Save Measurement</button>
+            <button type="button" id="openMeasureModalBtn" class="rounded-xl bg-saffron px-4 py-2 text-xs font-bold text-white hover:bg-orange-700"></button>
           </div>
           <div id="measurementsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
         </section>
@@ -136,26 +135,28 @@
         <!-- ORDERS & SCHEDULING -->
         <section id="sec-orders" class="hidden space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div id="orderStatusFilters" class="flex flex-wrap gap-2"></div>
-            <input type="search" id="orderSearch" placeholder="Order ID or customer..." class="w-full max-w-xs rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 dark:border-slate-800 dark:bg-slate-900">
+                <button type="button" id="orderViewListBtn" class="rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950"></button>
+                <button type="button" id="orderViewBoardBtn" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300"></button>
+              </div>
+              <div id="orderStatusFilters" class="flex flex-wrap gap-2"></div>
+            </div>
+            <input type="search" id="orderSearch" class="w-full max-w-xs rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
           </div>
-          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+
+          <!-- List View (Responsive Stacked Mobile Cards + Desktop Table) -->
+          <div id="ordersListWrap" class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div class="overflow-x-auto">
               <table class="w-full text-left text-sm">
-                <thead class="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/70">
-                  <tr>
-                    <th class="px-4 py-3">Order</th>
-                    <th class="px-4 py-3">Customer &amp; Garment</th>
-                    <th class="px-4 py-3">Trial / Delivery</th>
-                    <th class="px-4 py-3">Tailor</th>
-                    <th class="px-4 py-3">Amount</th>
-                    <th class="px-4 py-3">Status</th>
-                  </tr>
-                </thead>
-                <tbody id="ordersBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                <thead id="ordersHead" class="hidden bg-slate-50 text-xs uppercase text-slate-500 md:table-header-group dark:bg-slate-800/70"></thead>
+                <tbody id="ordersBody" class="divide-y divide-slate-200/80 dark:divide-slate-800"></tbody>
               </table>
             </div>
           </div>
+
+          <!-- Jira-style Status Board View -->
+          <div id="ordersBoardWrap" class="hidden grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4"></div>
         </section>
 
         <!-- STAFF MANAGEMENT -->
@@ -166,16 +167,12 @@
         <!-- CUSTOMER SERVICE -->
         <section id="sec-service" class="hidden space-y-4">
           <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
-            <form id="serviceForm" class="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <h2 class="text-sm font-extrabold">Log Complaint / Follow-up</h2>
+            <form id="serviceForm" class="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="srvFormTitle" class="text-sm font-extrabold"></h2>
               <select id="srvCustomer" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
-              <select id="srvType" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">
-                <option value="Alteration Request">Alteration Request</option>
-                <option value="Delivery Follow-up">Delivery Follow-up</option>
-                <option value="Fit Complaint">Fit Complaint</option>
-              </select>
-              <textarea id="srvNote" rows="3" required placeholder="Details..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></textarea>
-              <button type="submit" class="w-full rounded-xl bg-navy py-2.5 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950">Add Ticket</button>
+              <select id="srvType" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+              <textarea id="srvNote" rows="3" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></textarea>
+              <button type="submit" id="srvSubmitBtn" class="w-full rounded-xl bg-navy py-2.5 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950"></button>
             </form>
             <div id="serviceList" class="space-y-3 lg:col-span-2"></div>
           </div>
@@ -188,32 +185,28 @@
   <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
       <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
-        <h2 class="text-base font-extrabold">Create Stitching Order</h2>
+        <h2 id="ordModalTitle" class="text-base font-extrabold"></h2>
         <button type="button" data-close="orderModal" class="text-xl text-slate-500">&times;</button>
       </div>
       <form id="orderForm" class="space-y-3">
         <select id="ordCustomer" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
         <div class="grid grid-cols-2 gap-2.5">
-          <select id="ordGarment" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">
-            <option value="Shirt">Shirt</option>
-            <option value="Pant">Pant</option>
-            <option value="Suit">Suit</option>
-            <option value="Blouse">Blouse</option>
-          </select>
-          <input type="number" id="ordAmount" required min="200" value="1450" placeholder="Amount (₹)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+          <select id="ordGarment" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+          <input type="number" id="ordAmount" required min="200" value="1450" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="mb-1 block text-[11px] font-bold text-slate-500">Trial Date</label>
+            <label id="lblTrialDate" class="mb-1 block text-[11px] font-bold text-slate-500"></label>
             <input type="date" id="ordTrial" value="2026-12-30" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
           </div>
           <div>
-            <label class="mb-1 block text-[11px] font-bold text-slate-500">Delivery Date</label>
+            <label id="lblDeliveryDate" class="mb-1 block text-[11px] font-bold text-slate-500"></label>
             <input type="date" id="ordDelivery" value="2027-01-04" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
           </div>
         </div>
+        <input type="number" id="ordAdvance" min="0" value="500" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
         <select id="ordStaff" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
-        <button type="submit" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white hover:bg-orange-700">Save Order</button>
+        <button type="submit" id="ordSubmitBtn" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white hover:bg-orange-700"></button>
       </form>
     </div>
   </div>
@@ -222,14 +215,14 @@
   <div id="customerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
       <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
-        <h2 class="text-base font-extrabold">Add Customer Profile</h2>
+        <h2 id="custModalTitle" class="text-base font-extrabold"></h2>
         <button type="button" data-close="customerModal" class="text-xl text-slate-500">&times;</button>
       </div>
       <form id="customerForm" class="space-y-3">
-        <input type="text" id="custName" required placeholder="Full Name" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
-        <input type="tel" id="custPhone" required placeholder="Mobile (98250...)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
-        <input type="text" id="custArea" placeholder="Area (e.g. Nilambaug, Bhavnagar)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
-        <button type="submit" class="w-full rounded-xl bg-navy py-2.5 text-sm font-bold text-white dark:bg-tealbrand dark:text-slate-950">Save Customer</button>
+        <input type="text" id="custName" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <input type="tel" id="custPhone" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <input type="text" id="custArea" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" id="custSubmitBtn" class="w-full rounded-xl bg-navy py-2.5 text-sm font-bold text-white dark:bg-tealbrand dark:text-slate-950"></button>
       </form>
     </div>
   </div>
@@ -238,20 +231,15 @@
   <div id="measureModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
     <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
       <div class="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
-        <h2 class="text-base font-extrabold">Save Garment Measurement</h2>
+        <h2 id="msrModalTitle" class="text-base font-extrabold"></h2>
         <button type="button" data-close="measureModal" class="text-xl text-slate-500">&times;</button>
       </div>
       <form id="measureForm" class="space-y-3">
         <select id="msrCustomer" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
-        <select id="msrGarment" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800">
-          <option value="Shirt">Shirt</option>
-          <option value="Pant">Pant</option>
-          <option value="Suit">Suit</option>
-          <option value="Blouse">Blouse</option>
-        </select>
-        <input type="text" id="msrSpecs" required placeholder="e.g. Length 28.5, Chest 40, Shoulder 18, Sleeve 24.5" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
-        <input type="text" id="msrNotes" placeholder="Fit notes (slim fit, extra margin)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
-        <button type="submit" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white hover:bg-orange-700">Save Measurement</button>
+        <select id="msrGarment" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+        <input type="text" id="msrSpecs" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <input type="text" id="msrNotes" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" id="msrSubmitBtn" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white hover:bg-orange-700"></button>
       </form>
     </div>
   </div>
@@ -262,41 +250,97 @@
   <script>
     (function () {
       "use strict";
-      const STORAGE_KEY = "gv_tailor_hub_v1";
+      const STORAGE_KEY = "gv_tailor_hub_v2";
       const THEME_KEY = "gv_demos_theme";
 
       const I18N = {
         gu: {
           brandSub: "ભાવનગર ટેલર ERP",
+          storageHint: "ડેટા બ્રાઉઝર (localStorage) માં સેવ થાય છે",
+          resetBtn: "ડેમો ડેટા રીસેટ કરો",
           langBtn: "English",
-          themeDark: "Dark",
-          themeLight: "Light",
+          themeDark: "ડાર્ક",
+          themeLight: "લાઈટ",
           newOrder: "+ નવો ઓર્ડર",
-          resetBtn: "ડેમો ડેટા રીસેટ",
+          viewAll: "બધા જુઓ →",
+          viewList: "લિસ્ટ",
+          viewBoard: "બોર્ડ",
           nav: {
-            dashboard: "Dashboard • ડેશબોર્ડ",
-            customers: "Customers • ગ્રાહકો",
-            measurements: "Measurements • માપ",
-            orders: "Orders • ઓર્ડર",
-            staff: "Staff • કારીગર",
-            service: "Service • સર્વિસ"
+            dashboard: "ડેશબોર્ડ",
+            customers: "ગ્રાહકો",
+            measurements: "માપ બુક",
+            orders: "ઓર્ડર અને ટ્રાયલ",
+            staff: "કારીગર અને લોડ",
+            service: "કસ્ટમર સર્વિસ"
           },
           titles: {
-            dashboard: ["Dashboard", "આજના ઓર્ડર, ટ્રાયલ, ડિલિવરી અને આવક"],
-            customers: ["Customers", "ગ્રાહક પ્રોફાઈલ અને સંપર્ક"],
-            measurements: ["Measurements", "શર્ટ, પેન્ટ, સૂટ અને બ્લાઉઝના માપ"],
-            orders: ["Orders & Scheduling", "ટ્રાયલ તારીખ, ડિલિવરી અને સ્ટેટસ"],
-            staff: ["Staff Management", "કારીગર કામગીરી અને લોડ"],
-            service: ["Customer Service", "ફરિયાદ, અલ્ટરેશન અને ફોલો-અપ"]
-          }
+            dashboard: ["ડેશબોર્ડ", "આજના ઓર્ડર, બાકી કામ, ટ્રાયલ, ડિલિવરી અને આવક"],
+            customers: ["ગ્રાહકો", "ગ્રાહક પ્રોફાઈલ, મોબાઈલ નંબર અને માપનો ઇતિહાસ"],
+            measurements: ["માપ બુક", "શર્ટ, પેન્ટ, સૂટ અને બ્લાઉઝના સાચવેલા માપ"],
+            orders: ["ઓર્ડર અને શેડ્યૂલ", "ટ્રાયલ તારીખ, ડિલિવરી, એડવાન્સ અને સ્ટેટસ"],
+            staff: ["કારીગર સંચાલન", "સિલાઈ કામની ફાળવણી અને વર્કલોડ"],
+            service: ["કસ્ટમર સર્વિસ", "ફરિયાદ, અલ્ટરેશન વિનંતી અને ફોલો-અપ"]
+          },
+          kpi: { orders: "કુલ ઓર્ડર", pending: "બાકી કામ", trials: "ટ્રાયલ તૈયાર", revenue: "કુલ આવક" },
+          dashOrdersTitle: "આગામી ટ્રાયલ અને ડિલિવરી",
+          dashOrdersSub: "સૌથી નજીકની તારીખ મુજબ અગ્રતાક્રમ",
+          dashDailyTitle: "દૈનિક સ્ટેટસ વિગત",
+          dashBalanceLbl: "બાકી લેણું (Balance Due)",
+          dashBalanceNote: "ડિલિવરી વખતે વસૂલવાની રકમ",
+          garments: { Shirt: "શર્ટ", Pant: "પેન્ટ", Suit: "સૂટ", Blouse: "બ્લાઉઝ" },
+          statuses: { Cutting: "કટિંગ", Stitching: "સિલાઈ", "Trial Ready": "ટ્રાયલ તૈયાર", Delivered: "ડિલિવર્ડ" },
+          srvTypes: {
+            "Alteration Request": "અલ્ટરેશન વિનંતી",
+            "Delivery Follow-up": "ડિલિવરી ફોલો-અપ",
+            "Fit Complaint": "ફિટિંગ ફરિયાદ"
+          },
+          srvStatus: { Open: "ચાલુ", Resolved: "ઉકેલાયેલ" },
+          table: ["ઓર્ડર", "ગ્રાહક અને કપડું", "ટ્રાયલ / ડિલિવરી", "કારીગર", "કુલ / બાકી", "સ્ટેટસ"],
+          searchCust: "ગ્રાહકનું નામ કે મોબાઈલ શોધો...",
+          searchOrder: "ઓર્ડર ID કે ગ્રાહક શોધો...",
+          addCust: "+ નવો ગ્રાહક",
+          addMsr: "+ નવું માપ સાચવો",
+          allCust: "બધા ગ્રાહકો",
+          allGarments: "બધા કપડાં",
+          allStatus: "બધા",
+          copySlip: "માપ કોપી",
+          copiedSlip: "માપ સ્લિપ કોપી થઈ!",
+          trialLbl: "ટ્રાયલ",
+          dueLbl: "ડિલિવરી",
+          balLbl: "બાકી",
+          loadLbl: "કામનો લોડ",
+          noTasks: "હાલ કોઈ બાકી કામ નથી",
+          nextStage: "આગળ →",
+          statusChanged: "સ્ટેટસ બદલાયું: ",
+          srvFormTitle: "નવી ફરિયાદ / ફોલો-અપ નોંધો",
+          srvNotePh: "અલ્ટરેશન કે ફોલો-અપ વિગત લખો...",
+          srvSubmit: "ટિકિટ નોંધો",
+          ordModalTitle: "નવો સિલાઈ ઓર્ડર",
+          lblTrialDate: "ટ્રાયલ તારીખ",
+          lblDeliveryDate: "ડિલિવરી તારીખ",
+          ordAdvPh: "એડવાન્સ રકમ (₹)",
+          ordSubmit: "ઓર્ડર સાચવો",
+          custModalTitle: "નવો ગ્રાહક ઉમેરો",
+          custNamePh: "ગ્રાહકનું પૂરું નામ",
+          custPhonePh: "મોબાઈલ (98250...)",
+          custAreaPh: "વિસ્તાર (દા.ત. નીલમબાગ, ભાવનગર)",
+          custSubmit: "ગ્રાહક સાચવો",
+          msrModalTitle: "કપડાનું માપ સાચવો",
+          msrSpecsPh: "દા.ત. લંબાઈ 28.5, છાતી 40, ખભા 18, બાંય 24.5",
+          msrNotesPh: "ફિટિંગ નોંધ (સ્લિમ ફિટ, વધારાનું માર્જિન)",
+          msrSubmit: "માપ સાચવો"
         },
         en: {
           brandSub: "Bhavnagar Tailor ERP",
+          storageHint: "Saved locally in browser (localStorage)",
+          resetBtn: "Reset Demo Data",
           langBtn: "ગુજરાતી",
           themeDark: "Dark",
           themeLight: "Light",
           newOrder: "+ New Order",
-          resetBtn: "Reset Demo Data",
+          viewAll: "View All →",
+          viewList: "List",
+          viewBoard: "Board",
           nav: {
             dashboard: "Dashboard",
             customers: "Customers",
@@ -306,48 +350,100 @@
             service: "Customer Service"
           },
           titles: {
-            dashboard: ["Dashboard", "Daily orders, pending work, trials & revenue"],
-            customers: ["Customers", "Profiles, contact info & history"],
-            measurements: ["Measurements", "Saved shirt, pant, suit & blouse specs"],
-            orders: ["Orders & Scheduling", "Trial dates, deliveries & status"],
-            staff: ["Staff Management", "Stitching assignment & workload"],
-            service: ["Customer Service", "Complaints, alterations & follow-ups"]
-          }
+            dashboard: ["Dashboard", "Orders, pending stitching, trials, deliveries & revenue"],
+            customers: ["Customers", "Profiles, contact numbers & measurement history"],
+            measurements: ["Measurements", "Saved specs for shirts, pants, suits & blouses"],
+            orders: ["Orders & Scheduling", "Trial dates, deliveries, advance & status"],
+            staff: ["Staff Management", "Task assignment & workload tracking"],
+            service: ["Customer Service", "Complaints, alteration requests & follow-ups"]
+          },
+          kpi: { orders: "Total Orders", pending: "Pending Work", trials: "Trial Ready", revenue: "Order Value" },
+          dashOrdersTitle: "Upcoming Trials & Deliveries",
+          dashOrdersSub: "Prioritized by nearest scheduled dates",
+          dashDailyTitle: "Daily Stage Overview",
+          dashBalanceLbl: "Balance Receivable",
+          dashBalanceNote: "Pending collection at delivery",
+          garments: { Shirt: "Shirt", Pant: "Pant", Suit: "Suit", Blouse: "Blouse" },
+          statuses: { Cutting: "Cutting", Stitching: "Stitching", "Trial Ready": "Trial Ready", Delivered: "Delivered" },
+          srvTypes: {
+            "Alteration Request": "Alteration Request",
+            "Delivery Follow-up": "Delivery Follow-up",
+            "Fit Complaint": "Fit Complaint"
+          },
+          srvStatus: { Open: "Open", Resolved: "Resolved" },
+          table: ["Order", "Customer & Garment", "Trial / Delivery", "Tailor", "Total / Due", "Status"],
+          searchCust: "Search customer name or phone...",
+          searchOrder: "Search order ID or customer...",
+          addCust: "+ Add Customer",
+          addMsr: "+ Save Measurement",
+          allCust: "All Customers",
+          allGarments: "All Garments",
+          allStatus: "All",
+          copySlip: "Copy Slip",
+          copiedSlip: "Measurement slip copied!",
+          trialLbl: "Trial",
+          dueLbl: "Due",
+          balLbl: "Due",
+          loadLbl: "load",
+          noTasks: "No active tasks",
+          nextStage: "Next →",
+          statusChanged: "Status updated: ",
+          srvFormTitle: "Log Complaint / Follow-up",
+          srvNotePh: "Alteration or follow-up details...",
+          srvSubmit: "Add Ticket",
+          ordModalTitle: "Create Stitching Order",
+          lblTrialDate: "Trial Date",
+          lblDeliveryDate: "Delivery Date",
+          ordAdvPh: "Advance Amount (₹)",
+          ordSubmit: "Save Order",
+          custModalTitle: "Add Customer Profile",
+          custNamePh: "Full Name",
+          custPhonePh: "Mobile (98250...)",
+          custAreaPh: "Area (e.g. Nilambaug, Bhavnagar)",
+          custSubmit: "Save Customer",
+          msrModalTitle: "Save Garment Measurement",
+          msrSpecsPh: "e.g. Length 28.5, Chest 40, Shoulder 18, Sleeve 24.5",
+          msrNotesPh: "Fit notes (slim fit, extra margin)",
+          msrSubmit: "Save Measurement"
         }
       };
 
+      const STATUS_ORDER = ["Cutting", "Stitching", "Trial Ready", "Delivered"];
+
       const DEFAULTS = {
         customers: [
-          { id: "C-101", name: "Jayeshbhai Gohil", phone: "9825011101", area: "Nilambaug, Bhavnagar" },
-          { id: "C-102", name: "Meenaben Shah", phone: "9825022202", area: "Kaliyabid, Bhavnagar" },
-          { id: "C-103", name: "Pratikbhai Joshi", phone: "9825033303", area: "Waghawadi Rd" }
+          { id: "C-101", name: "જયેશભાઈ ગોહિલ", phone: "9825011101", area: "નીલમબાગ, ભાવનગર" },
+          { id: "C-102", name: "મીનાબેન શાહ", phone: "9825022202", area: "કાળિયાબીડ, ભાવનગર" },
+          { id: "C-103", name: "પ્રતિકભાઈ જોષી", phone: "9825033303", area: "વાઘાવાડી રોડ" }
         ],
         measurements: [
-          { id: "M-1", customerId: "C-101", garment: "Shirt", specs: "Length 28.5, Chest 40, Shoulder 18, Sleeve 24.5", notes: "Slim fit, fused collar" },
-          { id: "M-2", customerId: "C-101", garment: "Pant", specs: "Length 39.5, Waist 33, Hip 39, Bottom 15.5", notes: "Single pleat, no cuff" },
-          { id: "M-3", customerId: "C-102", garment: "Blouse", specs: "Length 14.5, Chest 36, Shoulder 14, Sleeve 10", notes: "Back hook, padded" },
-          { id: "M-4", customerId: "C-103", garment: "Suit", specs: "Coat Len 29.5, Chest 42, Waist 36, Trouser 40", notes: "Wedding double-vent" }
+          { id: "M-1", customerId: "C-101", garment: "Shirt", specs: "લંબાઈ 28.5, છાતી 40, ખભા 18, બાંય 24.5", notes: "સ્લિમ ફિટ, ફ્યુઝ્ડ કોલર" },
+          { id: "M-2", customerId: "C-101", garment: "Pant", specs: "લંબાઈ 39.5, કમર 33, હિપ 39, મોરી 15.5", notes: "સિંગલ પ્લીટ, કફ વગર" },
+          { id: "M-3", customerId: "C-102", garment: "Blouse", specs: "લંબાઈ 14.5, છાતી 36, ખભા 14, બાંય 10", notes: "પાછળ હૂક, પેડેડ" },
+          { id: "M-4", customerId: "C-103", garment: "Suit", specs: "કોટ 29.5, છાતી 42, કમર 36, પેન્ટ 40", notes: "વેડિંગ ડબલ-વેન્ટ" }
         ],
         staff: [
-          { id: "S-1", name: "Mahesh Master", role: "Cutting & Suit Specialist", capacity: 8 },
-          { id: "S-2", name: "Raju Bhai", role: "Shirt & Pant Karigar", capacity: 10 },
-          { id: "S-3", name: "Kavita Ben", role: "Blouse & Boutique Master", capacity: 7 }
+          { id: "S-1", name: "મહેશ માસ્ટર", role: "કટિંગ અને સૂટ સ્પેશિયાલિસ્ટ", capacity: 8 },
+          { id: "S-2", name: "રાજુભાઈ", role: "શર્ટ અને પેન્ટ કારીગર", capacity: 10 },
+          { id: "S-3", name: "કવિતાબેન", role: "બ્લાઉઝ અને બુટિક માસ્ટર", capacity: 7 }
         ],
         orders: [
-          { id: "ORD-501", customerId: "C-101", garment: "Shirt", trialDate: "2026-12-28", deliveryDate: "2027-01-02", staffId: "S-2", amount: 1150, status: "Stitching" },
-          { id: "ORD-502", customerId: "C-102", garment: "Blouse", trialDate: "2026-12-27", deliveryDate: "2026-12-30", staffId: "S-3", amount: 1850, status: "Trial Ready" },
-          { id: "ORD-503", customerId: "C-103", garment: "Suit", trialDate: "2026-12-29", deliveryDate: "2027-01-07", staffId: "S-1", amount: 6400, status: "Cutting" },
-          { id: "ORD-504", customerId: "C-101", garment: "Pant", trialDate: "2026-12-20", deliveryDate: "2026-12-24", staffId: "S-2", amount: 1350, status: "Delivered" }
+          { id: "ORD-501", customerId: "C-101", garment: "Shirt", trialDate: "2026-12-28", deliveryDate: "2027-01-02", staffId: "S-2", amount: 1150, advance: 500, status: "Stitching" },
+          { id: "ORD-502", customerId: "C-102", garment: "Blouse", trialDate: "2026-12-27", deliveryDate: "2026-12-30", staffId: "S-3", amount: 1850, advance: 1000, status: "Trial Ready" },
+          { id: "ORD-503", customerId: "C-103", garment: "Suit", trialDate: "2026-12-29", deliveryDate: "2027-01-07", staffId: "S-1", amount: 6400, advance: 3000, status: "Cutting" },
+          { id: "ORD-504", customerId: "C-101", garment: "Pant", trialDate: "2026-12-20", deliveryDate: "2026-12-24", staffId: "S-2", amount: 1350, advance: 1350, status: "Delivered" }
         ],
         serviceTickets: [
-          { id: "SRV-11", customerId: "C-102", type: "Alteration Request", note: "Slightly tighten blouse armhole after trial", status: "Open" },
-          { id: "SRV-12", customerId: "C-103", type: "Delivery Follow-up", note: "Confirmed SMS reminder for 29 Dec suit trial", status: "Resolved" }
+          { id: "SRV-11", customerId: "C-102", type: "Alteration Request", note: "ટ્રાયલ પછી બ્લાઉઝની બાંયમાં થોડું ટાઈટ કરવું", status: "Open" },
+          { id: "SRV-12", customerId: "C-103", type: "Delivery Follow-up", note: "29 ડિસેમ્બરના સૂટ ટ્રાયલ માટે WhatsApp રિમાઈન્ડર મોકલ્યું", status: "Resolved" }
         ]
       };
 
       let state = loadState();
       let activeSection = "dashboard";
       let orderStatusFilter = "all";
+      let ordersViewMode = "list";
+      let draggedOrderId = null;
       let lang = "gu";
 
       function loadState() {
@@ -371,9 +467,9 @@
         clearTimeout(toast._t);
         toast._t = setTimeout(() => { el.classList.remove("opacity-100", "translate-y-0"); el.classList.add("opacity-0", "translate-y-2"); }, 2200);
       }
-      function getCustomer(id) { return state.customers.find((c) => c.id === id) || { name: "Customer", phone: "", area: "" }; }
-      function getStaff(id) { return state.staff.find((s) => s.id === id) || { name: "Unassigned", role: "" }; }
-
+      function getCustomer(id) { return state.customers.find((c) => c.id === id) || { name: "—", phone: "", area: "" }; }
+      function garmentLabel(g) { return I18N[lang].garments[g] || g; }
+      function statusLabel(st) { return I18N[lang].statuses[st] || st; }
       function statusBadge(st) {
         if (st === "Delivered") return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
         if (st === "Trial Ready") return "bg-teal-500/15 text-teal-700 dark:text-teal-300";
@@ -381,13 +477,95 @@
         return "bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300";
       }
 
+      function buildWaLink(phone, text) {
+        const digits = String(phone || "").replace(/\D/g, "");
+        const full = digits.length === 10 ? "91" + digits : digits;
+        return `https://wa.me/${full}?text=${encodeURIComponent(text)}`;
+      }
+      function waReminderMsg(kind, customer, order) {
+        const g = garmentLabel(order.garment);
+        if (lang === "gu") {
+          return kind === "trial"
+            ? `નમસ્તે ${customer.name}, તમારા ${g} (${order.id}) નું ટ્રાયલ ${order.trialDate} ના રોજ રાખેલ છે. - DarjiDesk`
+            : `નમસ્તે ${customer.name}, તમારો ${g} (${order.id}) ઓર્ડર ${order.deliveryDate} ના રોજ ડિલિવરી માટે તૈયાર થશે. - DarjiDesk`;
+        }
+        return kind === "trial"
+          ? `Hello ${customer.name}, your ${g} (${order.id}) trial is scheduled for ${order.trialDate}. - DarjiDesk`
+          : `Hello ${customer.name}, your ${g} (${order.id}) order is scheduled for delivery on ${order.deliveryDate}. - DarjiDesk`;
+      }
+
+      function setOrderStatus(orderId, newStatus) {
+        const ord = state.orders.find((x) => x.id === orderId);
+        if (!ord || ord.status === newStatus) return;
+        ord.status = newStatus;
+        saveState();
+        renderDashboard();
+        renderOrders();
+        renderStaff();
+        toast(I18N[lang].statusChanged + statusLabel(newStatus));
+      }
+
       function populateSelects() {
+        const t = I18N[lang];
         const custOpts = state.customers.map((c) => `<option value="${esc(c.id)}">${esc(c.name)} (${esc(c.id)})</option>`).join("");
         document.getElementById("ordCustomer").innerHTML = custOpts;
         document.getElementById("msrCustomer").innerHTML = custOpts;
         document.getElementById("srvCustomer").innerHTML = custOpts;
-        document.getElementById("measureCustomerFilter").innerHTML = `<option value="all">All Customers</option>` + custOpts;
+        const curC = document.getElementById("measureCustomerFilter").value || "all";
+        document.getElementById("measureCustomerFilter").innerHTML = `<option value="all">${esc(t.allCust)}</option>` + custOpts;
+        document.getElementById("measureCustomerFilter").value = curC;
+
         document.getElementById("ordStaff").innerHTML = state.staff.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+
+        const gOpts = ["Shirt", "Pant", "Suit", "Blouse"].map((g) => `<option value="${g}">${esc(garmentLabel(g))}</option>`).join("");
+        document.getElementById("ordGarment").innerHTML = gOpts;
+        document.getElementById("msrGarment").innerHTML = gOpts;
+        const curG = document.getElementById("measureGarmentFilter").value || "all";
+        document.getElementById("measureGarmentFilter").innerHTML = `<option value="all">${esc(t.allGarments)}</option>` + gOpts;
+        document.getElementById("measureGarmentFilter").value = curG;
+
+        document.getElementById("srvType").innerHTML = Object.keys(t.srvTypes).map((k) => `<option value="${k}">${esc(t.srvTypes[k])}</option>`).join("");
+      }
+
+      function renderStaticLabels() {
+        const t = I18N[lang];
+        document.documentElement.lang = lang;
+        document.getElementById("brandSub").textContent = t.brandSub;
+        document.getElementById("storageHint").textContent = t.storageHint;
+        document.getElementById("resetDataBtn").textContent = t.resetBtn;
+        document.getElementById("langToggleBtn").textContent = t.langBtn;
+        document.getElementById("openOrderModalBtn").textContent = t.newOrder;
+        document.getElementById("viewAllOrdersBtn").textContent = t.viewAll;
+        document.getElementById("orderViewListBtn").textContent = t.viewList;
+        document.getElementById("orderViewBoardBtn").textContent = t.viewBoard;
+        document.getElementById("dashOrdersTitle").textContent = t.dashOrdersTitle;
+        document.getElementById("dashOrdersSub").textContent = t.dashOrdersSub;
+        document.getElementById("dashDailyTitle").textContent = t.dashDailyTitle;
+        document.getElementById("dashBalanceLbl").textContent = t.dashBalanceLbl;
+        document.getElementById("dashBalanceNote").textContent = t.dashBalanceNote;
+        document.getElementById("customerSearch").placeholder = t.searchCust;
+        document.getElementById("orderSearch").placeholder = t.searchOrder;
+        document.getElementById("openCustomerModalBtn").textContent = t.addCust;
+        document.getElementById("openMeasureModalBtn").textContent = t.addMsr;
+        document.getElementById("srvFormTitle").textContent = t.srvFormTitle;
+        document.getElementById("srvNote").placeholder = t.srvNotePh;
+        document.getElementById("srvSubmitBtn").textContent = t.srvSubmit;
+        document.getElementById("ordModalTitle").textContent = t.ordModalTitle;
+        document.getElementById("lblTrialDate").textContent = t.lblTrialDate;
+        document.getElementById("lblDeliveryDate").textContent = t.lblDeliveryDate;
+        document.getElementById("ordAdvance").placeholder = t.ordAdvPh;
+        document.getElementById("ordSubmitBtn").textContent = t.ordSubmit;
+        document.getElementById("custModalTitle").textContent = t.custModalTitle;
+        document.getElementById("custName").placeholder = t.custNamePh;
+        document.getElementById("custPhone").placeholder = t.custPhonePh;
+        document.getElementById("custArea").placeholder = t.custAreaPh;
+        document.getElementById("custSubmitBtn").textContent = t.custSubmit;
+        document.getElementById("msrModalTitle").textContent = t.msrModalTitle;
+        document.getElementById("msrSpecs").placeholder = t.msrSpecsPh;
+        document.getElementById("msrNotes").placeholder = t.msrNotesPh;
+        document.getElementById("msrSubmitBtn").textContent = t.msrSubmit;
+        document.getElementById("ordersHead").innerHTML = `<tr>${t.table.map((h) => `<th class="px-4 py-3">${esc(h)}</th>`).join("")}</tr>`;
+        applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
       }
 
       function renderNav() {
@@ -396,51 +574,46 @@
         document.getElementById("navList").innerHTML = keys.map((k) => {
           const active = activeSection === k;
           const cls = active
-            ? "bg-navy text-white dark:bg-tealbrand dark:text-slate-950"
+            ? "bg-navy text-white shadow-sm dark:bg-tealbrand dark:text-slate-950"
             : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800";
           return `<button type="button" data-nav="${k}" class="flex w-full items-center rounded-xl px-3 py-2.5 text-left transition ${cls}">${esc(t.nav[k])}</button>`;
         }).join("");
 
         document.querySelectorAll("[data-nav]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeSection = btn.dataset.nav;
-            closeSidebar();
-            render();
-          });
+          btn.addEventListener("click", () => { activeSection = btn.dataset.nav; closeSidebar(); render(); });
         });
 
         const [title, sub] = t.titles[activeSection];
         document.getElementById("pageTitle").textContent = title;
         document.getElementById("pageSub").textContent = sub;
-        document.getElementById("brandSub").textContent = t.brandSub;
-        document.getElementById("langToggleBtn").textContent = t.langBtn;
-        document.getElementById("openOrderModalBtn").textContent = t.newOrder;
-        document.getElementById("resetDataBtn").textContent = t.resetBtn;
       }
 
       function renderDashboard() {
+        const t = I18N[lang];
         const pending = state.orders.filter((o) => o.status !== "Delivered").length;
         const trials = state.orders.filter((o) => o.status === "Trial Ready").length;
         const revenue = state.orders.reduce((s, o) => s + Number(o.amount || 0), 0);
+        const balance = state.orders.reduce((s, o) => s + Math.max(0, Number(o.amount || 0) - Number(o.advance || 0)), 0);
 
         document.getElementById("kpiGrid").innerHTML = [
-          { lbl: "Total Orders", val: state.orders.length, cls: "text-navy dark:text-blue-400" },
-          { lbl: "Pending Work", val: pending, cls: "text-saffron" },
-          { lbl: "Trial Ready", val: trials, cls: "text-teal-600 dark:text-teal-400" },
-          { lbl: "Order Value", val: "₹" + revenue.toLocaleString("en-IN"), cls: "text-slate-900 dark:text-white" }
-        ].map((k) => `<div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="text-xs text-slate-500">${k.lbl}</div><div class="mt-1 text-2xl font-extrabold ${k.cls}">${k.val}</div></div>`).join("");
+          { lbl: t.kpi.orders, val: state.orders.length, cls: "text-navy dark:text-blue-400" },
+          { lbl: t.kpi.pending, val: pending, cls: "text-saffron" },
+          { lbl: t.kpi.trials, val: trials, cls: "text-teal-600 dark:text-teal-400" },
+          { lbl: t.kpi.revenue, val: "₹" + revenue.toLocaleString("en-IN"), cls: "text-slate-900 dark:text-white" }
+        ].map((k) => `<div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="text-xs font-medium text-slate-500 dark:text-slate-400">${esc(k.lbl)}</div><div class="mt-1 text-2xl font-extrabold ${k.cls}">${esc(k.val)}</div></div>`).join("");
+
+        document.getElementById("dashBalanceVal").textContent = "₹" + balance.toLocaleString("en-IN");
 
         document.getElementById("dashScheduleList").innerHTML = state.orders.slice(0, 4).map((o) => {
           const c = getCustomer(o.customerId);
-          return `<div class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"><div><div class="font-bold">${esc(o.id)} · ${esc(c.name)} (${esc(o.garment)})</div><div class="text-xs text-slate-500">Trial: ${esc(o.trialDate)} → Delivery: ${esc(o.deliveryDate)}</div></div><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${statusBadge(o.status)}">${esc(o.status)}</span></div>`;
+          return `<div class="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"><div><div class="font-bold">${esc(o.id)} · ${esc(c.name)} <span class="text-xs font-semibold text-slate-500">(${esc(garmentLabel(o.garment))})</span></div><div class="text-xs text-slate-500">${esc(t.trialLbl)}: ${esc(o.trialDate)} → ${esc(t.dueLbl)}: ${esc(o.deliveryDate)}</div></div><span class="rounded-full px-2.5 py-0.5 text-xs font-bold ${statusBadge(o.status)}">${esc(statusLabel(o.status))}</span></div>`;
         }).join("");
 
         const total = Math.max(state.orders.length, 1);
-        const statuses = ["Cutting", "Stitching", "Trial Ready", "Delivered"];
-        document.getElementById("dashOverviewBars").innerHTML = statuses.map((st) => {
+        document.getElementById("dashOverviewBars").innerHTML = STATUS_ORDER.map((st) => {
           const count = state.orders.filter((o) => o.status === st).length;
           const pct = Math.round((count / total) * 100);
-          return `<div><div class="mb-1 flex justify-between font-semibold"><span>${st}</span><span>${count}</span></div><div class="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-tealbrand" style="width:${pct}%"></div></div></div>`;
+          return `<div><div class="mb-1 flex justify-between font-semibold"><span>${esc(statusLabel(st))}</span><span>${count}</span></div><div class="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-tealbrand" style="width:${pct}%"></div></div></div>`;
         }).join("");
       }
 
@@ -450,11 +623,12 @@
         document.getElementById("customersGrid").innerHTML = list.map((c) => {
           const ordCount = state.orders.filter((o) => o.customerId === c.id).length;
           const msrCount = state.measurements.filter((m) => m.customerId === c.id).length;
-          return `<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="flex items-start justify-between"><div><h3 class="text-base font-extrabold">${esc(c.name)}</h3><div class="text-xs text-slate-500">${esc(c.phone)} · ${esc(c.area)}</div></div><span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold dark:bg-slate-800">${esc(c.id)}</span></div><div class="mt-4 flex gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300"><span>${ordCount} Orders</span><span>•</span><span>${msrCount} Saved Specs</span></div></div>`;
-        }).join("") || `<p class="text-sm text-slate-500">No matching customers.</p>`;
+          return `<div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="flex items-start justify-between"><div><h3 class="text-base font-extrabold">${esc(c.name)}</h3><div class="text-xs text-slate-500">${esc(c.phone)} · ${esc(c.area)}</div></div><span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold dark:bg-slate-800">${esc(c.id)}</span></div><div class="mt-4 flex gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300"><span>${ordCount} ${lang === "gu" ? "ઓર્ડર" : "Orders"}</span><span>•</span><span>${msrCount} ${lang === "gu" ? "માપ" : "Specs"}</span></div></div>`;
+        }).join("") || `<p class="text-sm text-slate-500">—</p>`;
       }
 
       function renderMeasurements() {
+        const t = I18N[lang];
         const custFilter = document.getElementById("measureCustomerFilter").value;
         const gFilter = document.getElementById("measureGarmentFilter").value;
         const list = state.measurements.filter((m) =>
@@ -463,56 +637,174 @@
         );
         document.getElementById("measurementsGrid").innerHTML = list.map((m) => {
           const c = getCustomer(m.customerId);
-          return `<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="flex items-center justify-between"><span class="text-sm font-extrabold">${esc(c.name)}</span><span class="rounded-full bg-orange-500/15 px-2.5 py-0.5 text-xs font-bold text-orange-700 dark:text-orange-300">${esc(m.garment)}</span></div><p class="mt-2 font-mono text-xs text-slate-700 dark:text-slate-200">${esc(m.specs)}</p><p class="mt-1.5 text-xs text-slate-500">${esc(m.notes || "")}</p></div>`;
-        }).join("") || `<p class="text-sm text-slate-500">No measurements found.</p>`;
+          const slipText = `${c.name} (${garmentLabel(m.garment)}): ${m.specs}`;
+          return `<div class="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div><div class="flex items-center justify-between gap-2"><span class="text-sm font-extrabold">${esc(c.name)}</span><span class="rounded-full bg-orange-500/15 px-2.5 py-0.5 text-xs font-bold text-orange-700 dark:text-orange-300">${esc(garmentLabel(m.garment))}</span></div><p class="mt-2.5 rounded-xl bg-slate-50 p-3 text-xs font-semibold text-slate-800 dark:bg-slate-800/70 dark:text-slate-100">${esc(m.specs)}</p><p class="mt-2 text-xs text-slate-500">${esc(m.notes || "")}</p></div><div class="mt-3 flex justify-end"><button type="button" data-slip="${esc(slipText)}" class="slip-btn rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-bold hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">${esc(t.copySlip)}</button></div></div>`;
+        }).join("") || `<p class="text-sm text-slate-500">—</p>`;
+
+        document.querySelectorAll(".slip-btn").forEach((btn) => btn.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(btn.dataset.slip).catch(() => {});
+          toast(t.copiedSlip);
+        }));
       }
 
       function renderOrders() {
-        const statuses = ["all", "Cutting", "Stitching", "Trial Ready", "Delivered"];
-        document.getElementById("orderStatusFilters").innerHTML = statuses.map((st) => {
+        const t = I18N[lang];
+        document.getElementById("orderViewListBtn").className =
+          ordersViewMode === "list"
+            ? "rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950"
+            : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300";
+        document.getElementById("orderViewBoardBtn").className =
+          ordersViewMode === "board"
+            ? "rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950"
+            : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 dark:text-slate-300";
+
+        document.getElementById("orderStatusFilters").innerHTML = ["all", ...STATUS_ORDER].map((st) => {
           const active = orderStatusFilter === st;
-          return `<button type="button" data-ost="${st}" class="rounded-full border px-3 py-1 text-xs font-bold ${active ? "border-navy bg-navy text-white dark:border-tealbrand dark:bg-tealbrand dark:text-slate-950" : "border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900"}">${st === "all" ? "All" : st}</button>`;
+          return `<button type="button" data-ost="${st}" class="rounded-full border px-3 py-1 text-xs font-bold ${active ? "border-navy bg-navy text-white dark:border-tealbrand dark:bg-tealbrand dark:text-slate-950" : "border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900"}">${st === "all" ? esc(t.allStatus) : esc(statusLabel(st))}</button>`;
         }).join("");
         document.querySelectorAll("[data-ost]").forEach((b) => b.addEventListener("click", () => { orderStatusFilter = b.dataset.ost; renderOrders(); }));
 
         const q = (document.getElementById("orderSearch").value || "").trim().toLowerCase();
-        const list = state.orders.filter((o) => {
+        const filtered = state.orders.filter((o) => {
           if (orderStatusFilter !== "all" && o.status !== orderStatusFilter) return false;
           const c = getCustomer(o.customerId);
-          return !q || `${o.id} ${c.name} ${o.garment}`.toLowerCase().includes(q);
+          return !q || `${o.id} ${c.name} ${o.garment} ${garmentLabel(o.garment)}`.toLowerCase().includes(q);
         });
 
-        document.getElementById("ordersBody").innerHTML = list.map((o) => {
+        document.getElementById("ordersListWrap").classList.toggle("hidden", ordersViewMode !== "list");
+        document.getElementById("ordersBoardWrap").classList.toggle("hidden", ordersViewMode !== "board");
+
+        // List rows (Responsive Stacked Mobile Cards + Desktop Table)
+        document.getElementById("ordersBody").innerHTML = filtered.map((o) => {
           const c = getCustomer(o.customerId);
-          return `<tr><td class="px-4 py-3 font-mono text-xs font-bold">${esc(o.id)}</td><td class="px-4 py-3"><div class="font-bold">${esc(c.name)}</div><div class="text-xs text-slate-500">${esc(o.garment)}</div></td><td class="px-4 py-3 text-xs"><div>Trial: ${esc(o.trialDate)}</div><div class="text-slate-500">Due: ${esc(o.deliveryDate)}</div></td><td class="px-4 py-3 text-xs"><select data-oid="${esc(o.id)}" class="ord-staff rounded border border-slate-300 bg-white px-2 py-1 dark:border-slate-700 dark:bg-slate-800">${state.staff.map((s) => `<option value="${esc(s.id)}" ${o.staffId === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select></td><td class="px-4 py-3 font-semibold">₹${Number(o.amount).toLocaleString("en-IN")}</td><td class="px-4 py-3"><select data-oid="${esc(o.id)}" class="ord-status rounded border border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-slate-700 dark:bg-slate-800">${["Cutting", "Stitching", "Trial Ready", "Delivered"].map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}</select></td></tr>`;
+          const due = Math.max(0, Number(o.amount || 0) - Number(o.advance || 0));
+          const trialUrl = buildWaLink(c.phone, waReminderMsg("trial", c, o));
+          const delUrl = buildWaLink(c.phone, waReminderMsg("delivery", c, o));
+          return `
+            <tr class="block space-y-3 p-4 md:table-row md:space-y-0 md:p-0">
+              <td class="flex items-center justify-between md:table-cell md:px-4 md:py-3">
+                <span class="text-[11px] font-bold uppercase text-slate-400 md:hidden">${esc(t.table[0])}</span>
+                <span class="font-mono text-xs font-bold">${esc(o.id)}</span>
+              </td>
+              <td class="block md:table-cell md:px-4 md:py-3">
+                <div class="font-bold text-slate-900 dark:text-white">${esc(c.name)}</div>
+                <div class="text-xs text-slate-500">${esc(garmentLabel(o.garment))}</div>
+              </td>
+              <td class="block text-xs md:table-cell md:px-4 md:py-3">
+                <div class="flex flex-wrap gap-x-3 gap-y-1">
+                  <span>${esc(t.trialLbl)}: <strong>${esc(o.trialDate)}</strong></span>
+                  <span class="text-slate-500">${esc(t.dueLbl)}: <strong>${esc(o.deliveryDate)}</strong></span>
+                </div>
+                <div class="mt-2 flex flex-wrap gap-1.5">
+                  <a href="${esc(trialUrl)}" target="_blank" rel="noopener" class="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300">WA ${esc(t.trialLbl)}</a>
+                  <a href="${esc(delUrl)}" target="_blank" rel="noopener" class="rounded-lg bg-teal-500/15 px-2.5 py-1 text-[11px] font-bold text-teal-700 hover:bg-teal-500/25 dark:text-teal-300">WA ${esc(t.dueLbl)}</a>
+                </div>
+              </td>
+              <td class="grid grid-cols-2 gap-2 md:table-cell md:px-4 md:py-3">
+                <select data-oid="${esc(o.id)}" class="ord-staff w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs md:py-1 dark:border-slate-700 dark:bg-slate-800">${state.staff.map((s) => `<option value="${esc(s.id)}" ${o.staffId === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</select>
+                <select data-oid="${esc(o.id)}" class="ord-status w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold md:hidden dark:border-slate-700 dark:bg-slate-800">${STATUS_ORDER.map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${esc(statusLabel(st))}</option>`).join("")}</select>
+              </td>
+              <td class="flex items-center justify-between text-xs md:table-cell md:px-4 md:py-3">
+                <div>
+                  <div class="font-bold">₹${Number(o.amount).toLocaleString("en-IN")}</div>
+                  <div class="${due ? "font-semibold text-saffron" : "text-emerald-600"}">${esc(t.balLbl)}: ₹${due.toLocaleString("en-IN")}</div>
+                </div>
+                <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold md:hidden ${statusBadge(o.status)}">${esc(statusLabel(o.status))}</span>
+              </td>
+              <td class="hidden md:table-cell md:px-4 md:py-3">
+                <select data-oid="${esc(o.id)}" class="ord-status rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-bold dark:border-slate-700 dark:bg-slate-800">${STATUS_ORDER.map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${esc(statusLabel(st))}</option>`).join("")}</select>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        // Jira-style status columns with drag-and-drop & mobile quick next-stage button
+        const boardEl = document.getElementById("ordersBoardWrap");
+        boardEl.innerHTML = STATUS_ORDER.map((st, sIdx) => {
+          const colOrders = filtered.filter((o) => o.status === st);
+          const nextSt = STATUS_ORDER[sIdx + 1] || null;
+          const cards = colOrders.map((o) => {
+            const c = getCustomer(o.customerId);
+            const trialUrl = buildWaLink(c.phone, waReminderMsg("trial", c, o));
+            const delUrl = buildWaLink(c.phone, waReminderMsg("delivery", c, o));
+            const nextBtn = nextSt
+              ? `<button type="button" data-next-oid="${esc(o.id)}" data-next-st="${nextSt}" class="ml-auto rounded bg-navy px-2 py-0.5 text-[10px] font-bold text-white dark:bg-tealbrand dark:text-slate-950">${esc(t.nextStage)}</button>`
+              : "";
+            return `
+              <div draggable="true" data-drag-oid="${esc(o.id)}" class="cursor-grab rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm active:cursor-grabbing dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                  <span class="font-mono">${esc(o.id)}</span>
+                  <span>₹${Number(o.amount).toLocaleString("en-IN")}</span>
+                </div>
+                <div class="mt-1 text-sm font-extrabold">${esc(c.name)}</div>
+                <div class="text-xs text-slate-500">${esc(garmentLabel(o.garment))} · ${esc(t.dueLbl)} ${esc(o.deliveryDate)}</div>
+                <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  <a href="${esc(trialUrl)}" target="_blank" rel="noopener" class="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">WA ${esc(t.trialLbl)}</a>
+                  <a href="${esc(delUrl)}" target="_blank" rel="noopener" class="rounded bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-700 dark:text-teal-300">WA ${esc(t.dueLbl)}</a>
+                  ${nextBtn}
+                </div>
+              </div>
+            `;
+          }).join("") || `<div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-400 dark:border-slate-700">—</div>`;
+
+          return `
+            <div data-drop-status="${st}" class="flex min-h-[240px] flex-col rounded-2xl border border-slate-200/90 bg-slate-100/80 p-3 dark:border-slate-800 dark:bg-slate-900/60">
+              <div class="mb-2.5 flex items-center justify-between px-1">
+                <span class="rounded-full px-2.5 py-0.5 text-xs font-extrabold ${statusBadge(st)}">${esc(statusLabel(st))}</span>
+                <span class="text-xs font-bold text-slate-500">${colOrders.length}</span>
+              </div>
+              <div class="space-y-2.5">${cards}</div>
+            </div>
+          `;
         }).join("");
 
         document.querySelectorAll(".ord-staff").forEach((sel) => sel.addEventListener("change", (e) => {
           const ord = state.orders.find((x) => x.id === e.target.dataset.oid);
-          if (ord) { ord.staffId = e.target.value; saveState(); renderDashboard(); toast("Tailor assigned"); }
+          if (ord) { ord.staffId = e.target.value; saveState(); renderDashboard(); toast("OK"); }
         }));
-        document.querySelectorAll(".ord-status").forEach((sel) => sel.addEventListener("change", (e) => {
-          const ord = state.orders.find((x) => x.id === e.target.dataset.oid);
-          if (ord) { ord.status = e.target.value; saveState(); renderDashboard(); toast("Order status updated"); }
-        }));
+        document.querySelectorAll(".ord-status").forEach((sel) => sel.addEventListener("change", (e) => setOrderStatus(e.target.dataset.oid, e.target.value)));
+        document.querySelectorAll("[data-next-oid]").forEach((btn) => btn.addEventListener("click", () => setOrderStatus(btn.dataset.nextOid, btn.dataset.nextSt)));
+
+        document.querySelectorAll("[data-drag-oid]").forEach((card) => {
+          card.addEventListener("dragstart", (e) => {
+            draggedOrderId = card.dataset.dragOid;
+            if (e.dataTransfer) e.dataTransfer.setData("text/plain", draggedOrderId);
+          });
+        });
+
+        document.querySelectorAll("[data-drop-status]").forEach((col) => {
+          col.addEventListener("dragover", (e) => { e.preventDefault(); col.classList.add("ring-2", "ring-tealbrand"); });
+          col.addEventListener("dragleave", () => col.classList.remove("ring-2", "ring-tealbrand"));
+          col.addEventListener("drop", (e) => {
+            e.preventDefault();
+            col.classList.remove("ring-2", "ring-tealbrand");
+            const id = (e.dataTransfer && e.dataTransfer.getData("text/plain")) || draggedOrderId;
+            if (id) setOrderStatus(id, col.dataset.dropStatus);
+            draggedOrderId = null;
+          });
+        });
       }
 
       function renderStaff() {
+        const t = I18N[lang];
         document.getElementById("staffGrid").innerHTML = state.staff.map((s) => {
           const activeOrders = state.orders.filter((o) => o.staffId === s.id && o.status !== "Delivered");
           const pct = Math.min(100, Math.round((activeOrders.length / Math.max(s.capacity, 1)) * 100));
-          return `<div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="flex items-center justify-between"><div><h3 class="text-base font-extrabold">${esc(s.name)}</h3><div class="text-xs text-slate-500">${esc(s.role)}</div></div><span class="text-xs font-bold text-teal-600">${activeOrders.length}/${s.capacity} load</span></div><div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-saffron" style="width:${pct}%"></div></div><div class="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-300">${activeOrders.map((o) => `<div>• ${esc(o.id)} — ${esc(o.garment)} (${esc(o.status)})</div>`).join("") || "<div>No active tasks</div>"}</div></div>`;
+          return `<div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="flex items-center justify-between"><div><h3 class="text-base font-extrabold">${esc(s.name)}</h3><div class="text-xs text-slate-500">${esc(s.role)}</div></div><span class="text-xs font-bold text-teal-600">${activeOrders.length}/${s.capacity} ${esc(t.loadLbl)}</span></div><div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div class="h-full rounded-full bg-saffron" style="width:${pct}%"></div></div><div class="mt-3 space-y-1 text-xs text-slate-600 dark:text-slate-300">${activeOrders.map((o) => `<div>• ${esc(o.id)} — ${esc(garmentLabel(o.garment))} (${esc(statusLabel(o.status))})</div>`).join("") || `<div>${esc(t.noTasks)}</div>`}</div></div>`;
         }).join("");
       }
 
       function renderService() {
-        document.getElementById("serviceList").innerHTML = state.serviceTickets.map((t) => {
-          const c = getCustomer(t.customerId);
-          return `<div class="flex items-start justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div><div class="text-xs font-bold text-slate-500">${esc(t.id)} · ${esc(c.name)} · ${esc(t.type)}</div><p class="mt-1 text-sm font-semibold">${esc(t.note)}</p></div><button type="button" data-srvid="${esc(t.id)}" class="srv-toggle rounded-lg px-3 py-1 text-xs font-bold ${t.status === "Resolved" ? "bg-emerald-500/15 text-emerald-700" : "bg-orange-500/15 text-orange-700"}">${esc(t.status)}</button></div>`;
+        const t = I18N[lang];
+        document.getElementById("serviceList").innerHTML = state.serviceTickets.map((tk) => {
+          const c = getCustomer(tk.customerId);
+          const typeLbl = t.srvTypes[tk.type] || tk.type;
+          const stLbl = t.srvStatus[tk.status] || tk.status;
+          return `<div class="flex items-start justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div><div class="text-xs font-bold text-slate-500">${esc(tk.id)} · ${esc(c.name)} · ${esc(typeLbl)}</div><p class="mt-1 text-sm font-semibold">${esc(tk.note)}</p></div><button type="button" data-srvid="${esc(tk.id)}" class="srv-toggle rounded-lg px-3 py-1 text-xs font-bold ${tk.status === "Resolved" ? "bg-emerald-500/15 text-emerald-700" : "bg-orange-500/15 text-orange-700"}">${esc(stLbl)}</button></div>`;
         }).join("");
         document.querySelectorAll(".srv-toggle").forEach((btn) => btn.addEventListener("click", () => {
-          const t = state.serviceTickets.find((x) => x.id === btn.dataset.srvid);
-          if (t) { t.status = t.status === "Resolved" ? "Open" : "Resolved"; saveState(); renderService(); toast("Service ticket updated"); }
+          const tk = state.serviceTickets.find((x) => x.id === btn.dataset.srvid);
+          if (tk) { tk.status = tk.status === "Resolved" ? "Open" : "Resolved"; saveState(); renderService(); toast("OK"); }
         }));
       }
 
@@ -520,6 +812,7 @@
         ["dashboard", "customers", "measurements", "orders", "staff", "service"].forEach((k) => {
           document.getElementById("sec-" + k).classList.toggle("hidden", activeSection !== k);
         });
+        renderStaticLabels();
         renderNav();
         renderDashboard();
         renderCustomers();
@@ -529,7 +822,6 @@
         renderService();
       }
 
-      // Modals & Sidebar
       function openModal(id) { const el = document.getElementById(id); el.classList.remove("hidden"); el.classList.add("flex"); }
       function closeModal(id) { const el = document.getElementById(id); el.classList.add("hidden"); el.classList.remove("flex"); }
       document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
@@ -543,9 +835,13 @@
       document.getElementById("openSidebarBtn").addEventListener("click", () => { sidebar.classList.remove("-translate-x-full"); backdrop.classList.remove("hidden"); });
       backdrop.addEventListener("click", closeSidebar);
 
-      // Forms
+      document.getElementById("orderViewListBtn").addEventListener("click", () => { ordersViewMode = "list"; renderOrders(); });
+      document.getElementById("orderViewBoardBtn").addEventListener("click", () => { ordersViewMode = "board"; renderOrders(); });
+
       document.getElementById("orderForm").addEventListener("submit", (e) => {
         e.preventDefault();
+        const amt = Number(document.getElementById("ordAmount").value || 1000);
+        const adv = Math.min(amt, Math.max(0, Number(document.getElementById("ordAdvance").value || 0)));
         state.orders.unshift({
           id: "ORD-" + Math.floor(600 + Math.random() * 399),
           customerId: document.getElementById("ordCustomer").value,
@@ -553,10 +849,11 @@
           trialDate: document.getElementById("ordTrial").value,
           deliveryDate: document.getElementById("ordDelivery").value,
           staffId: document.getElementById("ordStaff").value,
-          amount: Number(document.getElementById("ordAmount").value || 1000),
+          amount: amt,
+          advance: adv,
           status: "Cutting"
         });
-        saveState(); closeModal("orderModal"); e.target.reset(); render(); toast("Order created!");
+        saveState(); closeModal("orderModal"); e.target.reset(); render(); toast("OK");
       });
 
       document.getElementById("customerForm").addEventListener("submit", (e) => {
@@ -565,9 +862,9 @@
           id: "C-" + Math.floor(200 + Math.random() * 799),
           name: document.getElementById("custName").value.trim(),
           phone: document.getElementById("custPhone").value.trim(),
-          area: document.getElementById("custArea").value.trim() || "Bhavnagar"
+          area: document.getElementById("custArea").value.trim() || "ભાવનગર"
         });
-        saveState(); populateSelects(); closeModal("customerModal"); e.target.reset(); render(); toast("Customer added!");
+        saveState(); populateSelects(); closeModal("customerModal"); e.target.reset(); render(); toast("OK");
       });
 
       document.getElementById("measureForm").addEventListener("submit", (e) => {
@@ -579,7 +876,7 @@
           specs: document.getElementById("msrSpecs").value.trim(),
           notes: document.getElementById("msrNotes").value.trim()
         });
-        saveState(); closeModal("measureModal"); e.target.reset(); render(); toast("Measurement saved!");
+        saveState(); closeModal("measureModal"); e.target.reset(); render(); toast("OK");
       });
 
       document.getElementById("serviceForm").addEventListener("submit", (e) => {
@@ -591,7 +888,7 @@
           note: document.getElementById("srvNote").value.trim(),
           status: "Open"
         });
-        saveState(); e.target.reset(); renderService(); toast("Service ticket logged!");
+        saveState(); e.target.reset(); renderService(); toast("OK");
       });
 
       document.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { activeSection = b.dataset.go; render(); }));
@@ -602,15 +899,13 @@
 
       document.getElementById("resetDataBtn").addEventListener("click", () => {
         state = JSON.parse(JSON.stringify(DEFAULTS));
-        saveState(); populateSelects(); render(); toast("Demo data reset");
+        saveState(); populateSelects(); render(); toast("OK");
       });
 
-      // Lang & Theme
       document.getElementById("langToggleBtn").addEventListener("click", () => {
         lang = lang === "gu" ? "en" : "gu";
-        document.documentElement.lang = lang;
-        applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
-        renderNav();
+        populateSelects();
+        render();
       });
 
       function applyTheme(theme) {
