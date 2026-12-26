@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Library — Library Management SaaS Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0f294a",
+            saffron: "#ea580c",
+            tealbrand: "#0d9488",
+            leaf: "#15803d"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Gujarati"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      aside, header, #toast, .no-print { display: none !important; }
+      body, #receiptModal { background: #fff !important; color: #000 !important; position: static !important; }
+      #receiptModal { display: block !important; }
+      #receiptCard { box-shadow: none !important; border: 1px solid #cbd5e1 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors dark:bg-slate-950 dark:text-slate-100">
+  <div class="flex min-h-screen">
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200/80 bg-white transition-transform duration-200 lg:static lg:translate-x-0 dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex items-center gap-3 border-b border-slate-200/80 px-4 py-4 dark:border-slate-800">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy via-tealbrand to-saffron text-lg text-white shadow-sm">📚</div>
+        <div class="min-w-0">
+          <div class="truncate text-sm font-extrabold tracking-tight">Smart Library</div>
+          <div id="brandSub" class="truncate text-[11px] font-semibold text-tealbrand dark:text-teal-300"></div>
+        </div>
+      </div>
+
+      <nav id="navList" class="flex-1 space-y-1 overflow-y-auto px-3 py-4 text-sm font-semibold"></nav>
+
+      <div class="space-y-2 border-t border-slate-200/80 p-3 dark:border-slate-800">
+        <button type="button" id="exportCirBtn" class="w-full shrink-0 whitespace-nowrap rounded-xl border border-tealbrand/30 bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 hover:bg-teal-100 dark:bg-teal-950/40 dark:text-teal-300"></button>
+        <button type="button" id="exportBooksBtn" class="w-full shrink-0 whitespace-nowrap rounded-xl border border-emerald-600/30 bg-emerald-50 px-3 py-2 text-xs font-bold text-leaf hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300"></button>
+        <button type="button" id="resetDemoBtn" class="w-full shrink-0 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"></button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200/80 bg-white/90 px-3.5 py-3 backdrop-blur sm:px-4 dark:border-slate-800 dark:bg-slate-900/90">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <button type="button" id="openSidebarBtn" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-300 hover:bg-slate-100 lg:hidden dark:border-slate-700 dark:hover:bg-slate-800" aria-label="Menu">☰</button>
+          <div class="min-w-0">
+            <h1 id="pageTitle" class="truncate text-sm font-extrabold sm:text-lg"></h1>
+            <p id="pageSub" class="truncate text-[11px] text-slate-500 sm:text-xs dark:text-slate-400"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" id="quickIssueBtn" class="shrink-0 whitespace-nowrap rounded-xl bg-saffron px-3 py-2 text-xs font-bold text-white hover:bg-orange-700 sm:px-3.5"></button>
+          <button type="button" id="langToggleBtn" class="shrink-0 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold hover:bg-slate-50 sm:px-3 dark:border-slate-700 dark:bg-slate-800"></button>
+          <button type="button" id="themeToggleBtn" class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold hover:bg-slate-50 sm:px-3 dark:border-slate-700 dark:bg-slate-800">
+            <span id="themeIcon">🌙</span> <span id="themeLabel"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-3.5 py-5 sm:px-4 sm:py-6">
+        <!-- DASHBOARD -->
+        <section id="sec-dashboard" class="space-y-6">
+          <div id="kpiGrid" class="grid grid-cols-2 gap-3 sm:gap-3.5 md:grid-cols-3 xl:grid-cols-6"></div>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="dashCirTitle" class="mb-3 text-sm font-extrabold"></h2>
+              <div class="h-60 sm:h-64"><canvas id="dashCirChart"></canvas></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="dashCatTitle" class="mb-3 text-sm font-extrabold"></h2>
+              <div class="h-60 sm:h-64"><canvas id="dashCatChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="overduePanelTitle" class="mb-3 text-sm font-extrabold text-rose-700 dark:text-rose-300"></h2>
+              <div id="overduePanelList" class="divide-y divide-slate-200/80 text-xs dark:divide-slate-800"></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="resPanelTitle" class="mb-3 text-sm font-extrabold text-tealbrand dark:text-teal-300"></h2>
+              <div id="resPanelList" class="divide-y divide-slate-200/80 text-xs dark:divide-slate-800"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CATALOG / BOOKS -->
+        <section id="sec-books" class="hidden space-y-4">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              <input type="search" id="bookSearch" placeholder="ISBN, title, author..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm sm:w-60 dark:border-slate-700 dark:bg-slate-900" />
+              <select id="bookCatFilter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:w-auto dark:border-slate-700 dark:bg-slate-900"></select>
+              <select id="bookAvailFilter" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:w-auto dark:border-slate-700 dark:bg-slate-900">
+                <option value="all">All Status</option>
+                <option value="available">Available</option>
+                <option value="low">Low Stock</option>
+              </select>
+            </div>
+            <button type="button" id="openBookModalBtn" class="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-leaf px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-green-800 sm:w-auto sm:py-2"></button>
+          </div>
+
+          <!-- Mobile Card View -->
+          <div id="booksCards" class="grid grid-cols-1 gap-3 md:hidden"></div>
+
+          <!-- Desktop Table View -->
+          <div class="hidden overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-sm md:block dark:border-slate-800 dark:bg-slate-900">
+            <table class="w-full text-left text-xs">
+              <thead class="border-b border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
+                <tr>
+                  <th class="px-4 py-3">ISBN / Title</th>
+                  <th class="px-4 py-3">Author & Publisher</th>
+                  <th class="px-4 py-3">Category</th>
+                  <th class="px-4 py-3">Rack</th>
+                  <th class="px-4 py-3">Stock</th>
+                  <th class="px-4 py-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="booksTableBody" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MEMBERS -->
+        <section id="sec-members" class="hidden space-y-4">
+          <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <input type="search" id="memberSearch" placeholder="Search member or ID..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm sm:w-64 dark:border-slate-700 dark:bg-slate-900" />
+            <button type="button" id="openMemberModalBtn" class="inline-flex w-full shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-navy px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-slate-800 sm:w-auto sm:py-2 dark:bg-tealbrand dark:text-slate-950 dark:hover:bg-teal-400"></button>
+          </div>
+          <div id="membersGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <!-- CIRCULATION (ISSUE / RETURN / RENEWAL / FINES) -->
+        <section id="sec-circulation" class="hidden space-y-5">
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <form id="issueForm" class="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="issueFormTitle" class="text-sm font-extrabold"></h2>
+              <div>
+                <label id="scanLabel" for="scanIsbnInput" class="mb-1 block text-[11px] font-bold text-tealbrand dark:text-teal-300"></label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="scanIsbnInput" placeholder="Scan ISBN or Book ID" autocomplete="off" class="min-w-0 flex-1 rounded-xl border border-tealbrand/50 bg-teal-50/40 px-3 py-2 font-mono text-xs dark:bg-teal-950/30" />
+                  <button type="button" id="scanMatchBtn" class="shrink-0 whitespace-nowrap rounded-xl bg-navy px-3 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950">Scan</button>
+                </div>
+              </div>
+              <select id="issueMemberId" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"></select>
+              <select id="issueBookId" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"></select>
+              <div class="grid grid-cols-2 gap-2.5">
+                <input type="date" id="issueDate" value="2026-12-26" required class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800" />
+                <input type="number" id="issueDays" value="14" min="1" max="60" required class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800" />
+              </div>
+              <button type="submit" id="issueSubmitBtn" class="w-full shrink-0 whitespace-nowrap rounded-xl bg-saffron py-2.5 text-xs font-bold text-white hover:bg-orange-700"></button>
+            </form>
+
+            <div class="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="loansTitle" class="text-sm font-extrabold"></h2>
+                <select id="loanStatusFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-800">
+                  <option value="all">All</option>
+                  <option value="Issued">Issued</option>
+                  <option value="Overdue">Overdue</option>
+                  <option value="Returned">Returned</option>
+                </select>
+              </div>
+
+              <!-- Mobile Loans Card View -->
+              <div id="loansCards" class="space-y-3 md:hidden"></div>
+
+              <!-- Desktop Loans Table View -->
+              <div class="hidden overflow-x-auto md:block">
+                <table class="w-full text-left text-xs">
+                  <thead class="border-b border-slate-200 text-slate-500 dark:border-slate-800">
+                    <tr>
+                      <th class="py-2 pr-2">Loan</th>
+                      <th class="py-2 pr-2">Member & Book</th>
+                      <th class="py-2 pr-2">Due</th>
+                      <th class="py-2 pr-2">Fine</th>
+                      <th class="py-2">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="loansTableBody" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESERVATIONS -->
+        <section id="sec-reservations" class="hidden space-y-4">
+          <form id="reserveForm" class="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:flex-row sm:flex-wrap sm:items-center dark:border-slate-800 dark:bg-slate-900">
+            <select id="resMemberId" class="min-w-[180px] flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"></select>
+            <select id="resBookId" class="min-w-[220px] flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"></select>
+            <button type="submit" id="resSubmitBtn" class="shrink-0 whitespace-nowrap rounded-xl bg-tealbrand px-4 py-2.5 text-xs font-bold text-white hover:bg-teal-700 sm:py-2"></button>
+          </form>
+          <div id="reservationsList" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
+        </section>
+
+        <!-- REPORTS & ANALYTICS -->
+        <section id="sec-reports" class="hidden space-y-5">
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="repPopTitle" class="mb-3 text-sm font-extrabold"></h2>
+              <div class="h-60 sm:h-64"><canvas id="popularChart"></canvas></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="repOverdueTitle" class="mb-3 text-sm font-extrabold"></h2>
+              <div class="h-60 sm:h-64"><canvas id="overdueChart"></canvas></div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+            <h2 id="repMonthTitle" class="mb-3 text-sm font-extrabold"></h2>
+            <div class="h-60 sm:h-64"><canvas id="monthlyChart"></canvas></div>
+          </div>
+        </section>
+
+        <!-- NOTIFICATIONS & REMINDERS -->
+        <section id="sec-notifications" class="hidden space-y-4">
+          <div class="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
+            <div id="notifHint" class="text-xs font-semibold text-slate-600 dark:text-slate-300"></div>
+            <button type="button" id="sendDueRemindersBtn" class="shrink-0 whitespace-nowrap rounded-xl bg-amber-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-amber-700 sm:py-2"></button>
+          </div>
+          <div id="notifLogList" class="space-y-2.5 text-xs"></div>
+        </section>
+
+        <!-- STAFF & SETTINGS -->
+        <section id="sec-settings" class="hidden space-y-5">
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div class="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="staffTitle" class="text-sm font-extrabold"></h2>
+              <div id="staffList" class="divide-y divide-slate-200/80 text-xs dark:divide-slate-800"></div>
+              <form id="staffForm" class="flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap">
+                <input type="text" id="staffName" placeholder="Staff Name" required class="min-w-[140px] flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800" />
+                <input type="text" id="staffRole" placeholder="Role (Librarian)" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:w-36 dark:border-slate-700 dark:bg-slate-800" />
+                <button type="submit" id="addStaffBtn" class="shrink-0 whitespace-nowrap rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 dark:bg-tealbrand dark:text-slate-950"></button>
+              </form>
+            </div>
+
+            <form id="settingsForm" class="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="settingsTitle" class="text-sm font-extrabold"></h2>
+              <div>
+                <label class="mb-1 block text-xs font-semibold text-slate-500">Library Name</label>
+                <input type="text" id="setLibName" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-500">Fine / Day (₹)</label>
+                  <input type="number" id="setFinePerDay" min="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-semibold text-slate-500">Default Loan Days</label>
+                  <input type="number" id="setLoanDays" min="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800" />
+                </div>
+              </div>
+              <button type="submit" id="saveSettingsBtn" class="w-full shrink-0 whitespace-nowrap rounded-xl bg-leaf px-4 py-2.5 text-xs font-bold text-white hover:bg-green-800 sm:w-auto sm:py-2"></button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: BOOK -->
+  <div id="bookModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+        <h2 class="text-sm font-extrabold">Add / Edit Book</h2>
+        <button type="button" data-close="bookModal" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xl hover:bg-slate-100 dark:hover:bg-slate-800">&times;</button>
+      </div>
+      <form id="bookForm" class="space-y-3 text-xs">
+        <input type="hidden" id="bookId" />
+        <input type="text" id="bookIsbn" placeholder="ISBN (e.g. 978-81-7525-766-5)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="text" id="bookTitle" placeholder="Book Title" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <input type="text" id="bookAuthor" placeholder="Author" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          <input type="text" id="bookPublisher" placeholder="Publisher" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <select id="bookCat" class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+            <option value="Literature">Literature</option>
+            <option value="Science">Science</option>
+            <option value="History">History</option>
+            <option value="Computing">Computing</option>
+            <option value="Reference">Reference</option>
+          </select>
+          <input type="text" id="bookRack" placeholder="Rack (A-12)" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          <input type="number" id="bookStock" placeholder="Stock" min="0" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <button type="submit" class="w-full shrink-0 whitespace-nowrap rounded-xl bg-leaf py-2.5 font-bold text-white hover:bg-green-800">Save Book</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MEMBER -->
+  <div id="memberModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+        <h2 class="text-sm font-extrabold">Add Member</h2>
+        <button type="button" data-close="memberModal" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xl hover:bg-slate-100 dark:hover:bg-slate-800">&times;</button>
+      </div>
+      <form id="memberForm" class="space-y-3 text-xs">
+        <input type="text" id="memName" placeholder="Full Name (e.g. દેવ્યાનીબેન પટેલ)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <select id="memType" class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+            <option value="Student">Student</option>
+            <option value="Faculty">Faculty</option>
+            <option value="Public">Public Member</option>
+          </select>
+          <input type="tel" id="memPhone" placeholder="Phone (98250xxxxx)" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <button type="submit" class="w-full shrink-0 whitespace-nowrap rounded-xl bg-navy py-2.5 font-bold text-white hover:bg-slate-800 dark:bg-tealbrand dark:text-slate-950">Save Member</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MEMBER BORROWING HISTORY -->
+  <div id="memberHistoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+        <h2 id="memberHistoryTitle" class="text-sm font-extrabold"></h2>
+        <button type="button" data-close="memberHistoryModal" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xl hover:bg-slate-100 dark:hover:bg-slate-800">&times;</button>
+      </div>
+      <div id="memberHistoryBody" class="max-h-80 space-y-2 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: RECEIPT -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div id="receiptCard" class="w-full max-w-md rounded-2xl bg-white p-6 text-slate-900 shadow-2xl">
+      <div id="receiptBody" class="space-y-3 text-xs"></div>
+      <div class="no-print mt-5 flex gap-2">
+        <button type="button" onclick="window.print()" class="flex-1 shrink-0 whitespace-nowrap rounded-xl bg-navy py-2 text-xs font-bold text-white">🖨️ Print Receipt</button>
+        <button type="button" data-close="receiptModal" class="shrink-0 whitespace-nowrap rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed right-4 bottom-4 z-50 translate-y-2 rounded-xl border-l-4 border-saffron bg-navy px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-all duration-200 sm:right-5 sm:bottom-5"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "gv_smart_library_v3";
+      const THEME_KEY = "gv_demos_theme";
+      const CATS = ["Literature", "Science", "History", "Computing", "Reference"];
+
+      const I18N = {
+        en: {
+          brandSub: "Bhavnagar · Library SaaS",
+          exportCir: "⬇ Export Circulation CSV",
+          exportBooks: "⬇ Export Books CSV",
+          resetDemo: "Reset Demo Data",
+          quickIssue: "📖 Issue Book",
+          addBook: "+ Add Book",
+          addMember: "+ Add Member",
+          addStaff: "+ Add",
+          langBtn: "ગુજરાતી",
+          themeDark: "Dark",
+          themeLight: "Light",
+          nav: { dashboard: "Dashboard", books: "Catalog & Books", members: "Members", circulation: "Issue & Return", reservations: "Reservations", reports: "Reports", notifications: "Reminders", settings: "Staff & Settings" },
+          titles: {
+            dashboard: ["Library Command Center", "Books, members, circulation & fine collection"],
+            books: ["Catalog & Inventory", "ISBN, racks, stock & availability"],
+            members: ["Members & Profiles", "Students, faculty & borrowing history"],
+            circulation: ["Circulation Desk", "Barcode/ISBN scan, issue, return, renewal & fines"],
+            reservations: ["Reservations & Holds", "Queue management for popular titles"],
+            reports: ["Analytics & Reports", "Popular titles, overdue trends & monthly issues"],
+            notifications: ["Due-Date Reminders", "SMS / WhatsApp notice log (demo)"],
+            settings: ["Staff & Settings", "Librarian roster, loan rules & fine rate"]
+          },
+          kpi: ["Total Books", "Members", "Issued", "Available", "Overdue", "Fines Collected"],
+          dashCirTitle: "Monthly Circulation Trend",
+          dashCatTitle: "Books by Category",
+          overduePanelTitle: "Overdue Books & Fines",
+          resPanelTitle: "Active Reservations",
+          scanLabel: "Barcode / ISBN Scanner Input (press Enter)",
+          issueFormTitle: "Issue New Book",
+          issueSubmit: "Issue & Print Receipt",
+          loansTitle: "Active & Past Loans",
+          resSubmit: "Place Reservation",
+          repPopTitle: "Most Borrowed Titles",
+          repOverdueTitle: "Overdue by Category",
+          repMonthTitle: "Monthly Circulation (2026)",
+          notifHint: "Send automated due-date reminders to members with active or overdue loans.",
+          sendDueReminders: "⏰ Send Due Reminders",
+          staffTitle: "Library Staff",
+          settingsTitle: "Library Rules & Settings",
+          saveSettings: "Save Settings",
+          historyBtn: "Borrowing History",
+          waBtn: "WhatsApp Notice",
+          toastIssued: "Book issued & receipt ready!",
+          toastReturned: "Book returned!",
+          toastRenewed: "Loan renewed by 7 days!"
+        },
+        gu: {
+          brandSub: "ભાવનગર · લાઈબ્રેરી SaaS",
+          exportCir: "⬇ સર્ક્યુલેશન CSV",
+          exportBooks: "⬇ પુસ્તકો CSV",
+          resetDemo: "ડેમો ડેટા રીસેટ",
+          quickIssue: "📖 બુક ઈસ્યુ",
+          addBook: "+ પુસ્તક ઉમેરો",
+          addMember: "+ સભ્ય ઉમેરો",
+          addStaff: "+ ઉમેરો",
+          langBtn: "English",
+          themeDark: "ડાર્ક",
+          themeLight: "લાઈટ",
+          nav: { dashboard: "ડેશબોર્ડ", books: "પુસ્તક યાદી", members: "સભ્યો", circulation: "ઈસ્યુ અને રિટર્ન", reservations: "રિઝર્વેશન", reports: "રિપોર્ટ્સ", notifications: "રિમાઈન્ડર", settings: "સ્ટાફ અને સેટિંગ્સ" },
+          titles: {
+            dashboard: ["સ્માર્ટ લાઈબ્રેરી ડેશબોર્ડ", "પુસ્તકો, સભ્યો, ઈસ્યુ અને દંડની સ્થિતિ"],
+            books: ["પુસ્તક યાદી અને સ્ટોક", "ISBN, રેક નંબર અને ઉપલબ્ધતા"],
+            members: ["સભ્યો અને પ્રોફાઈલ", "વિદ્યાર્થી, અધ્યાપક અને વાંચન ઇતિહાસ"],
+            circulation: ["સર્ક્યુલેશન ડેસ્ક", "ISBN સ્કેન, ઈસ્યુ, રિટર્ન, રિન્યુઅલ અને દંડ"],
+            reservations: ["રિઝર્વેશન યાદી", "લોકપ્રિય પુસ્તકો માટે અગાઉથી નોંધણી"],
+            reports: ["રિપોર્ટ્સ અને એનાલિટિક્સ", "લોકપ્રિય પુસ્તકો અને માસિક વાંચન"],
+            notifications: ["મુદત રિમાઈન્ડર", "WhatsApp / SMS નોંધ (ડેમો)"],
+            settings: ["સ્ટાફ અને સેટિંગ્સ", "લાઈબ્રેરિયન યાદી અને દંડ નિયમો"]
+          },
+          kpi: ["કુલ પુસ્તકો", "સભ્યો", "ઈસ્યુ થયેલ", "ઉપલબ્ધ", "મુદત વીતેલ", "દંડ વસૂલાત"],
+          dashCirTitle: "માસિક સર્ક્યુલેશન",
+          dashCatTitle: "કેટેગરી મુજબ પુસ્તકો",
+          overduePanelTitle: "મુદત વીતેલ પુસ્તકો અને દંડ",
+          resPanelTitle: "સક્રિય રિઝર્વેશન",
+          scanLabel: "બારકોડ / ISBN સ્કેનર (Enter દબાવો)",
+          issueFormTitle: "નવું પુસ્તક ઈસ્યુ કરો",
+          issueSubmit: "ઈસ્યુ અને રસીદ",
+          loansTitle: "હાલની અને પૂર્ણ લોન",
+          resSubmit: "રિઝર્વેશન નોંધો",
+          repPopTitle: "સૌથી વધુ વંચાયેલ પુસ્તકો",
+          repOverdueTitle: "કેટેગરી મુજબ બાકી પુસ્તકો",
+          repMonthTitle: "માસિક સર્ક્યુલેશન (૨૦૨૬)",
+          notifHint: "સક્રિય અથવા બાકી પુસ્તકો ધરાવતા સભ્યોને રિમાઈન્ડર મોકલો.",
+          sendDueReminders: "⏰ રિમાઈન્ડર મોકલો",
+          staffTitle: "લાઈબ્રેરી સ્ટાફ",
+          settingsTitle: "લાઈબ્રેરી નિયમો અને સેટિંગ્સ",
+          saveSettings: "સેટિંગ્સ સાચવો",
+          historyBtn: "વાંચન ઇતિહાસ",
+          waBtn: "WhatsApp નોંધ",
+          toastIssued: "પુસ્તક ઈસ્યુ થયું!",
+          toastReturned: "પુસ્તક પરત મળ્યું!",
+          toastRenewed: "મુદત ૭ દિવસ વધી!"
+        }
+      };
+
+      const SEED = {
+        settings: { libName: "Shree Saraswati Public & College Library", finePerDay: 5, loanDays: 14 },
+        books: [
+          { id: "B-1", isbn: "978-81-7525-766-5", title: "Saraswatichandra (સંક્ષિપ્ત)", author: "Govardhanram Tripathi", publisher: "Navajivan", category: "Literature", rack: "L-01", stock: 6, borrows: 24 },
+          { id: "B-2", isbn: "978-01-3468-599-1", title: "Effective Java", author: "Joshua Bloch", publisher: "Pearson", category: "Computing", rack: "C-04", stock: 4, borrows: 31 },
+          { id: "B-3", isbn: "978-81-2034-123-4", title: "Concepts of Physics", author: "H.C. Verma", publisher: "Bharati Bhawan", category: "Science", rack: "S-02", stock: 2, borrows: 28 },
+          { id: "B-4", isbn: "978-01-4306-202-8", title: "Discovery of India", author: "Jawaharlal Nehru", publisher: "Penguin", category: "History", rack: "H-07", stock: 5, borrows: 17 },
+          { id: "B-5", isbn: "978-81-7223-456-1", title: "Gujarati Shabdakosh", author: "Gujarat Sahitya Parishad", publisher: "GSP", category: "Reference", rack: "R-01", stock: 8, borrows: 19 }
+        ],
+        members: [
+          { id: "MEM-101", name: "આરવભાઈ પટેલ", type: "Student", phone: "9825040001", finePaid: 0 },
+          { id: "MEM-102", name: "પ્રો. મીનાક્ષી જોષી", type: "Faculty", phone: "9825040002", finePaid: 0 },
+          { id: "MEM-103", name: "જયેશભાઈ સોલંકી", type: "Public", phone: "9825040003", finePaid: 35 }
+        ],
+        loans: [
+          { id: "LN-501", memberId: "MEM-101", bookId: "B-2", issueDate: "2026-12-01", dueDate: "2026-12-15", status: "Overdue", finePaid: 0 },
+          { id: "LN-502", memberId: "MEM-102", bookId: "B-1", issueDate: "2026-12-18", dueDate: "2027-01-01", status: "Issued", finePaid: 0 },
+          { id: "LN-503", memberId: "MEM-103", bookId: "B-3", issueDate: "2026-11-20", dueDate: "2026-12-04", status: "Returned", finePaid: 35 }
+        ],
+        reservations: [
+          { id: "RS-1", memberId: "MEM-103", bookId: "B-2", date: "2026-12-25", status: "Waiting" }
+        ],
+        notifications: [
+          { time: "2026-12-26 09:30", to: "આરવભાઈ પટેલ", msg: "Overdue notice for Effective Java (due 2026-12-15)." }
+        ],
+        staff: [
+          { id: "ST-1", name: "કિરણબેન મહેતા", role: "Chief Librarian" },
+          { id: "ST-2", name: "વિવેકભાઈ રાવલ", role: "Circulation Desk" }
+        ],
+        monthlyCir: [120, 145, 132, 168, 154, 189, 172, 198, 210, 185, 224, 206]
+      };
+
+      let state = loadState();
+      let activeSection = "dashboard";
+      let lang = "en";
+      let charts = {};
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return Object.assign({}, JSON.parse(JSON.stringify(SEED)), JSON.parse(raw));
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(SEED));
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const fmtINR = (n) => "₹" + Math.round(Number(n || 0)).toLocaleString("en-IN");
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("opacity-0", "translate-y-2");
+        el.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.classList.remove("opacity-100", "translate-y-0"); el.classList.add("opacity-0", "translate-y-2"); }, 2200);
+      }
+
+      function openModal(id) { const el = document.getElementById(id); el.classList.remove("hidden"); el.classList.add("flex"); }
+      function closeModal(id) { const el = document.getElementById(id); el.classList.add("hidden"); el.classList.remove("flex"); }
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+
+      function calcFine(loan) {
+        if (loan.status === "Returned") return loan.finePaid || 0;
+        const today = new Date("2026-12-26");
+        const due = new Date(loan.dueDate);
+        const diffDays = Math.max(0, Math.floor((today - due) / 86400000));
+        return diffDays * (state.settings.finePerDay || 5);
+      }
+
+      function downloadCsv(filename, rows) {
+        const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function openReceipt(title, lines) {
+        document.getElementById("receiptBody").innerHTML = `
+          <div class="border-b pb-2"><div class="text-base font-extrabold">${esc(state.settings.libName)}</div><div class="text-slate-500">${esc(title)} · 2026-12-26</div></div>
+          <div class="space-y-1.5 py-2">${lines.map(([k, v]) => `<div class="flex justify-between"><span class="text-slate-500">${esc(k)}</span><span class="font-bold">${esc(v)}</span></div>`).join("")}</div>
+        `;
+        openModal("receiptModal");
+      }
+
+      function openMemberHistory(memId) {
+        const m = state.members.find((x) => x.id === memId);
+        if (!m) return;
+        const history = state.loans.filter((l) => l.memberId === memId);
+        const phone = String(m.phone || "").replace(/\D/g, "");
+        const waPhone = phone.length === 10 ? "91" + phone : phone;
+        document.getElementById("memberHistoryTitle").textContent = `${m.name} (${m.id}) — Borrowing History`;
+        document.getElementById("memberHistoryBody").innerHTML = history.length
+          ? history.map((l) => {
+              const b = state.books.find((x) => x.id === l.bookId);
+              const fine = calcFine(l);
+              const msg = encodeURIComponent(`Namaste ${m.name}, reminder from ${state.settings.libName}: "${b?.title || l.bookId}" is due on ${l.dueDate}. Fine: ${fmtINR(fine)}.`);
+              return `<div class="space-y-2 rounded-xl border border-slate-200 p-3 dark:border-slate-800">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-bold">${esc(b?.title || l.bookId)}</div>
+                    <div class="text-[11px] text-slate-500">${esc(l.id)} · Issued ${esc(l.issueDate)} · Due ${esc(l.dueDate)}</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-bold ${l.status === "Overdue" ? "text-rose-600" : "text-leaf"}">${esc(l.status)}</div>
+                    <div class="text-[11px] text-slate-500">Fine: ${fmtINR(fine)}</div>
+                  </div>
+                </div>
+                ${l.status !== "Returned" && waPhone ? `<a href="https://wa.me/${waPhone}?text=${msg}" target="_blank" rel="noopener" class="inline-flex shrink-0 items-center rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-leaf hover:bg-emerald-100">💬 ${esc(I18N[lang].waBtn)}</a>` : ""}
+              </div>`;
+            }).join("")
+          : `<div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-slate-400">No borrowing records for this member.</div>`;
+        openModal("memberHistoryModal");
+      }
+
+      function matchScannedBook() {
+        const raw = (document.getElementById("scanIsbnInput").value || "").trim().toLowerCase();
+        if (!raw) return;
+        const norm = raw.replace(/[^a-z0-9]/g, "");
+        const book = state.books.find((b) => b.id.toLowerCase() === raw || b.isbn.toLowerCase() === raw || b.isbn.replace(/[^a-z0-9]/g, "") === norm);
+        if (book) {
+          document.getElementById("issueBookId").value = book.id;
+          toast(`Matched: ${book.title}`);
+        } else {
+          toast("No book found for that ISBN/ID.");
+        }
+      }
+
+      function makeChart(key, canvasId, config) {
+        if (charts[key]) charts[key].destroy();
+        const el = document.getElementById(canvasId);
+        if (!el) return;
+        charts[key] = new Chart(el, config);
+      }
+
+      function renderCharts() {
+        const isDark = document.documentElement.classList.contains("dark");
+        const tick = isDark ? "#cbd5e1" : "#475569";
+        const grid = isDark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.08)";
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+        if (activeSection === "dashboard") {
+          makeChart("dashCir", "dashCirChart", {
+            type: "line",
+            data: { labels: months.slice(6), datasets: [{ label: "Issues", data: state.monthlyCir.slice(6), borderColor: "#0d9488", backgroundColor: "rgba(13,148,136,0.15)", fill: true, tension: 0.35 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tick } } }, scales: { x: { ticks: { color: tick }, grid: { display: false } }, y: { ticks: { color: tick }, grid: { color: grid } } } }
+          });
+          makeChart("dashCat", "dashCatChart", {
+            type: "doughnut",
+            data: { labels: CATS, datasets: [{ data: CATS.map((cat) => state.books.filter((b) => b.category === cat).reduce((s, b) => s + b.stock, 0)), backgroundColor: ["#0f294a", "#0d9488", "#ea580c", "#15803d", "#d97706"] }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tick } } } }
+          });
+        }
+
+        if (activeSection === "reports") {
+          makeChart("pop", "popularChart", {
+            type: "bar",
+            data: { labels: state.books.map((b) => b.title.slice(0, 18)), datasets: [{ label: "Borrows", data: state.books.map((b) => b.borrows), backgroundColor: "#0f294a", borderRadius: 6 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tick } } }, scales: { x: { ticks: { color: tick } }, y: { ticks: { color: tick }, grid: { color: grid } } } }
+          });
+          makeChart("ovd", "overdueChart", {
+            type: "bar",
+            data: { labels: CATS, datasets: [{ label: "Overdue", data: CATS.map((cat) => state.loans.filter((l) => l.status === "Overdue" && state.books.find((b) => b.id === l.bookId)?.category === cat).length), backgroundColor: "#ea580c", borderRadius: 6 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tick } } }, scales: { x: { ticks: { color: tick } }, y: { ticks: { color: tick }, grid: { color: grid } } } }
+          });
+          makeChart("mon", "monthlyChart", {
+            type: "bar",
+            data: { labels: months, datasets: [{ label: "Circulation", data: state.monthlyCir, backgroundColor: "#15803d", borderRadius: 6 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tick } } }, scales: { x: { ticks: { color: tick } }, y: { ticks: { color: tick }, grid: { color: grid } } } }
+          });
+        }
+      }
+
+      function render() {
+        const c = I18N[lang];
+        document.documentElement.lang = lang;
+
+        document.getElementById("brandSub").textContent = c.brandSub;
+        document.getElementById("exportCirBtn").textContent = c.exportCir;
+        document.getElementById("exportBooksBtn").textContent = c.exportBooks;
+        document.getElementById("resetDemoBtn").textContent = c.resetDemo;
+        document.getElementById("quickIssueBtn").textContent = c.quickIssue;
+        document.getElementById("openBookModalBtn").textContent = c.addBook;
+        document.getElementById("openMemberModalBtn").textContent = c.addMember;
+        document.getElementById("addStaffBtn").textContent = c.addStaff;
+        document.getElementById("langToggleBtn").textContent = c.langBtn;
+        document.getElementById("pageTitle").textContent = c.titles[activeSection][0];
+        document.getElementById("pageSub").textContent = c.titles[activeSection][1];
+        document.getElementById("dashCirTitle").textContent = c.dashCirTitle;
+        document.getElementById("dashCatTitle").textContent = c.dashCatTitle;
+        document.getElementById("overduePanelTitle").textContent = c.overduePanelTitle;
+        document.getElementById("resPanelTitle").textContent = c.resPanelTitle;
+        document.getElementById("scanLabel").textContent = c.scanLabel;
+        document.getElementById("issueFormTitle").textContent = c.issueFormTitle;
+        document.getElementById("issueSubmitBtn").textContent = c.issueSubmit;
+        document.getElementById("loansTitle").textContent = c.loansTitle;
+        document.getElementById("resSubmitBtn").textContent = c.resSubmit;
+        document.getElementById("repPopTitle").textContent = c.repPopTitle;
+        document.getElementById("repOverdueTitle").textContent = c.repOverdueTitle;
+        document.getElementById("repMonthTitle").textContent = c.repMonthTitle;
+        document.getElementById("notifHint").textContent = c.notifHint;
+        document.getElementById("sendDueRemindersBtn").textContent = c.sendDueReminders;
+        document.getElementById("staffTitle").textContent = c.staffTitle;
+        document.getElementById("settingsTitle").textContent = c.settingsTitle;
+        document.getElementById("saveSettingsBtn").textContent = c.saveSettings;
+
+        const isDark = document.documentElement.classList.contains("dark");
+        document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
+        document.getElementById("themeLabel").textContent = isDark ? c.themeLight : c.themeDark;
+
+        const navKeys = Object.keys(c.nav);
+        document.getElementById("navList").innerHTML = navKeys.map((k) =>
+          `<button type="button" data-nav="${k}" class="flex w-full items-center rounded-xl px-3 py-2.5 text-left ${activeSection === k ? "bg-navy text-white dark:bg-tealbrand dark:text-slate-950" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"}">${esc(c.nav[k])}</button>`
+        ).join("");
+        document.querySelectorAll("[data-nav]").forEach((b) => b.addEventListener("click", () => { activeSection = b.dataset.nav; closeSidebar(); render(); }));
+        navKeys.forEach((k) => document.getElementById("sec-" + k).classList.toggle("hidden", activeSection !== k));
+
+        // KPIs
+        const totalBooks = state.books.reduce((s, b) => s + b.stock, 0);
+        const issuedCount = state.loans.filter((l) => l.status !== "Returned").length;
+        const overdueLoans = state.loans.filter((l) => l.status === "Overdue");
+        const finesCollected = state.loans.reduce((s, l) => s + (l.finePaid || 0), 0) + state.members.reduce((s, m) => s + (m.finePaid || 0), 0);
+        const kpiVals = [String(totalBooks), String(state.members.length), String(issuedCount), String(totalBooks), String(overdueLoans.length), fmtINR(finesCollected)];
+        document.getElementById("kpiGrid").innerHTML = c.kpi.map((label, i) => `
+          <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="text-[11px] font-semibold text-slate-500">${esc(label)}</div>
+            <div class="mt-1 text-xl font-extrabold">${esc(kpiVals[i])}</div>
+          </div>
+        `).join("");
+
+        // Dashboard panels
+        document.getElementById("overduePanelList").innerHTML = overdueLoans.map((l) => {
+          const m = state.members.find((x) => x.id === l.memberId);
+          const b = state.books.find((x) => x.id === l.bookId);
+          return `<div class="flex items-center justify-between gap-2 py-2.5"><div class="min-w-0 truncate"><span class="font-bold">${esc(b?.title || l.bookId)}</span> · <span class="text-slate-500">${esc(m?.name || l.memberId)}</span></div><span class="shrink-0 font-extrabold text-rose-600">${fmtINR(calcFine(l))}</span></div>`;
+        }).join("") || `<div class="py-3 text-slate-400">No overdue books</div>`;
+
+        document.getElementById("resPanelList").innerHTML = state.reservations.map((r) => {
+          const m = state.members.find((x) => x.id === r.memberId);
+          const b = state.books.find((x) => x.id === r.bookId);
+          return `<div class="flex items-center justify-between gap-2 py-2.5"><span class="min-w-0 truncate font-bold">${esc(b?.title || r.bookId)}</span><span class="shrink-0 rounded-full bg-teal-50 px-2.5 py-0.5 font-bold text-teal-800">${esc(m?.name || r.memberId)}</span></div>`;
+        }).join("") || `<div class="py-3 text-slate-400">No active holds</div>`;
+
+        // Catalog
+        const catFilter = document.getElementById("bookCatFilter");
+        const prevCat = catFilter.value || "all";
+        catFilter.innerHTML = `<option value="all">All Categories</option>` + CATS.map((k) => `<option value="${k}" ${k === prevCat ? "selected" : ""}>${k}</option>`).join("");
+        const bQ = (document.getElementById("bookSearch").value || "").toLowerCase();
+        const bCat = catFilter.value;
+        const bAvail = document.getElementById("bookAvailFilter").value;
+        const filteredBooks = state.books.filter((b) =>
+          (bCat === "all" || b.category === bCat) &&
+          (bAvail === "all" || (bAvail === "available" && b.stock > 0) || (bAvail === "low" && b.stock <= 3)) &&
+          (!bQ || `${b.isbn} ${b.title} ${b.author}`.toLowerCase().includes(bQ))
+        );
+
+        document.getElementById("booksTableBody").innerHTML = filteredBooks.map((b) => `<tr>
+          <td class="px-4 py-3"><div class="font-bold">${esc(b.title)}</div><div class="font-mono text-[11px] text-slate-400">${esc(b.isbn)}</div></td>
+          <td class="px-4 py-3">${esc(b.author)} · <span class="text-slate-400">${esc(b.publisher)}</span></td>
+          <td class="px-4 py-3">${esc(b.category)}</td>
+          <td class="px-4 py-3 font-mono">${esc(b.rack)}</td>
+          <td class="px-4 py-3"><span class="rounded-full px-2 py-0.5 font-bold ${b.stock <= 3 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-leaf"}">${b.stock}</span></td>
+          <td class="px-4 py-3"><button type="button" data-edit-book="${esc(b.id)}" class="shrink-0 whitespace-nowrap rounded-lg border border-slate-300 px-2.5 py-1 font-bold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">Edit</button></td>
+        </tr>`).join("");
+
+        document.getElementById("booksCards").innerHTML = filteredBooks.map((b) => `
+          <div class="space-y-2.5 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold">${esc(b.title)}</div>
+                <div class="font-mono text-[11px] text-slate-400">${esc(b.isbn)}</div>
+              </div>
+              <span class="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${b.stock <= 3 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-leaf"}">Stock: ${b.stock}</span>
+            </div>
+            <div class="text-xs text-slate-500">${esc(b.author)} · ${esc(b.publisher)}</div>
+            <div class="flex items-center justify-between pt-1 text-xs">
+              <span class="font-semibold text-slate-600 dark:text-slate-300">${esc(b.category)} · Rack <span class="font-mono">${esc(b.rack)}</span></span>
+              <button type="button" data-edit-book="${esc(b.id)}" class="shrink-0 whitespace-nowrap rounded-lg border border-slate-300 px-3 py-1 font-bold hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">Edit</button>
+            </div>
+          </div>
+        `).join("") || `<div class="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-400">No matching books.</div>`;
+
+        document.querySelectorAll("[data-edit-book]").forEach((btn) => btn.addEventListener("click", () => {
+          const b = state.books.find((x) => x.id === btn.dataset.editBook);
+          if (!b) return;
+          document.getElementById("bookId").value = b.id;
+          document.getElementById("bookIsbn").value = b.isbn;
+          document.getElementById("bookTitle").value = b.title;
+          document.getElementById("bookAuthor").value = b.author;
+          document.getElementById("bookPublisher").value = b.publisher;
+          document.getElementById("bookCat").value = b.category;
+          document.getElementById("bookRack").value = b.rack;
+          document.getElementById("bookStock").value = b.stock;
+          openModal("bookModal");
+        }));
+
+        // Members
+        const mQ = (document.getElementById("memberSearch").value || "").toLowerCase();
+        document.getElementById("membersGrid").innerHTML = state.members.filter((m) => !mQ || `${m.id} ${m.name} ${m.phone}`.toLowerCase().includes(mQ))
+          .map((m) => {
+            const history = state.loans.filter((l) => l.memberId === m.id);
+            return `<div class="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0"><div class="truncate text-sm font-extrabold">${esc(m.name)}</div><div class="text-xs text-slate-500">${esc(m.id)} · ${esc(m.type)} · ${esc(m.phone)}</div></div>
+                <span class="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold dark:bg-slate-800">${history.length} loans</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                <span>Fines paid: <strong class="text-leaf">${fmtINR(m.finePaid)}</strong></span>
+                <button type="button" data-history-mem="${esc(m.id)}" class="shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-navy hover:bg-slate-200 dark:bg-slate-800 dark:text-teal-300">${esc(c.historyBtn)}</button>
+              </div>
+            </div>`;
+          }).join("");
+        document.querySelectorAll("[data-history-mem]").forEach((btn) => btn.addEventListener("click", () => openMemberHistory(btn.dataset.historyMem)));
+
+        // Selects for Circulation & Reservations
+        const memSelect = document.getElementById("issueMemberId");
+        const bookSelect = document.getElementById("issueBookId");
+        const prevMem = memSelect.value;
+        const prevBook = bookSelect.value;
+        const memOpts = state.members.map((m) => `<option value="${esc(m.id)}">${esc(m.name)} (${esc(m.id)})</option>`).join("");
+        const bookOpts = state.books.map((b) => `<option value="${esc(b.id)}">${esc(b.title)} · ${esc(b.isbn)} (${b.stock})</option>`).join("");
+        memSelect.innerHTML = memOpts;
+        bookSelect.innerHTML = bookOpts;
+        if (prevMem && state.members.some((m) => m.id === prevMem)) memSelect.value = prevMem;
+        if (prevBook && state.books.some((b) => b.id === prevBook)) bookSelect.value = prevBook;
+        document.getElementById("resMemberId").innerHTML = memOpts;
+        document.getElementById("resBookId").innerHTML = bookOpts;
+
+        // Loans table + cards
+        const lFilter = document.getElementById("loanStatusFilter").value;
+        const filteredLoans = state.loans.filter((l) => lFilter === "all" || l.status === lFilter);
+        document.getElementById("loansTableBody").innerHTML = filteredLoans.map((l) => {
+          const m = state.members.find((x) => x.id === l.memberId);
+          const b = state.books.find((x) => x.id === l.bookId);
+          const fine = calcFine(l);
+          return `<tr>
+            <td class="py-2.5 pr-2 font-bold">${esc(l.id)}</td>
+            <td class="py-2.5 pr-2"><div class="font-bold">${esc(b?.title || l.bookId)}</div><div class="text-[11px] text-slate-400">${esc(m?.name || l.memberId)}</div></td>
+            <td class="py-2.5 pr-2">${esc(l.dueDate)} · <span class="font-bold ${l.status === "Overdue" ? "text-rose-600" : "text-leaf"}">${esc(l.status)}</span></td>
+            <td class="py-2.5 pr-2 font-extrabold">${fmtINR(fine)}</td>
+            <td class="flex flex-wrap gap-1 py-2.5">
+              ${l.status !== "Returned" ? `
+                <button type="button" data-renew="${esc(l.id)}" class="shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-2 py-1 font-bold hover:bg-slate-200 dark:bg-slate-800">Renew</button>
+                <button type="button" data-return="${esc(l.id)}" class="shrink-0 whitespace-nowrap rounded-lg bg-emerald-100 px-2 py-1 font-bold text-leaf hover:bg-emerald-200">Return</button>
+              ` : `<button type="button" data-receipt="${esc(l.id)}" class="shrink-0 whitespace-nowrap rounded-lg border border-slate-300 px-2 py-1 font-bold">Receipt</button>`}
+            </td>
+          </tr>`;
+        }).join("");
+
+        document.getElementById("loansCards").innerHTML = filteredLoans.map((l) => {
+          const m = state.members.find((x) => x.id === l.memberId);
+          const b = state.books.find((x) => x.id === l.bookId);
+          const fine = calcFine(l);
+          return `<div class="space-y-2.5 rounded-xl border border-slate-200/90 p-3.5 dark:border-slate-800">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold">${esc(b?.title || l.bookId)}</div>
+                <div class="text-[11px] text-slate-500">${esc(l.id)} · ${esc(m?.name || l.memberId)}</div>
+              </div>
+              <span class="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold ${l.status === "Overdue" ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-leaf"}">${esc(l.status)}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500">
+              <span>Due: <strong class="text-slate-800 dark:text-slate-200">${esc(l.dueDate)}</strong></span>
+              <span>Fine: <strong class="text-rose-600">${fmtINR(fine)}</strong></span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${l.status !== "Returned" ? `
+                <button type="button" data-renew="${esc(l.id)}" class="flex-1 whitespace-nowrap rounded-lg bg-slate-100 px-2.5 py-1.5 text-xs font-bold dark:bg-slate-800">Renew</button>
+                <button type="button" data-return="${esc(l.id)}" class="flex-1 whitespace-nowrap rounded-lg bg-emerald-100 px-2.5 py-1.5 text-xs font-bold text-leaf">Return</button>
+              ` : `<button type="button" data-receipt="${esc(l.id)}" class="w-full whitespace-nowrap rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold">Receipt</button>`}
+            </div>
+          </div>`;
+        }).join("") || `<div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-400">No loans found.</div>`;
+
+        document.querySelectorAll("[data-renew]").forEach((btn) => btn.addEventListener("click", () => {
+          const l = state.loans.find((x) => x.id === btn.dataset.renew);
+          if (!l) return;
+          const d = new Date(l.dueDate);
+          d.setDate(d.getDate() + 7);
+          l.dueDate = d.toISOString().slice(0, 10);
+          l.status = "Issued";
+          saveState(); render(); toast(c.toastRenewed);
+        }));
+
+        document.querySelectorAll("[data-return]").forEach((btn) => btn.addEventListener("click", () => {
+          const l = state.loans.find((x) => x.id === btn.dataset.return);
+          if (!l) return;
+          const fine = calcFine(l);
+          l.finePaid = fine;
+          l.status = "Returned";
+          const b = state.books.find((x) => x.id === l.bookId);
+          if (b) b.stock += 1;
+          const m = state.members.find((x) => x.id === l.memberId);
+          if (m) m.finePaid = (m.finePaid || 0) + fine;
+          saveState(); render(); toast(c.toastReturned);
+          openReceipt(`Return Receipt — ${l.id}`, [["Member", m?.name || l.memberId], ["Book", b?.title || l.bookId], ["Fine Paid", fmtINR(fine)]]);
+        }));
+
+        document.querySelectorAll("[data-receipt]").forEach((btn) => btn.addEventListener("click", () => {
+          const l = state.loans.find((x) => x.id === btn.dataset.receipt);
+          if (!l) return;
+          const m = state.members.find((x) => x.id === l.memberId);
+          const b = state.books.find((x) => x.id === l.bookId);
+          openReceipt(`Loan Receipt — ${l.id}`, [["Member", m?.name || l.memberId], ["Book", b?.title || l.bookId], ["Status", l.status], ["Fine", fmtINR(l.finePaid || 0)]]);
+        }));
+
+        // Reservations
+        document.getElementById("reservationsList").innerHTML = state.reservations.map((r) => {
+          const m = state.members.find((x) => x.id === r.memberId);
+          const b = state.books.find((x) => x.id === r.bookId);
+          return `<div class="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div class="min-w-0"><div class="truncate font-extrabold">${esc(b?.title || r.bookId)}</div><div class="text-xs text-slate-500">${esc(m?.name || r.memberId)} · ${esc(r.date)}</div></div>
+            <button type="button" data-cancel-res="${esc(r.id)}" class="shrink-0 whitespace-nowrap rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-600 hover:bg-rose-100">Cancel</button>
+          </div>`;
+        }).join("") || `<div class="text-xs text-slate-400">No reservations.</div>`;
+        document.querySelectorAll("[data-cancel-res]").forEach((btn) => btn.addEventListener("click", () => {
+          state.reservations = state.reservations.filter((x) => x.id !== btn.dataset.cancelRes);
+          saveState(); render(); toast("Reservation cancelled.");
+        }));
+
+        // Notifications
+        document.getElementById("notifLogList").innerHTML = state.notifications.map((n) => `
+          <div class="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex justify-between gap-2 text-[11px] text-slate-400"><span>${esc(n.to)}</span><span>${esc(n.time)}</span></div>
+            <div class="mt-1 font-semibold">${esc(n.msg)}</div>
+          </div>
+        `).join("");
+
+        // Staff & Settings
+        document.getElementById("staffList").innerHTML = state.staff.map((s) => `<div class="flex justify-between gap-2 py-2"><span class="font-bold">${esc(s.name)}</span><span class="text-slate-500">${esc(s.role)}</span></div>`).join("");
+        document.getElementById("setLibName").value = state.settings.libName;
+        document.getElementById("setFinePerDay").value = state.settings.finePerDay;
+        document.getElementById("setLoanDays").value = state.settings.loanDays;
+
+        renderCharts();
+      }
+
+      // Events
+      document.getElementById("scanMatchBtn").addEventListener("click", matchScannedBook);
+      document.getElementById("scanIsbnInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); matchScannedBook(); }
+      });
+
+      document.getElementById("openBookModalBtn").addEventListener("click", () => { document.getElementById("bookForm").reset(); document.getElementById("bookId").value = ""; openModal("bookModal"); });
+      document.getElementById("bookForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("bookId").value;
+        const payload = {
+          id: id || "B-" + Math.floor(10 + Math.random() * 899),
+          isbn: document.getElementById("bookIsbn").value.trim(),
+          title: document.getElementById("bookTitle").value.trim(),
+          author: document.getElementById("bookAuthor").value.trim(),
+          publisher: document.getElementById("bookPublisher").value.trim(),
+          category: document.getElementById("bookCat").value,
+          rack: document.getElementById("bookRack").value.trim(),
+          stock: Number(document.getElementById("bookStock").value || 0),
+          borrows: state.books.find((b) => b.id === id)?.borrows || 1
+        };
+        const idx = state.books.findIndex((b) => b.id === id);
+        if (idx >= 0) state.books[idx] = payload; else state.books.unshift(payload);
+        saveState(); closeModal("bookModal"); render(); toast("Book saved!");
+      });
+
+      document.getElementById("openMemberModalBtn").addEventListener("click", () => openModal("memberModal"));
+      document.getElementById("memberForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.members.unshift({ id: "MEM-" + Math.floor(200 + Math.random() * 799), name: document.getElementById("memName").value.trim(), type: document.getElementById("memType").value, phone: document.getElementById("memPhone").value.trim(), finePaid: 0 });
+        saveState(); closeModal("memberModal"); e.target.reset(); render(); toast("Member added!");
+      });
+
+      document.getElementById("issueForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const memId = document.getElementById("issueMemberId").value;
+        const bookId = document.getElementById("issueBookId").value;
+        const book = state.books.find((b) => b.id === bookId);
+        const mem = state.members.find((m) => m.id === memId);
+        if (!book || book.stock <= 0) return toast("Book unavailable!");
+        const issueDate = document.getElementById("issueDate").value;
+        const days = Number(document.getElementById("issueDays").value || state.settings.loanDays);
+        const due = new Date(issueDate);
+        due.setDate(due.getDate() + days);
+        const loan = { id: "LN-" + Math.floor(510 + Math.random() * 480), memberId: memId, bookId, issueDate, dueDate: due.toISOString().slice(0, 10), status: "Issued", finePaid: 0 };
+        book.stock -= 1;
+        book.borrows = (book.borrows || 0) + 1;
+        state.loans.unshift(loan);
+        state.monthlyCir[11] = (state.monthlyCir[11] || 0) + 1;
+        document.getElementById("scanIsbnInput").value = "";
+        saveState(); render(); toast(I18N[lang].toastIssued);
+        openReceipt(`Issue Receipt — ${loan.id}`, [["Member", mem?.name || memId], ["Book", book.title], ["ISBN", book.isbn], ["Due Date", loan.dueDate]]);
+      });
+
+      document.getElementById("reserveForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.reservations.unshift({ id: "RS-" + Math.floor(10 + Math.random() * 89), memberId: document.getElementById("resMemberId").value, bookId: document.getElementById("resBookId").value, date: "2026-12-26", status: "Waiting" });
+        saveState(); render(); toast("Reservation placed!");
+      });
+
+      document.getElementById("sendDueRemindersBtn").addEventListener("click", () => {
+        const active = state.loans.filter((l) => l.status !== "Returned");
+        active.forEach((l) => {
+          const m = state.members.find((x) => x.id === l.memberId);
+          const b = state.books.find((x) => x.id === l.bookId);
+          state.notifications.unshift({ time: "Just now", to: m?.name || l.memberId, msg: `Reminder: Return "${b?.title || l.bookId}" by ${l.dueDate}.` });
+        });
+        saveState(); render(); toast(`Sent ${active.length} reminders!`);
+      });
+
+      document.getElementById("staffForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.staff.push({ id: "ST-" + Math.floor(10 + Math.random() * 89), name: document.getElementById("staffName").value.trim(), role: document.getElementById("staffRole").value.trim() });
+        saveState(); e.target.reset(); render(); toast("Staff added!");
+      });
+
+      document.getElementById("settingsForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.settings.libName = document.getElementById("setLibName").value.trim();
+        state.settings.finePerDay = Math.max(1, Number(document.getElementById("setFinePerDay").value || 5));
+        state.settings.loanDays = Math.max(1, Number(document.getElementById("setLoanDays").value || 14));
+        saveState(); render(); toast("Settings saved!");
+      });
+
+      document.getElementById("exportCirBtn").addEventListener("click", () => {
+        downloadCsv("smart-library-circulation.csv", [
+          ["Loan ID", "Member", "Book", "Issue Date", "Due Date", "Status", "Fine"],
+          ...state.loans.map((l) => [l.id, l.memberId, l.bookId, l.issueDate, l.dueDate, l.status, calcFine(l)])
+        ]);
+        toast("Circulation CSV exported!");
+      });
+
+      document.getElementById("exportBooksBtn").addEventListener("click", () => {
+        downloadCsv("smart-library-catalog.csv", [
+          ["Book ID", "ISBN", "Title", "Author", "Publisher", "Category", "Rack", "Stock", "Borrows"],
+          ...state.books.map((b) => [b.id, b.isbn, b.title, b.author, b.publisher, b.category, b.rack, b.stock, b.borrows])
+        ]);
+        toast("Books CSV exported!");
+      });
+
+      document.getElementById("quickIssueBtn").addEventListener("click", () => { activeSection = "circulation"; render(); });
+      ["bookSearch", "bookCatFilter", "bookAvailFilter", "memberSearch", "loanStatusFilter"].forEach((id) => document.getElementById(id).addEventListener("input", render));
+      document.getElementById("resetDemoBtn").addEventListener("click", () => { state = JSON.parse(JSON.stringify(SEED)); saveState(); render(); toast("Demo data reset."); });
+      document.getElementById("langToggleBtn").addEventListener("click", () => { lang = lang === "en" ? "gu" : "en"; render(); });
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      function closeSidebar() { sidebar.classList.add("-translate-x-full"); backdrop.classList.add("hidden"); }
+      document.getElementById("openSidebarBtn").addEventListener("click", () => { sidebar.classList.remove("-translate-x-full"); backdrop.classList.remove("hidden"); });
+      backdrop.addEventListener("click", closeSidebar);
+
+      function applyTheme(theme) {
+        const dark = theme === "dark";
+        document.documentElement.classList.toggle("dark", dark);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        render();
+      }
+      document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark"));
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+        document.documentElement.classList.toggle("dark", savedTheme === "dark");
+      } catch (_) {}
+
+      render();
+    })();
+  </script>
+</body>
+</html>

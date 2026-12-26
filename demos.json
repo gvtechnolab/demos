@@ -120,11 +120,35 @@
     }
   },
   {
+    "id": "smart-library",
+    "name": "Smart Library ERP",
+    "category": "education",
+    "bannerClass": "bg-gradient-to-r from-navy via-tealbrand to-leaf",
+    "badgeClass": "bg-teal-500/15 text-teal-700 dark:bg-teal-400/15 dark:text-teal-300",
+    "slug": "smart-library/",
+    "badge": {
+      "gu": "લાઈબ્રેરી • Library ERP",
+      "en": "Library & Circulation"
+    },
+    "desc": {
+      "gu": "ISBN/રેક ટ્રેકિંગ, સભ્ય પ્રોફાઈલ, ઈસ્યુ-રિટર્ન-રિન્યુઅલ, દંડ ગણતરી, રિઝર્વેશન, રિપોર્ટ્સ અને પ્રિન્ટેબલ રસીદ માટે વેબ એપ.",
+      "en": "Web app for ISBN/rack catalogs, member profiles, issue/return/renewal, fine tracking, reservations, analytics, and printable receipts."
+    },
+    "features": {
+      "gu": ["ISBN સ્કેન & ઈસ્યુ", "દંડ & રિઝર્વેશન", "ગુજરાતી UI"],
+      "en": ["ISBN Scan & Issue", "Fines & Holds", "Bilingual UI"]
+    },
+    "waMessage": {
+      "gu": "નમસ્તે, GvTechnolab તરફથી Smart Library ERP નો લાઈવ ડેમો તૈયાર છે: {url}",
+      "en": "Hello, your Smart Library ERP live demo from GvTechnolab is ready: {url}"
+    }
+  },
+  {
     "id": "smart-kirana",
     "name": "Smart Kirana POS & Udhar Khata",
     "category": "commerce",
-    "bannerClass": "bg-gradient-to-r from-leaf via-emerald-700 to-saffron",
-    "badgeClass": "bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300",
+    "bannerClass": "bg-gradient-to-r from-navy via-tealbrand to-leaf",
+    "badgeClass": "bg-teal-500/15 text-teal-700 dark:bg-teal-400/15 dark:text-teal-300",
     "slug": "smart-kirana/",
     "badge": {
       "gu": "કરિયાણા • POS & ઉધાર",
