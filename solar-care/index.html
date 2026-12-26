@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuryaCare Solar — Lead &amp; AMC Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0f294a",
+            saffron: "#ea580c",
+            tealbrand: "#0d9488"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-saffron to-amber-500 text-white shadow-sm">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+            <span>SuryaCare Solar</span>
+            <span class="rounded-full bg-teal-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-teal-700 dark:bg-teal-400/15 dark:text-teal-300">Demo</span>
+          </div>
+          <div id="brandSub" class="text-xs text-slate-500 dark:text-slate-400">Lead Generation &amp; AMC • GvTechnolab</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800" role="tablist">
+          <button type="button" id="viewMobileBtn" role="tab" aria-selected="true" class="rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white transition dark:bg-tealbrand dark:text-slate-950">
+            Mobile App
+          </button>
+          <button type="button" id="viewAdminBtn" role="tab" aria-selected="false" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition dark:text-slate-300">
+            Web Admin
+          </button>
+        </div>
+        <button type="button" id="langToggleBtn" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          English
+        </button>
+        <button type="button" id="themeToggleBtn" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-6">
+    <!-- MOBILE APP VIEW -->
+    <section id="mobileView" class="mx-auto max-w-md">
+      <div class="overflow-hidden rounded-[2rem] border-4 border-slate-900 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+        <div class="bg-gradient-to-r from-navy to-tealbrand px-5 pt-5 pb-6 text-white">
+          <div class="flex items-center justify-between text-xs opacity-90">
+            <span>Bhavnagar Zone</span>
+            <span class="rounded-full bg-white/15 px-2.5 py-0.5 font-semibold">AMC Active</span>
+          </div>
+          <h1 id="mobTitle" class="mt-2 text-xl font-extrabold">સોલાર લીડ અને AMC સર્વિસ</h1>
+          <p id="mobSub" class="mt-1 text-xs text-slate-200">નવું સોલાર ઇન્સ્ટોલેશન ક્વોટ અથવા પેનલ ક્લીનિંગ બુક કરો.</p>
+        </div>
+
+        <div class="space-y-5 p-5">
+          <!-- Lead Capture Form -->
+          <form id="leadForm" class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
+            <div class="flex items-center justify-between">
+              <h2 id="leadFormTitle" class="text-sm font-extrabold text-slate-900 dark:text-white">New Lead / AMC Request</h2>
+              <span class="text-[11px] font-semibold text-saffron">~₹2,499/yr AMC</span>
+            </div>
+            <input type="text" id="leadName" required placeholder="Customer Name / ગ્રાહકનું નામ" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="tel" id="leadPhone" required placeholder="98250 XXXXX" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900" />
+              <select id="leadType" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900">
+                <option value="New 3kW Rooftop">New 3kW Rooftop</option>
+                <option value="New 5kW Rooftop">New 5kW Rooftop</option>
+                <option value="AMC Plan (4 Visits)">AMC Plan (4 Visits)</option>
+                <option value="Inverter Checkup">Inverter Checkup</option>
+              </select>
+            </div>
+            <input type="text" id="leadArea" placeholder="Area (e.g. Kaliyabid, Bhavnagar)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-tealbrand dark:border-slate-700 dark:bg-slate-900" />
+            <button type="submit" id="submitLeadBtn" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700">
+              Submit Request • વિનંતી મોકલો
+            </button>
+          </form>
+
+          <!-- Customer Service Tickets -->
+          <div>
+            <h3 id="myTicketsTitle" class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Recent Requests</h3>
+            <div id="mobileTickets" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEB ADMIN VIEW -->
+    <section id="adminView" class="hidden space-y-5">
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Total Leads</div>
+          <div id="kpiLeads" class="mt-1 text-2xl font-extrabold text-navy dark:text-blue-400">0</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Active AMC Contracts</div>
+          <div class="mt-1 text-2xl font-extrabold text-teal-600 dark:text-teal-400">38</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Due This Month</div>
+          <div class="mt-1 text-2xl font-extrabold text-saffron">9</div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+          <div class="text-xs text-slate-500 dark:text-slate-400">Est. AMC ARR</div>
+          <div class="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">₹94,962</div>
+        </div>
+      </div>
+
+      <!-- Leads & AMC Table -->
+      <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
+          <div>
+            <h2 id="adminTableTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Leads &amp; AMC Dispatch Queue</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Change status to sync with the Mobile App preview instantly.</p>
+          </div>
+          <button type="button" id="resetDemoDataBtn" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
+            Reset Sample Data
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
+              <tr>
+                <th class="px-4 py-3">Customer</th>
+                <th class="px-4 py-3">Type</th>
+                <th class="px-4 py-3">Area</th>
+                <th class="px-4 py-3">Technician</th>
+                <th class="px-4 py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="pointer-events-none fixed right-5 bottom-5 z-50 translate-y-2 rounded-xl border-l-4 border-saffron bg-navy px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-all duration-200"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "gv_solar_care_records_v1";
+      const DEFAULT_RECORDS = [
+        { id: "SC-101", name: "Rameshbhai Patel", phone: "9825011223", type: "AMC Plan (4 Visits)", area: "Kaliyabid, Bhavnagar", tech: "Harsh", status: "Scheduled" },
+        { id: "SC-102", name: "Kiran Hardware", phone: "9825044556", type: "New 5kW Rooftop", area: "Waghawadi Rd", tech: "Unassigned", status: "New Lead" },
+        { id: "SC-103", name: "Mehta Residence", phone: "9825077889", type: "Inverter Checkup", area: "Subhashnagar", tech: "Devendra", status: "Completed" }
+      ];
+
+      let records = loadRecords();
+      let activeLang = "gu";
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (_) {}
+        return DEFAULT_RECORDS.slice();
+      }
+
+      function saveRecords() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        } catch (_) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("opacity-0", "translate-y-2");
+        el.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          el.classList.remove("opacity-100", "translate-y-0");
+          el.classList.add("opacity-0", "translate-y-2");
+        }, 2200);
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function badgeStyle(status) {
+        if (status === "Completed") return "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
+        if (status === "Scheduled") return "bg-teal-500/15 text-teal-700 dark:text-teal-300";
+        return "bg-orange-500/15 text-orange-700 dark:text-orange-300";
+      }
+
+      function renderAll() {
+        document.getElementById("kpiLeads").textContent = String(records.length);
+
+        document.getElementById("mobileTickets").innerHTML = records
+          .map((r) => `
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-500">${escapeHtml(r.id)} • ${escapeHtml(r.area)}</span>
+                <span class="rounded-full px-2 py-0.5 text-[11px] font-bold ${badgeStyle(r.status)}">${escapeHtml(r.status)}</span>
+              </div>
+              <div class="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">${escapeHtml(r.name)}</div>
+              <div class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(r.type)} • Tech: ${escapeHtml(r.tech)}</div>
+            </div>
+          `)
+          .join("");
+
+        document.getElementById("adminTableBody").innerHTML = records
+          .map((r, idx) => `
+            <tr>
+              <td class="px-4 py-3">
+                <div class="font-bold text-slate-900 dark:text-white">${escapeHtml(r.name)}</div>
+                <div class="text-xs text-slate-500">${escapeHtml(r.id)} · ${escapeHtml(r.phone)}</div>
+              </td>
+              <td class="px-4 py-3 text-xs font-semibold">${escapeHtml(r.type)}</td>
+              <td class="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">${escapeHtml(r.area)}</td>
+              <td class="px-4 py-3">
+                <select data-idx="${idx}" class="tech-select rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800">
+                  ${["Unassigned", "Harsh", "Devendra", "Pratik"].map((t) => `<option value="${t}" ${r.tech === t ? "selected" : ""}>${t}</option>`).join("")}
+                </select>
+              </td>
+              <td class="px-4 py-3">
+                <select data-idx="${idx}" class="status-select rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800">
+                  ${["New Lead", "Scheduled", "Completed"].map((st) => `<option value="${st}" ${r.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                </select>
+              </td>
+            </tr>
+          `)
+          .join("");
+
+        document.querySelectorAll(".tech-select").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            const i = Number(e.target.dataset.idx);
+            records[i].tech = e.target.value;
+            saveRecords();
+            renderAll();
+            showToast("Technician updated");
+          });
+        });
+
+        document.querySelectorAll(".status-select").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            const i = Number(e.target.dataset.idx);
+            records[i].status = e.target.value;
+            saveRecords();
+            renderAll();
+            showToast("Status updated");
+          });
+        });
+      }
+
+      // View switcher
+      const mobileView = document.getElementById("mobileView");
+      const adminView = document.getElementById("adminView");
+      const viewMobileBtn = document.getElementById("viewMobileBtn");
+      const viewAdminBtn = document.getElementById("viewAdminBtn");
+
+      function setView(mode) {
+        const isAdmin = mode === "admin";
+        mobileView.classList.toggle("hidden", isAdmin);
+        adminView.classList.toggle("hidden", !isAdmin);
+
+        viewMobileBtn.className = isAdmin
+          ? "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition dark:text-slate-300"
+          : "rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white transition dark:bg-tealbrand dark:text-slate-950";
+        viewAdminBtn.className = isAdmin
+          ? "rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white transition dark:bg-tealbrand dark:text-slate-950"
+          : "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition dark:text-slate-300";
+      }
+
+      viewMobileBtn.addEventListener("click", () => setView("mobile"));
+      viewAdminBtn.addEventListener("click", () => setView("admin"));
+
+      // Lead form submit
+      document.getElementById("leadForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("leadName").value.trim();
+        const phone = document.getElementById("leadPhone").value.trim();
+        const type = document.getElementById("leadType").value;
+        const area = document.getElementById("leadArea").value.trim() || "Bhavnagar";
+        if (!name || !phone) return;
+
+        records.unshift({
+          id: "SC-" + Math.floor(200 + Math.random() * 799),
+          name,
+          phone,
+          type,
+          area,
+          tech: "Unassigned",
+          status: "New Lead"
+        });
+        saveRecords();
+        renderAll();
+        e.target.reset();
+        showToast("Request added to Admin queue!");
+      });
+
+      document.getElementById("resetDemoDataBtn").addEventListener("click", () => {
+        records = DEFAULT_RECORDS.slice();
+        saveRecords();
+        renderAll();
+        showToast("Sample data reset");
+      });
+
+      // Language toggle
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        activeLang = activeLang === "gu" ? "en" : "gu";
+        const isGu = activeLang === "gu";
+        document.getElementById("langToggleBtn").textContent = isGu ? "English" : "ગુજરાતી";
+        document.getElementById("mobTitle").textContent = isGu ? "સોલાર લીડ અને AMC સર્વિસ" : "Solar Leads & AMC Service";
+        document.getElementById("mobSub").textContent = isGu
+          ? "નવું સોલાર ઇન્સ્ટોલેશન ક્વોટ અથવા પેનલ ક્લીનિંગ બુક કરો."
+          : "Request a rooftop quote or book quarterly panel maintenance.";
+        document.getElementById("adminTableTitle").textContent = isGu
+          ? "લીડ્સ અને AMC ડિસ્પેચ ક્યુ"
+          : "Leads & AMC Dispatch Queue";
+      });
+
+      // Theme toggle (shared key with hub)
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.classList.toggle("dark", isDark);
+        document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
+        document.getElementById("themeLabel").textContent = isDark ? "Light" : "Dark";
+        try { localStorage.setItem("gv_demos_theme", theme); } catch (_) {}
+      }
+
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+      });
+
+      try {
+        applyTheme(localStorage.getItem("gv_demos_theme") === "dark" ? "dark" : "light");
+      } catch (_) {
+        applyTheme("light");
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

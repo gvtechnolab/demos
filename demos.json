@@ -1,5 +1,29 @@
 [
   {
+    "id": "solar-care",
+    "name": "SuryaCare Solar",
+    "category": "solar",
+    "bannerClass": "bg-gradient-to-r from-orange-600 to-amber-500",
+    "badgeClass": "bg-amber-500/15 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300",
+    "slug": "solar-care/",
+    "badge": {
+      "gu": "સોલાર • Solar AMC",
+      "en": "Solar Leads & AMC"
+    },
+    "desc": {
+      "gu": "રૂફટોપ સોલાર લીડ કેપ્ચર, AMC વિઝિટ શેડ્યુલ અને ટેકનિશિયન ડિસ્પેચ માટે Mobile App + Web Admin.",
+      "en": "Mobile lead capture and Web Admin dashboard for rooftop quotes, AMC schedules, and technician dispatch."
+    },
+    "features": {
+      "gu": ["Mobile App UI", "Web Admin", "AMC Tracking"],
+      "en": ["Mobile App UI", "Web Admin", "AMC Tracking"]
+    },
+    "waMessage": {
+      "gu": "નમસ્તે, GvTechnolab તરફથી Solar Care Lead & AMC નો લાઈવ ડેમો તૈયાર છે: {url}",
+      "en": "Hello, your Solar Care Lead & AMC live demo from GvTechnolab is ready: {url}"
+    }
+  },
+  {
     "id": "brhamhani-marcha",
     "name": "Brhamhani marcha",
     "category": "retail",
