@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SamajSetu — Mango Tree & Family Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0f294a",
+            saffron: "#ea580c",
+            tealbrand: "#0d9488",
+            mango: "#d97706",
+            leaf: "#15803d"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Gujarati"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      aside, header, #mobileDemoWrap, #toast, #treeControlsBar { display: none !important; }
+      #webMain { max-width: 100% !important; padding: 0 !important; }
+      #sec-tree { display: block !important; }
+      #treeFrame { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+  <div id="appShell" class="flex min-h-screen">
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200/80 bg-white transition-transform duration-200 lg:static lg:translate-x-0 dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex items-center gap-3 border-b border-slate-200/80 px-4 py-4 dark:border-slate-800">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-leaf via-emerald-700 to-amber-500 text-white shadow-sm">🥭</div>
+        <div class="min-w-0">
+          <div class="truncate text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">SamajSetu</div>
+          <div id="activeFamilyBadge" class="truncate text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"></div>
+        </div>
+      </div>
+
+      <nav id="navList" class="flex-1 space-y-1 overflow-y-auto px-3 py-4 text-sm font-semibold"></nav>
+
+      <div class="space-y-2 border-t border-slate-200/80 p-3 dark:border-slate-800">
+        <button type="button" id="openLoginModalBtn" class="w-full rounded-xl bg-navy px-3 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950"></button>
+        <button type="button" id="resetDataBtn" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"></button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+        <div class="flex items-center gap-3">
+          <button type="button" id="openSidebarBtn" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 lg:hidden dark:border-slate-700" aria-label="Menu">☰</button>
+          <div>
+            <h1 id="pageTitle" class="text-base font-extrabold sm:text-lg"></h1>
+            <p id="pageSub" class="text-xs text-slate-500 dark:text-slate-400"></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="appModeToggleBtn" class="rounded-xl border border-emerald-600/40 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300">📱 App Demo</button>
+          <button type="button" id="openMemberModalBtn" class="rounded-xl bg-saffron px-3.5 py-2 text-xs font-bold text-white hover:bg-orange-700"></button>
+          <button type="button" id="langToggleBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold dark:border-slate-700 dark:bg-slate-800"></button>
+          <button type="button" id="themeToggleBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800">
+            <span id="themeIcon">🌙</span> <span id="themeLabel"></span>
+          </button>
+        </div>
+      </header>
+      <div class="mx-auto w-full max-w-6xl px-4 pt-4">
+        <div role="note" class="rounded-2xl border-2 border-amber-400 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-950 shadow-sm dark:border-amber-500/70 dark:bg-amber-950/60 dark:text-amber-100">
+          <span class="mr-1.5 inline-block rounded-md bg-amber-500 px-2 py-0.5 text-[11px] font-extrabold text-white">ડેમો નોંધ</span>
+          આ બધો ડેટા ડમી કમ્પ્યુટરથી જનરેટ કર્યો છે; અહીં વપરાયેલા નામ, હોદ્દા કે સંબંધો રિયલ નથી જેની નોંધ જોનારાએ લેવી. આ સાઈટ કે પેજમાં દર્શાવેલી માહિતી ડેમો માટે છે, સાચા નામ ને સંબંધો નથી.
+        </div>
+      </div>
+      <main id="webMain" class="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-6">
+        
+        <!-- DASHBOARD -->
+        <section id="sec-dashboard" class="space-y-5">
+          <div id="kpiGrid" class="grid grid-cols-2 gap-3.5 lg:grid-cols-4"></div>
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="dashAnnTitle" class="mb-3 text-sm font-extrabold"></h2>
+              <div id="dashAnnList" class="divide-y divide-slate-200/80 dark:divide-slate-800"></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="dashEvtTitle" class="mb-3 text-sm font-extrabold"></h2>
+              <div id="dashEvtList" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAMILY TREE (3 MODES) -->
+        <section id="sec-tree" class="hidden space-y-4">
+          <div id="treeControlsBar" class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-xl border border-slate-300 bg-white p-1 text-xs font-bold dark:border-slate-700 dark:bg-slate-900">
+                <button type="button" data-tmode="image" class="t-mode rounded-lg px-3 py-1.5"></button>
+                <button type="button" data-tmode="branch" class="t-mode rounded-lg px-3 py-1.5"></button>
+                <button type="button" data-tmode="vertical" class="t-mode rounded-lg px-3 py-1.5"></button>
+              </div>
+              <span id="treeScopeNote" class="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="printTreeBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"></button>
+              <button type="button" id="downloadTreePngBtn" class="rounded-xl border border-emerald-600 bg-white px-3 py-2 text-xs font-bold text-emerald-700 hover:bg-emerald-50 dark:bg-slate-900 dark:text-emerald-300"></button>
+              <button type="button" id="expandAllBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold dark:border-slate-700 dark:bg-slate-900"></button>
+              <button type="button" id="collapseAllBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold dark:border-slate-700 dark:bg-slate-900"></button>
+              <button type="button" id="addRootBtn" class="rounded-xl bg-leaf px-4 py-2 text-xs font-bold text-white"></button>
+            </div>
+          </div>
+
+          <div id="treeFrame" class="overflow-x-auto rounded-3xl border border-amber-300/70 bg-gradient-to-b from-amber-50/70 via-emerald-50/35 to-amber-100/40 p-5 shadow-sm dark:border-emerald-900/60 dark:from-slate-900 dark:via-emerald-950/25 dark:to-amber-950/20">
+            <div id="treeCanvas" class="min-w-[740px]"></div>
+          </div>
+        </section>
+
+        <!-- MEMBERS -->
+        <section id="sec-members" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <input type="search" id="memberSearch" class="w-64 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+            <button type="button" id="openMemberModalBtnDir" class="rounded-xl bg-saffron px-4 py-2 text-xs font-bold text-white"></button>
+          </div>
+          <div id="membersGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <!-- BUSINESSES -->
+        <section id="sec-businesses" class="hidden space-y-4">
+          <div id="businessesGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <!-- EVENTS -->
+        <section id="sec-events" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="eventScopeSummary" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></div>
+            <button type="button" id="openEventModalBtn" class="rounded-xl bg-saffron px-4 py-2 text-xs font-bold text-white hover:bg-orange-700"></button>
+          </div>
+          <div id="eventsGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        </section>
+
+        <!-- SUPPORT -->
+        <section id="sec-support" class="hidden space-y-4">
+          <div id="supportList" class="space-y-3"></div>
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section id="sec-announcements" class="hidden space-y-4">
+          <div id="announcementsList" class="space-y-3"></div>
+        </section>
+      </main>
+
+      <!-- MOBILE APP DEMO FRAME -->
+      <div id="mobileDemoWrap" class="hidden flex-1 items-center justify-center bg-slate-200/70 p-4 dark:bg-slate-950">
+        <div class="flex h-[740px] w-full max-w-[390px] flex-col overflow-hidden rounded-[2.5rem] border-[8px] border-slate-900 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+          <div class="flex items-center justify-between bg-navy px-5 py-3 text-xs font-bold text-white">
+            <span id="phoneFamilyLbl"></span>
+            <span>SamajSetu App</span>
+          </div>
+          <div id="phoneBody" class="flex-1 space-y-3 overflow-y-auto p-4 text-sm"></div>
+          <div class="grid grid-cols-4 border-t border-slate-200 bg-white py-2 text-[11px] font-bold dark:border-slate-800 dark:bg-slate-900">
+            <button type="button" data-ptab="tree" class="p-tab py-1 text-emerald-700">🥭 Tree</button>
+            <button type="button" data-ptab="members" class="p-tab py-1 text-slate-500">👥 Family</button>
+            <button type="button" data-ptab="events" class="p-tab py-1 text-slate-500">🎉 Invites</button>
+            <button type="button" data-ptab="support" class="p-tab py-1 text-slate-500">🤝 Help</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FAMILY LOGIN -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2.5 dark:border-slate-800">
+        <h2 id="loginModalTitle" class="text-base font-extrabold"></h2>
+        <button type="button" data-close="loginModal" class="text-xl text-slate-500">&times;</button>
+      </div>
+      <div class="space-y-3">
+        <select id="loginFamilySelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+        <input type="text" id="loginPinInput" placeholder="Demo Passcode / Family Code (optional)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <label class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+          <input type="checkbox" id="loginTrusteeCheck" />
+          <span id="trusteeLbl"></span>
+        </label>
+        <button type="button" id="confirmLoginBtn" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / CHILD MEMBER -->
+  <div id="memberModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2.5 dark:border-slate-800">
+        <h2 id="memModalTitle" class="text-base font-extrabold"></h2>
+        <button type="button" data-close="memberModal" class="text-xl text-slate-500">&times;</button>
+      </div>
+      <form id="memberForm" class="space-y-3">
+        <input type="hidden" id="memParentId" />
+        <input type="text" id="memName" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="text" id="memRelation" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+          <input type="text" id="memSpouse" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <input type="tel" id="memPhone" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+          <input type="text" id="memEdu" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+          <input type="text" id="memProf" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <button type="submit" id="memSubmitBtn" class="w-full rounded-xl bg-leaf py-2.5 text-sm font-bold text-white"></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE EVENT -->
+  <div id="eventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2.5 dark:border-slate-800">
+        <h2 id="evtModalTitle" class="text-base font-extrabold"></h2>
+        <button type="button" data-close="eventModal" class="text-xl text-slate-500">&times;</button>
+      </div>
+      <form id="eventForm" class="space-y-3">
+        <input type="text" id="evtTitle" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="date" id="evtDate" value="2027-01-18" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+          <input type="text" id="evtVenue" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <select id="evtAudience" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+        <button type="submit" id="evtSubmitBtn" class="w-full rounded-xl bg-saffron py-2.5 text-sm font-bold text-white"></button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed right-5 bottom-5 z-50 translate-y-2 rounded-xl border-l-4 border-saffron bg-navy px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-all duration-200"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "gv_samaj_connect_v4";
+      const THEME_KEY = "gv_demos_theme";
+
+      const I18N = {
+        gu: {
+          loginBtn: "પરિવાર લોગિન / બદલો",
+          loginTitle: "પરિવાર લોગિન (Private Family Scope)",
+          trusteeLbl: "સમાજ ટ્રસ્ટી / એડમિન મોડ (બધા પરિવાર જુઓ)",
+          confirmLogin: "લોગિન કરો",
+          resetBtn: "ડેમો ડેટા રીસેટ કરો",
+          langBtn: "English",
+          themeDark: "ડાર્ક",
+          themeLight: "લાઈટ",
+          addMember: "+ સભ્ય ઉમેરો",
+          addEvent: "+ કાર્યક્રમ બનાવો",
+          addRoot: "+ મૂળ સભ્ય (Trunk)",
+          addChild: "+ સંતાન",
+          expandAll: "બધી ડાળ ખોલો",
+          collapseAll: "બધી ડાળ બંધ કરો",
+          printTree: "🖨️ A4 Print",
+          downloadPng: "⬇ Tree Image (PNG)",
+          modes: { image: "આંબા સ્કેચ (↓→↑)", branch: "ડાળ વ્યૂ", vertical: "વર્ટિકલ (↑→↓)" },
+          scopeFamily: "માત્ર તમારા પરિવારનો ડેટા સુરક્ષિત છે",
+          scopeTrustee: "ટ્રસ્ટી વ્યૂ: બધા પરિવાર",
+          audOwn: "માત્ર મારો પરિવાર",
+          audAll: "સમગ્ર સમાજ",
+          nav: { dashboard: "ડેશબોર્ડ", tree: "આંબાનું વૃક્ષ", members: "પરિવાર સભ્યો", businesses: "વ્યાપાર", events: "કાર્યક્રમ અને આમંત્રણ", support: "સહાય", announcements: "જાહેરાતો" },
+          titles: {
+            dashboard: ["પરિવાર ડેશબોર્ડ", "તમારા પરિવારનું વૃક્ષ, સભ્યો અને આમંત્રણ"],
+            tree: ["આંબાનું વૃક્ષ (Family Tree)", "અસલ આંબાના સ્કેચ પર ડાળ, પાન અને ફળમાં નામો"],
+            members: ["પરિવાર સભ્યો", "લોગિન કરેલા પરિવારની વિગતો"],
+            businesses: ["વ્યાપાર ડિરેક્ટરી", "સમાજના ઉદ્યોગો અને સેવાઓ"],
+            events: ["કાર્યક્રમ અને આમંત્રણ", "પરિવાર અને સમાજ આમંત્રણ"],
+            support: ["સમાજ સહાય", "નોકરી, મદદ અને વ્યાપાર ટેકો"],
+            announcements: ["જાહેરાતો", "સમાજ અપડેટ્સ"]
+          },
+          kpi: { families: "પરિવાર", members: "મારા પરિવારના સભ્યો", events: "આમંત્રણ", businesses: "વ્યાપાર" },
+          dashAnn: "તાજેતરની જાહેરાતો",
+          dashEvt: "તમારા આમંત્રણ",
+          memModalTitle: "વૃક્ષમાં સભ્ય ઉમેરો",
+          memNamePh: "પૂરું નામ",
+          memRelPh: "સંબંધ (પુત્ર, પુત્રી...)",
+          memSpousePh: "જીવનસાથી (Spouse)",
+          memPhonePh: "મોબાઈલ",
+          memEduPh: "શિક્ષણ",
+          memProfPh: "વ્યવસાય",
+          memSubmit: "વૃક્ષમાં ઉમેરો",
+          evtModalTitle: "નવો કાર્યક્રમ / આમંત્રણ",
+          evtTitlePh: "કાર્યક્રમનું નામ",
+          evtVenuePh: "સ્થળ",
+          evtSubmit: "સાચવો"
+        },
+        en: {
+          loginBtn: "Switch Family Login",
+          loginTitle: "Family Login (Private Scope)",
+          trusteeLbl: "Samaj Trustee / Admin Mode (view all families)",
+          confirmLogin: "Continue",
+          resetBtn: "Reset Demo Data",
+          langBtn: "ગુજરાતી",
+          themeDark: "Dark",
+          themeLight: "Light",
+          addMember: "+ Add Member",
+          addEvent: "+ Create Event",
+          addRoot: "+ Add Root",
+          addChild: "+ Child",
+          expandAll: "Expand All",
+          collapseAll: "Collapse All",
+          printTree: "🖨️ A4 Print",
+          downloadPng: "⬇ Tree Image (PNG)",
+          modes: { image: "Mango Sketch (Base→Top)", branch: "Branches", vertical: "Vertical (Top→Down)" },
+          scopeFamily: "Private scope: only your logged-in family is shown",
+          scopeTrustee: "Trustee view: all families",
+          audOwn: "Only My Family",
+          audAll: "All Samaj Families",
+          nav: { dashboard: "Dashboard", tree: "Mango Tree", members: "Family Members", businesses: "Businesses", events: "Events & Invites", support: "Support", announcements: "Notices" },
+          titles: {
+            dashboard: ["Family Dashboard", "Scoped to your logged-in family"],
+            tree: ["Mango Family Tree", "Hand-drawn mango sketch with names on branches & leaves"],
+            members: ["Family Members", "Contacts, education & professions in your family"],
+            businesses: ["Business Directory", "Community-owned businesses"],
+            events: ["Events & Invites", "Family & samaj invitations"],
+            support: ["Community Support", "Jobs, help & trade backing"],
+            announcements: ["Announcements", "Community updates"]
+          },
+          kpi: { families: "Families", members: "My Family", events: "Invites", businesses: "Businesses" },
+          dashAnn: "Latest Announcements",
+          dashEvt: "Your Invitations",
+          memModalTitle: "Add Member to Tree",
+          memNamePh: "Full Name",
+          memRelPh: "Relation (Son, Daughter...)",
+          memSpousePh: "Spouse Name",
+          memPhonePh: "Mobile",
+          memEduPh: "Education",
+          memProfPh: "Profession",
+          memSubmit: "Save to Tree",
+          evtModalTitle: "Create Event / Invite",
+          evtTitlePh: "Event Title",
+          evtVenuePh: "Venue",
+          evtSubmit: "Save"
+        }
+      };
+
+      const DEFAULTS = {
+        families: [
+          { id: "F-1", name: "Titan House (Thanos)" },
+          { id: "F-2", name: "Odinson House (Asgard)" },
+          { id: "F-3", name: "Stark House (Avengers)" }
+        ],
+        session: { familyId: "F-1", isTrustee: false },
+        members: [
+          { id: "M-101", familyId: "F-1", parentId: null, relation: "Root Titan", spouse: "Lady Death (Lore)", name: "Thanos", phone: "9825010101", education: "Cosmic Lore", profession: "Mad Titan" },
+          { id: "M-102", familyId: "F-1", parentId: "M-101", relation: "Adopted Daughter", spouse: "Peter Quill", name: "Gamora", phone: "9825010102", education: "Combat", profession: "Guardian" },
+          { id: "M-103", familyId: "F-1", parentId: "M-101", relation: "Adopted Daughter", spouse: "", name: "Nebula", phone: "9825010103", education: "Cybernetics", profession: "Guardian" },
+          { id: "M-201", familyId: "F-2", parentId: null, relation: "Allfather", spouse: "Frigga", name: "Odin Borson", phone: "9825020201", education: "Asgard Royal", profession: "King of Asgard" },
+          { id: "M-202", familyId: "F-2", parentId: "M-201", relation: "Son", spouse: "Jane Foster", name: "Thor Odinson", phone: "9825020202", education: "Stormbreaker", profession: "God of Thunder" },
+          { id: "M-203", familyId: "F-2", parentId: "M-201", relation: "Adopted Son", spouse: "Sylvie (Variant)", name: "Loki Laufeyson", phone: "9825020203", education: "Illusion Arts", profession: "God of Stories" },
+          { id: "M-301", familyId: "F-3", parentId: null, relation: "Founder", spouse: "Maria Stark", name: "Howard Stark", phone: "9825030301", education: "MIT", profession: "Industrialist" },
+          { id: "M-302", familyId: "F-3", parentId: "M-301", relation: "Son", spouse: "Pepper Potts", name: "Tony Stark", phone: "9825030302", education: "MIT PhD", profession: "Iron Man" },
+          { id: "M-303", familyId: "F-3", parentId: "M-302", relation: "Daughter", spouse: "", name: "Morgan Stark", phone: "9825030303", education: "Academy", profession: "Legacy" }
+        ],
+        businesses: [
+          { id: "B-1", name: "Stark Industries", owner: "Tony Stark", city: "Malibu / Bhavnagar Demo", desc: "Arc Reactor, Clean Energy & Suit R&D" },
+          { id: "B-2", name: "Bifrost Logistics", owner: "Thor Odinson", city: "New Asgard", desc: "Inter-realm Transit & Defense" }
+        ],
+        events: [
+          { id: "E-1", title: "Sanctuary II Council Meet", date: "2027-01-12", venue: "Titan Hall", audience: "own", familyId: "F-1" },
+          { id: "E-2", title: "Avengers & Allies Summit", date: "2027-01-20", venue: "Avengers Compound", audience: "all", familyId: "F-3" }
+        ],
+        supportPosts: [
+          { id: "SP-1", title: "Need Quantum Tunneling Engineer", author: "Tony Stark", desc: "Time-heist telemetry & UI dashboard." }
+        ],
+        announcements: [
+          { id: "A-1", title: "Multiverse Family Tree Demo Live", date: "2026-12-26", body: "Dummy data is now loaded from index.json with localStorage edits." }
+        ]
+      };
+
+      let state = JSON.parse(JSON.stringify(DEFAULTS));
+      let activeSection = "tree";
+      let treeMode = "image";
+      let appMode = false;
+      let phoneTab = "tree";
+      let lang = "gu";
+      let expanded = new Set(["M-101", "M-102", "M-103", "M-104", "M-106", "M-107", "M-109", "M-201", "M-301"]);
+      let lastSvgMarkup = "";
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+      async function fetchSeedJson() {
+        try {
+          const res = await fetch("./index.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const json = await res.json();
+          return Object.assign({}, JSON.parse(JSON.stringify(DEFAULTS)), json);
+        } catch (_) {
+          return JSON.parse(JSON.stringify(DEFAULTS));
+        }
+      }
+      function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("opacity-0", "translate-y-2");
+        el.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.classList.remove("opacity-100", "translate-y-0"); el.classList.add("opacity-0", "translate-y-2"); }, 2000);
+      }
+
+      function currentFamily() { return state.families.find((f) => f.id === state.session.familyId) || state.families[0]; }
+      function scopedMembers() { return state.session.isTrustee ? state.members : state.members.filter((m) => m.familyId === state.session.familyId); }
+      function scopedEvents() { return state.session.isTrustee ? state.events : state.events.filter((e) => e.audience === "all" || e.familyId === state.session.familyId); }
+
+      function renderBranchTree(pool) {
+        const t = I18N[lang];
+        const ids = new Set(pool.map((m) => m.id));
+        const roots = pool.filter((m) => !m.parentId || !ids.has(m.parentId));
+        function nodeHtml(m, depth) {
+          const kids = pool.filter((c) => c.parentId === m.id);
+          const isOpen = expanded.has(m.id);
+          return `
+            <div class="${depth > 0 ? "ml-6 border-l-2 border-dashed border-emerald-600/50 pl-4" : ""}">
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-amber-400/80 bg-white/95 px-3.5 py-2.5 shadow-sm dark:bg-slate-800/90">
+                <div class="flex items-center gap-2.5">
+                  ${kids.length ? `<button type="button" data-exp="${esc(m.id)}" class="h-6 w-6 rounded-full bg-leaf text-xs font-extrabold text-white">${isOpen ? "−" : "+"}</button>` : `<span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-mango/20 text-xs">🥭</span>`}
+                  <div>
+                    <div class="text-sm font-extrabold">${esc(m.name)} ${m.spouse ? `<span class="text-xs font-semibold text-amber-700 dark:text-amber-300">💍 ${esc(m.spouse)}</span>` : ""} <span class="ml-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">${esc(m.relation || "")}</span></div>
+                    <div class="text-[11px] text-slate-500">${esc(m.profession || "")} · ${esc(m.education || "")}</div>
+                  </div>
+                </div>
+                <button type="button" data-add-child="${esc(m.id)}" class="rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-leaf dark:bg-emerald-950 dark:text-emerald-300">${esc(t.addChild)}</button>
+              </div>
+              ${kids.length && isOpen ? `<div class="mt-2.5 space-y-2.5">${kids.map((k) => nodeHtml(k, depth + 1)).join("")}</div>` : ""}
+            </div>
+          `;
+        }
+        return `<div class="space-y-3">${roots.map((r) => nodeHtml(r, 0)).join("")}</div>`;
+      }
+
+      function renderVerticalTree(pool) {
+        const t = I18N[lang];
+        const ids = new Set(pool.map((m) => m.id));
+        const roots = pool.filter((m) => !m.parentId || !ids.has(m.parentId));
+        function col(m) {
+          const kids = pool.filter((c) => c.parentId === m.id);
+          return `
+            <div class="flex flex-col items-center">
+              <div class="min-w-[170px] rounded-2xl border-2 border-emerald-500/70 bg-white px-3 py-2 text-center shadow-sm dark:bg-slate-800">
+                <div class="text-xs font-extrabold">${esc(m.name)}</div>
+                ${m.spouse ? `<div class="text-[10px] font-semibold text-amber-700 dark:text-amber-300">💍 ${esc(m.spouse)}</div>` : ""}
+                <div class="text-[10px] text-slate-500">${esc(m.relation || "")}</div>
+                <button type="button" data-add-child="${esc(m.id)}" class="mt-1 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">${esc(t.addChild)}</button>
+              </div>
+              ${kids.length ? `<div class="h-5 w-0.5 bg-emerald-600/60"></div><div class="flex flex-wrap items-start justify-center gap-4 border-t-2 border-emerald-600/40 pt-3">${kids.map(col).join("")}</div>` : ""}
+            </div>
+          `;
+        }
+        return `<div class="flex flex-wrap justify-center gap-8">${roots.map(col).join("")}</div>`;
+      }
+
+      function buildBottomToTopMangoSvg(pool) {
+  const byGen = new Map();
+  const depthOf = (m, seen = new Set()) => {
+    if (!m.parentId || seen.has(m.id)) return 0;
+    const p = pool.find((x) => x.id === m.parentId);
+    if (!p) return 0;
+    seen.add(m.id);
+    return 1 + depthOf(p, seen);
+  };
+  pool.forEach((m) => {
+    const d = depthOf(m);
+    if (!byGen.has(d)) byGen.set(d, []);
+    byGen.get(d).push(m);
+  });
+
+  const gens = [...byGen.keys()].sort((a, b) => a - b);
+  const maxPerRow = Math.max(1, ...gens.map((g) => byGen.get(g).length));
+  const width = Math.max(880, maxPerRow * 235 + 170);
+  const height = Math.max(600, gens.length * 148 + 190);
+  const trunkX = width / 2;
+  const baseY = height - 78;
+
+  const hasChild = new Set(pool.map((m) => m.parentId).filter(Boolean));
+
+  const mangoLeaf = (x, y, angleDeg, scale = 1, fill = "#16a34a") => `
+    <g transform="translate(${x},${y}) rotate(${angleDeg}) scale(${scale})">
+      <path d="M 0 0 C 16 -13 44 -10 62 0 C 44 10 16 13 0 0 Z" fill="${fill}" stroke="#14532d" stroke-width="1.2" />
+      <path d="M 4 0 L 54 0" stroke="#bbf7d0" stroke-width="1" opacity="0.65" />
+    </g>
+  `;
+
+  const hangingKeri = (x, y) => `
+    <g transform="translate(${x},${y})" filter="url(#keriShadow)">
+      <path d="M 0 -12 Q 2 -6 0 0" fill="none" stroke="#5c2d0c" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M 0 0 C 10 -3 19 8 15 23 C 12 34 2 38 -5 31 C -12 24 -9 8 0 0 Z" fill="url(#keriGrad)" stroke="#9a3412" stroke-width="1.6" />
+      <path d="M 5 8 C 8 11 9 16 7 22" fill="none" stroke="#fef9c3" stroke-width="1.8" stroke-linecap="round" opacity="0.85" />
+    </g>
+  `;
+
+  const canopyCluster = (x, y, isRoot) => `
+    <g opacity="${isRoot ? "0.38" : "0.95"}">
+      <ellipse cx="${x - 58}" cy="${y - 4}" rx="56" ry="36" fill="#15803d" />
+      <ellipse cx="${x + 58}" cy="${y - 2}" rx="56" ry="36" fill="#166534" />
+      <ellipse cx="${x}" cy="${y - 24}" rx="74" ry="46" fill="#16a34a" />
+      <ellipse cx="${x - 14}" cy="${y + 10}" rx="62" ry="32" fill="#22c55e" opacity="0.65" />
+      ${mangoLeaf(x - 86, y - 22, -155, 0.92, "#15803d")}
+      ${mangoLeaf(x + 88, y - 16, -24, 0.92, "#22c55e")}
+      ${mangoLeaf(x - 36, y - 58, -110, 0.85, "#4ade80")}
+      ${mangoLeaf(x + 42, y - 56, -68, 0.85, "#16a34a")}
+    </g>
+  `;
+
+  const posMap = new Map();
+  gens.forEach((g, idx) => {
+    const list = byGen.get(g);
+    const y = baseY - idx * 128;
+    const span = Math.min(width - 190, Math.max(220, (list.length - 1) * 235));
+    list.forEach((m, i) => {
+      const x = list.length === 1 ? trunkX : (width - span) / 2 + (span * i) / (list.length - 1);
+      posMap.set(m.id, { x, y, gen: g, member: m });
+    });
+  });
+
+  const woodBranchesSvg = [];
+  pool.forEach((m) => {
+    const cur = posMap.get(m.id);
+    if (!cur) return;
+    if (m.parentId && posMap.has(m.parentId)) {
+      const parent = posMap.get(m.parentId);
+      const midY = (parent.y + cur.y) / 2;
+      const d = `M ${parent.x} ${parent.y + 6} C ${parent.x} ${midY}, ${cur.x} ${midY}, ${cur.x} ${cur.y + 8}`;
+      const w = Math.max(6, 17 - cur.gen * 2.3);
+      woodBranchesSvg.push(
+        `<path d="${d}" fill="none" stroke="#451a03" stroke-width="${w + 2.5}" stroke-linecap="round" opacity="0.28" />`,
+        `<path d="${d}" fill="none" stroke="#7c2d12" stroke-width="${w}" stroke-linecap="round" />`
+      );
+    } else {
+      const d = `M ${trunkX} ${baseY + 24} Q ${(trunkX + cur.x) / 2} ${cur.y + 56} ${cur.x} ${cur.y + 10}`;
+      woodBranchesSvg.push(
+        `<path d="${d}" fill="none" stroke="#7c2d12" stroke-width="22" stroke-linecap="round" />`
+      );
+    }
+  });
+
+  const sketchBg = `
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#dbeafe" />
+        <stop offset="56%" stop-color="#ecfdf5" />
+        <stop offset="100%" stop-color="#fef3c7" />
+      </linearGradient>
+      <linearGradient id="keriGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fde047" />
+        <stop offset="55%" stop-color="#f97316" />
+        <stop offset="100%" stop-color="#ea580c" />
+      </linearGradient>
+      <filter id="keriShadow" x="-35%" y="-35%" width="180%" height="185%">
+        <feDropShadow dx="2" dy="4" stdDeviation="2.6" flood-color="#451a03" flood-opacity="0.34" />
+      </filter>
+    </defs>
+    <rect width="${width}" height="${height}" rx="24" fill="url(#skyGrad)" />
+    <ellipse cx="${trunkX}" cy="${height - 16}" rx="${width * 0.46}" ry="34" fill="#86efac" opacity="0.58" />
+    <path d="M ${trunkX - 62} ${height - 18} Q ${trunkX - 26} ${baseY + 6} ${trunkX - 24} ${baseY - 12} L ${trunkX + 26} ${baseY - 12} Q ${trunkX + 28} ${baseY + 6} ${trunkX + 66} ${height - 18} Z" fill="#6b2b0e" stroke="#451a03" stroke-width="2.5" />
+    <path d="M ${trunkX - 10} ${height - 26} L ${trunkX - 8} ${baseY - 8} M ${trunkX + 10} ${height - 26} L ${trunkX + 9} ${baseY - 8}" stroke="#451a03" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+  `;
+
+  const canopiesSvg = [];
+  const cardsSvg = [];
+  const keriOverlaysSvg = [];
+
+  gens.forEach((g) => {
+    const list = byGen.get(g);
+    list.forEach((m) => {
+      const pos = posMap.get(m.id);
+      if (!pos) return;
+      const isRoot = g === 0;
+      const isLastNode = !hasChild.has(m.id);
+      const label = m.spouse ? `${m.name} & ${m.spouse}` : m.name;
+
+      canopiesSvg.push(canopyCluster(pos.x, pos.y - 8, isRoot));
+
+      cardsSvg.push(`
+        <g transform="translate(${pos.x - 98},${pos.y - 34})">
+          <rect x="0" y="0" width="196" height="54" rx="14" fill="${isRoot ? "#fef3c7" : "#ffffff"}" fill-opacity="0.97" stroke="${isRoot ? "#b45309" : "#15803d"}" stroke-width="2.2" />
+          <text x="98" y="23" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${esc(label.slice(0, 30))}</text>
+          <text x="98" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">${esc(m.relation || ("પેઢી " + (g + 1)))}</text>
+        </g>
+      `);
+
+      if (isLastNode) {
+        keriOverlaysSvg.push(hangingKeri(pos.x + 94, pos.y - 14));
+      }
+    });
+  });
+
+  const legendSvg = `
+    <g transform="translate(24,${height - 46})">
+      <rect x="0" y="0" width="390" height="30" rx="10" fill="#ffffff" fill-opacity="0.88" stroke="#cbd5e1" />
+      <rect x="14" y="10" width="18" height="10" rx="3" fill="#7c2d12" />
+      <text x="38" y="19" font-size="11" font-weight="700" fill="#334155">થાડ/ડાળી</text>
+      <path d="M 105 15 C 115 8 128 10 136 15 C 128 20 115 22 105 15 Z" fill="#16a34a" />
+      <text x="144" y="19" font-size="11" font-weight="700" fill="#166534">પાંદડા</text>
+      <circle cx="206" cy="15" r="7" fill="url(#keriGrad)" stroke="#9a3412" stroke-width="1.2" />
+      <text x="220" y="19" font-size="11" font-weight="700" fill="#9a3412">કેરી (છેલ્લી પેઢી)</text>
+    </g>
+  `;
+
+  const svg = `
+    <svg id="mangoSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" class="w-full rounded-2xl shadow-inner">
+      ${sketchBg}
+      <text x="24" y="34" font-size="13.5" font-weight="800" fill="#14532d">🥭 ${esc(currentFamily().name)} — આંબાનું વૃક્ષ (Base → Top)</text>
+      ${woodBranchesSvg.join("")}
+      ${canopiesSvg.join("")}
+      ${cardsSvg.join("")}
+      ${keriOverlaysSvg.join("")}
+      ${legendSvg}
+    </svg>
+  `;
+  lastSvgMarkup = svg;
+  return svg;
+}
+
+      function downloadTreePng() {
+        if (!lastSvgMarkup) return;
+        const blob = new Blob([lastSvgMarkup], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width || 1200;
+          canvas.height = img.height || 760;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0);
+          const a = document.createElement("a");
+          a.download = `${state.session.familyId}-mango-tree.png`;
+          a.href = canvas.toDataURL("image/png");
+          a.click();
+          URL.revokeObjectURL(url);
+          toast("PNG Downloaded");
+        };
+        img.src = url;
+      }
+
+      function renderTree() {
+        const mems = scopedMembers();
+        const canvas = document.getElementById("treeCanvas");
+        document.getElementById("downloadTreePngBtn").classList.toggle("hidden", treeMode !== "image");
+
+        if (treeMode === "branch") canvas.innerHTML = renderBranchTree(mems);
+        else if (treeMode === "vertical") canvas.innerHTML = renderVerticalTree(mems);
+        else canvas.innerHTML = buildBottomToTopMangoSvg(mems);
+
+        canvas.querySelectorAll("[data-exp]").forEach((b) => b.addEventListener("click", () => {
+          const id = b.dataset.exp;
+          if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
+          renderTree();
+        }));
+        canvas.querySelectorAll("[data-add-child]").forEach((b) => b.addEventListener("click", () => openMemberModal(b.dataset.addChild)));
+      }
+
+      function renderPhoneDemo() {
+        const fam = currentFamily();
+        const mems = scopedMembers();
+        const evs = scopedEvents();
+        document.getElementById("phoneFamilyLbl").textContent = state.session.isTrustee ? "Trustee Mode" : fam.name;
+        const body = document.getElementById("phoneBody");
+        if (phoneTab === "tree") body.innerHTML = buildBottomToTopMangoSvg(mems);
+        else if (phoneTab === "members") body.innerHTML = mems.map((m) => `<div class="rounded-xl border border-slate-200 p-3 dark:border-slate-800"><div class="font-extrabold">${esc(m.name)}</div><div class="text-xs text-slate-500">${esc(m.relation || "")} · ${esc(m.phone)}</div></div>`).join("");
+        else if (phoneTab === "events") body.innerHTML = evs.map((e) => `<div class="rounded-xl border border-slate-200 p-3 dark:border-slate-800"><div class="text-xs font-bold text-saffron">${esc(e.date)}</div><div class="font-extrabold">${esc(e.title)}</div><div class="text-xs text-slate-500">${esc(e.venue)}</div></div>`).join("");
+        else body.innerHTML = state.supportPosts.map((p) => `<div class="rounded-xl border border-slate-200 p-3 dark:border-slate-800"><div class="font-extrabold">${esc(p.title)}</div><div class="text-xs text-slate-500">${esc(p.author)}</div></div>`).join("");
+        document.querySelectorAll(".p-tab").forEach((btn) => { btn.className = btn.dataset.ptab === phoneTab ? "p-tab py-1 font-extrabold text-emerald-700" : "p-tab py-1 text-slate-500"; });
+      }
+
+      function render() {
+        const t = I18N[lang];
+        const fam = currentFamily();
+        const mems = scopedMembers();
+        const evs = scopedEvents();
+
+        document.documentElement.lang = lang;
+        document.getElementById("activeFamilyBadge").textContent = state.session.isTrustee ? "Trustee (All)" : fam.name;
+        document.getElementById("openLoginModalBtn").textContent = t.loginBtn;
+        document.getElementById("resetDataBtn").textContent = t.resetBtn;
+        document.getElementById("langToggleBtn").textContent = t.langBtn;
+        document.getElementById("openMemberModalBtn").textContent = t.addMember;
+        document.getElementById("openMemberModalBtnDir").textContent = t.addMember;
+        document.getElementById("openEventModalBtn").textContent = t.addEvent;
+        document.getElementById("addRootBtn").textContent = t.addRoot;
+        document.getElementById("expandAllBtn").textContent = t.expandAll;
+        document.getElementById("collapseAllBtn").textContent = t.collapseAll;
+        document.getElementById("printTreeBtn").textContent = t.printTree;
+        document.getElementById("downloadTreePngBtn").textContent = t.downloadPng;
+        document.getElementById("treeScopeNote").textContent = state.session.isTrustee ? t.scopeTrustee : `${fam.name} · ${t.scopeFamily}`;
+        document.getElementById("eventScopeSummary").textContent = state.session.isTrustee ? t.scopeTrustee : fam.name;
+        document.getElementById("loginModalTitle").textContent = t.loginTitle;
+        document.getElementById("trusteeLbl").textContent = t.trusteeLbl;
+        document.getElementById("confirmLoginBtn").textContent = t.confirmLogin;
+        document.getElementById("memModalTitle").textContent = t.memModalTitle;
+        document.getElementById("memName").placeholder = t.memNamePh;
+        document.getElementById("memRelation").placeholder = t.memRelPh;
+        document.getElementById("memSpouse").placeholder = t.memSpousePh;
+        document.getElementById("memPhone").placeholder = t.memPhonePh;
+        document.getElementById("memEdu").placeholder = t.memEduPh;
+        document.getElementById("memProf").placeholder = t.memProfPh;
+        document.getElementById("memSubmitBtn").textContent = t.memSubmit;
+        document.getElementById("evtModalTitle").textContent = t.evtModalTitle;
+        document.getElementById("evtTitle").placeholder = t.evtTitlePh;
+        document.getElementById("evtVenue").placeholder = t.evtVenuePh;
+        document.getElementById("evtSubmitBtn").textContent = t.evtSubmit;
+        document.getElementById("evtAudience").innerHTML = `<option value="own">${esc(t.audOwn)}</option><option value="all">${esc(t.audAll)}</option>`;
+        document.getElementById("dashAnnTitle").textContent = t.dashAnn;
+        document.getElementById("dashEvtTitle").textContent = t.dashEvt;
+
+        document.querySelectorAll(".t-mode").forEach((b) => {
+          const m = b.dataset.tmode;
+          b.textContent = t.modes[m];
+          b.className = `t-mode rounded-lg px-3 py-1.5 ${treeMode === m ? "bg-leaf text-white" : "text-slate-600 dark:text-slate-300"}`;
+        });
+
+        const [title, sub] = t.titles[activeSection];
+        document.getElementById("pageTitle").textContent = title;
+        document.getElementById("pageSub").textContent = sub;
+
+        const keys = ["dashboard", "tree", "members", "businesses", "events", "support", "announcements"];
+        document.getElementById("navList").innerHTML = keys.map((k) =>
+          `<button type="button" data-nav="${k}" class="flex w-full rounded-xl px-3 py-2.5 text-left ${activeSection === k ? "bg-navy text-white dark:bg-tealbrand dark:text-slate-950" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"}">${esc(t.nav[k])}</button>`
+        ).join("");
+        document.querySelectorAll("[data-nav]").forEach((b) => b.addEventListener("click", () => { activeSection = b.dataset.nav; appMode = false; closeSidebar(); render(); }));
+
+        document.getElementById("webMain").classList.toggle("hidden", appMode);
+        document.getElementById("mobileDemoWrap").classList.toggle("hidden", !appMode);
+        document.getElementById("mobileDemoWrap").classList.toggle("flex", appMode);
+        keys.forEach((k) => document.getElementById("sec-" + k).classList.toggle("hidden", activeSection !== k));
+
+        document.getElementById("kpiGrid").innerHTML = [
+          [t.kpi.families, state.session.isTrustee ? state.families.length : 1],
+          [t.kpi.members, mems.length],
+          [t.kpi.events, evs.length],
+          [t.kpi.businesses, state.businesses.length]
+        ].map(([l, v]) => `<div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="text-xs text-slate-500">${esc(l)}</div><div class="mt-1 text-2xl font-extrabold">${esc(v)}</div></div>`).join("");
+
+        document.getElementById("dashAnnList").innerHTML = state.announcements.map((a) => `<div class="py-3"><div class="font-bold">${esc(a.title)}</div><div class="text-xs text-slate-500">${esc(a.body)}</div></div>`).join("");
+        document.getElementById("dashEvtList").innerHTML = evs.map((e) => `<div class="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/70"><div class="text-xs font-bold text-saffron">${esc(e.date)}</div><div class="font-bold">${esc(e.title)}</div></div>`).join("");
+
+        renderTree();
+
+        const q = (document.getElementById("memberSearch").value || "").trim().toLowerCase();
+        document.getElementById("membersGrid").innerHTML = mems.filter((m) => !q || `${m.name} ${m.spouse} ${m.phone} ${m.profession}`.toLowerCase().includes(q))
+          .map((m) => `<div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="font-extrabold">${esc(m.name)} ${m.spouse ? `💍 ${esc(m.spouse)}` : ""}</div><div class="text-xs text-slate-500">${esc(m.relation || "")} · ${esc(m.phone)} · ${esc(m.profession || "")}</div></div>`).join("");
+
+        document.getElementById("businessesGrid").innerHTML = state.businesses.map((b) => `<div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="font-extrabold">${esc(b.name)}</div><div class="text-xs text-slate-500">${esc(b.owner)} · ${esc(b.city)}</div><p class="mt-1 text-xs">${esc(b.desc)}</p></div>`).join("");
+        document.getElementById("eventsGrid").innerHTML = evs.map((e) => `<div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-saffron">${esc(e.date)} · ${esc(e.venue)}</span><span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold dark:bg-slate-800">${esc(e.audience === "all" ? t.audAll : t.audOwn)}</span></div><div class="mt-1 font-extrabold">${esc(e.title)}</div></div>`).join("");
+        document.getElementById("supportList").innerHTML = state.supportPosts.map((p) => `<div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="font-extrabold">${esc(p.title)}</div><div class="text-xs text-slate-500">${esc(p.author)} · ${esc(p.desc)}</div></div>`).join("");
+        document.getElementById("announcementsList").innerHTML = state.announcements.map((a) => `<div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="font-extrabold">${esc(a.title)}</div><div class="text-xs text-slate-500">${esc(a.date)} · ${esc(a.body)}</div></div>`).join("");
+
+        if (appMode) renderPhoneDemo();
+        applyTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
+      }
+
+      function openModal(id) { const el = document.getElementById(id); el.classList.remove("hidden"); el.classList.add("flex"); }
+      function closeModal(id) { const el = document.getElementById(id); el.classList.add("hidden"); el.classList.remove("flex"); }
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+
+      function openMemberModal(parentId) { document.getElementById("memParentId").value = parentId || ""; openModal("memberModal"); }
+      ["openMemberModalBtn", "openMemberModalBtnDir", "addRootBtn"].forEach((id) => document.getElementById(id).addEventListener("click", () => openMemberModal("")));
+
+      document.querySelectorAll(".t-mode").forEach((b) => b.addEventListener("click", () => { treeMode = b.dataset.tmode; renderTree(); render(); }));
+      document.getElementById("printTreeBtn").addEventListener("click", () => window.print());
+      document.getElementById("downloadTreePngBtn").addEventListener("click", downloadTreePng);
+
+      document.getElementById("openLoginModalBtn").addEventListener("click", () => {
+        document.getElementById("loginFamilySelect").innerHTML = state.families.map((f) => `<option value="${esc(f.id)}" ${f.id === state.session.familyId ? "selected" : ""}>${esc(f.name)}</option>`).join("");
+        document.getElementById("loginTrusteeCheck").checked = !!state.session.isTrustee;
+        openModal("loginModal");
+      });
+      document.getElementById("confirmLoginBtn").addEventListener("click", () => {
+        state.session.familyId = document.getElementById("loginFamilySelect").value;
+        state.session.isTrustee = document.getElementById("loginTrusteeCheck").checked;
+        saveState(); closeModal("loginModal"); render(); toast("OK");
+      });
+
+      document.getElementById("memberForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const parentId = document.getElementById("memParentId").value || null;
+        const id = "M-" + Math.floor(500 + Math.random() * 499);
+        state.members.push({
+          id, familyId: state.session.familyId, parentId,
+          relation: document.getElementById("memRelation").value.trim() || (parentId ? "સંતાન" : "મૂળ"),
+          spouse: document.getElementById("memSpouse").value.trim(),
+          name: document.getElementById("memName").value.trim(),
+          phone: document.getElementById("memPhone").value.trim(),
+          education: document.getElementById("memEdu").value.trim(),
+          profession: document.getElementById("memProf").value.trim()
+        });
+        if (parentId) expanded.add(parentId);
+        expanded.add(id);
+        saveState(); closeModal("memberModal"); e.target.reset(); render(); toast("OK");
+      });
+
+      document.getElementById("openEventModalBtn").addEventListener("click", () => openModal("eventModal"));
+      document.getElementById("eventForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.events.unshift({
+          id: "E-" + Math.floor(10 + Math.random() * 89),
+          title: document.getElementById("evtTitle").value.trim(),
+          date: document.getElementById("evtDate").value,
+          venue: document.getElementById("evtVenue").value.trim(),
+          audience: document.getElementById("evtAudience").value,
+          familyId: state.session.familyId
+        });
+        saveState(); closeModal("eventModal"); e.target.reset(); render(); toast("OK");
+      });
+
+      document.getElementById("appModeToggleBtn").addEventListener("click", () => { appMode = !appMode; render(); });
+      document.querySelectorAll(".p-tab").forEach((b) => b.addEventListener("click", () => { phoneTab = b.dataset.ptab; renderPhoneDemo(); }));
+      document.getElementById("expandAllBtn").addEventListener("click", () => { scopedMembers().forEach((m) => expanded.add(m.id)); renderTree(); });
+      document.getElementById("collapseAllBtn").addEventListener("click", () => { expanded.clear(); renderTree(); });
+      document.getElementById("memberSearch").addEventListener("input", render);
+      document.getElementById("resetDataBtn").addEventListener("click", async () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        expanded = new Set(["M-101", "M-102", "M-201", "M-301"]);
+        state = await fetchSeedJson();
+        saveState();
+        render();
+        toast("index.json reloaded");
+      });
+      document.getElementById("langToggleBtn").addEventListener("click", () => { lang = lang === "gu" ? "en" : "gu"; render(); });
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      function closeSidebar() { sidebar.classList.add("-translate-x-full"); backdrop.classList.add("hidden"); }
+      document.getElementById("openSidebarBtn").addEventListener("click", () => { sidebar.classList.remove("-translate-x-full"); backdrop.classList.remove("hidden"); });
+      backdrop.addEventListener("click", closeSidebar);
+
+      function applyTheme(theme) {
+        const dark = theme === "dark";
+        document.documentElement.classList.toggle("dark", dark);
+        document.getElementById("themeIcon").textContent = dark ? "☀️" : "🌙";
+        document.getElementById("themeLabel").textContent = dark ? I18N[lang].themeLight : I18N[lang].themeDark;
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+      }
+      document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark"));
+      try { applyTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"); } catch (_) { applyTheme("light"); }
+
+      async function initApp() {
+        const saved = loadSavedState();
+        if (saved) {
+          state = Object.assign({}, JSON.parse(JSON.stringify(DEFAULTS)), saved);
+        } else {
+          state = await fetchSeedJson();
+          saveState();
+        }
+        render();
+      }
+
+      initApp();
+    })();
+  </script>
+</body>
+</html>

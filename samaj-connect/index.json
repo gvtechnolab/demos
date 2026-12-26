@@ -1,0 +1,38 @@
+{
+  "families": [
+    { "id": "F-1", "name": "સોલંકી પરિવાર (5 પેઢી ડેમો)" },
+    { "id": "F-2", "name": "ઠાકર પરિવાર (ભાવનગર)" },
+    { "id": "F-3", "name": "મહેતા પરિવાર (રાજકોટ)" }
+  ],
+  "session": { "familyId": "F-1", "isTrustee": false },
+  "members": [
+    { "id": "M-101", "familyId": "F-1", "parentId": null, "relation": "મૂળ પુરુષ (પેઢી ૧)", "spouse": "કમળાબેન (ડેમો)", "name": "જીવરાજભાઈ સોલંકી", "phone": "9825010101", "education": "પ્રાથમિક", "profession": "ખેતી અને પશુપાલન" },
+    { "id": "M-102", "familyId": "F-1", "parentId": "M-101", "relation": "પુત્ર (પેઢી ૨)", "spouse": "લીલાબેન (ડેમો)", "name": "કાંતિભાઈ સોલંકી", "phone": "9825010102", "education": "B.A.", "profession": "નિવૃત્ત શિક્ષક" },
+    { "id": "M-103", "familyId": "F-1", "parentId": "M-101", "relation": "પુત્ર (પેઢી ૨)", "spouse": "સવિતાબેન (ડેમો)", "name": "મનુભાઈ સોલંકી", "phone": "9825010103", "education": "HSC", "profession": "કરિયાણા વેપાર" },
+    { "id": "M-104", "familyId": "F-1", "parentId": "M-102", "relation": "પુત્ર (પેઢી ૩)", "spouse": "રૂપાબેન (ડેમો)", "name": "પ્રવીણભાઈ સોલંકી", "phone": "9825010104", "education": "B.Com", "profession": "એકાઉન્ટન્ટ" },
+    { "id": "M-105", "familyId": "F-1", "parentId": "M-102", "relation": "પુત્રી (પેઢી ૩)", "spouse": "કિશોરભાઈ (ડેમો)", "name": "હેતલબેન (ડેમો)", "phone": "9825010105", "education": "M.A.", "profession": "આચાર્યા" },
+    { "id": "M-106", "familyId": "F-1", "parentId": "M-103", "relation": "પુત્ર (પેઢી ૩)", "spouse": "મીનાબેન (ડેમો)", "name": "દિનેશભાઈ સોલંકી", "phone": "9825010106", "education": "Diploma", "profession": "ઈલેક્ટ્રિકલ કોન્ટ્રાક્ટર" },
+    { "id": "M-107", "familyId": "F-1", "parentId": "M-104", "relation": "પુત્ર (પેઢી ૪)", "spouse": "નેહાબેન (ડેમો)", "name": "ચિરાગ સોલંકી", "phone": "9825010107", "education": "MCA", "profession": "સોફ્ટવેર એન્જિનિયર" },
+    { "id": "M-108", "familyId": "F-1", "parentId": "M-104", "relation": "પુત્રી (પેઢી ૪)", "spouse": "", "name": "ધ્વનિ સોલંકી", "phone": "9825010108", "education": "B.Pharm", "profession": "ફાર્માસિસ્ટ" },
+    { "id": "M-109", "familyId": "F-1", "parentId": "M-106", "relation": "પુત્ર (પેઢી ૪)", "spouse": "પૂજાબેન (ડેમો)", "name": "હાર્દિક સોલંકી", "phone": "9825010109", "education": "B.E.", "profession": "સોલાર કન્સલ્ટન્ટ" },
+    { "id": "M-110", "familyId": "F-1", "parentId": "M-107", "relation": "પુત્ર (પેઢી ૫)", "spouse": "", "name": "આર્યન સોલંકી", "phone": "9825010110", "education": "ધોરણ ૩", "profession": "વિદ્યાર્થી" },
+    { "id": "M-111", "familyId": "F-1", "parentId": "M-109", "relation": "પુત્રી (પેઢી ૫)", "spouse": "", "name": "અનન્યા સોલંકી", "phone": "9825010111", "education": "ધોરણ ૧", "profession": "વિદ્યાર્થી" },
+    { "id": "M-201", "familyId": "F-2", "parentId": null, "relation": "મૂળ પુરુષ", "spouse": "જશોદાબેન (ડેમો)", "name": "રમેશભાઈ ઠાકર", "phone": "9825020201", "education": "B.Com", "profession": "મેડિકલ સ્ટોર" },
+    { "id": "M-202", "familyId": "F-2", "parentId": "M-201", "relation": "પુત્રી", "spouse": "", "name": "પ્રિયંકા ઠાકર", "phone": "9825020202", "education": "M.Pharm", "profession": "ફાર્માસિસ્ટ" },
+    { "id": "M-301", "familyId": "F-3", "parentId": null, "relation": "મૂળ પુરુષ", "spouse": "ભારતીબેન (ડેમો)", "name": "હર્ષદભાઈ મહેતા", "phone": "9825030301", "education": "B.E.", "profession": "સોલાર EPC" }
+  ],
+  "businesses": [
+    { "id": "B-1", "name": "સૌરાષ્ટ્ર સોલાર કેર (ડેમો)", "owner": "હાર્દિક સોલંકી", "city": "ભાવનગર", "desc": "રૂફટોપ સોલાર અને વાર્ષિક જાળવણી" },
+    { "id": "B-2", "name": "જનતા ફાર્મસી (ડેમો)", "owner": "પ્રિયંકા ઠાકર", "city": "રાજકોટ", "desc": "દવા અને આરોગ્ય સેવા" }
+  ],
+  "events": [
+    { "id": "E-1", "title": "સોલંકી પરિવાર ૫મી પેઢી સ્નેહમિલન", "date": "2027-01-12", "venue": "નીલમબાગ વાડી, ભાવનગર", "audience": "own", "familyId": "F-1" },
+    { "id": "E-2", "title": "સમગ્ર સમાજ રક્તદાન અને જમણવાર", "date": "2027-01-20", "venue": "સમાજ ભવન", "audience": "all", "familyId": "F-1" }
+  ],
+  "supportPosts": [
+    { "id": "SP-1", "title": "યુવાનો માટે ટેકનિકલ તાલીમ કેમ્પ", "author": "ચિરાગ સોલંકી", "desc": "વેબ અને મોબાઈલ ડેવલપમેન્ટ માર્ગદર્શન." }
+  ],
+  "announcements": [
+    { "id": "A-1", "title": "કુટુંબ વૃક્ષ ડેમો નોંધ", "date": "2026-12-26", "body": "આ પેજ પર દર્શાવેલ તમામ નામો, હોદ્દા અને સંબંધો માત્ર ડેમો પૂરતા છે." }
+  ]
+}

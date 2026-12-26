@@ -94,5 +94,29 @@
       "gu": "નમસ્તે, GvTechnolab તરફથી Tailor Shop Management નો લાઈવ ડેમો તૈયાર છે: {url}",
       "en": "Hello, your Tailor Shop Management live demo from GvTechnolab is ready: {url}"
     }
+  },
+  {
+    "id": "samaj-connect",
+    "name": "SamajSetu Community & Family Tree",
+    "category": "community",
+    "bannerClass": "bg-gradient-to-r from-navy via-slate-800 to-tealbrand",
+    "badgeClass": "bg-orange-500/15 text-orange-700 dark:bg-orange-400/15 dark:text-orange-300",
+    "slug": "samaj-connect/",
+    "badge": {
+      "gu": "સમાજ • Family Tree",
+      "en": "Community Portal"
+    },
+    "desc": {
+      "gu": "કુટુંબ વૃક્ષ, સભ્ય અને વ્યાપાર ડિરેક્ટરી, પરિવાર/સભ્ય આમંત્રણ સાથેના કાર્યક્રમો, સમાજ સહાય અને જાહેરાતો માટે વેબ એપ.",
+      "en": "Web app for interactive family trees, member & business directories, targeted event invites, support threads, and notices."
+    },
+    "features": {
+      "gu": ["કુટુંબ વૃક્ષ", "વ્યાપાર ડિરેક્ટરી", "કાર્યક્રમ આમંત્રણ"],
+      "en": ["Family Tree", "Business Directory", "Event Invites"]
+    },
+    "waMessage": {
+      "gu": "નમસ્તે, GvTechnolab તરફથી Community Connect & Family Tree નો લાઈવ ડેમો તૈયાર છે: {url}",
+      "en": "Hello, your Community Connect & Family Tree live demo from GvTechnolab is ready: {url}"
+    }
   }
 ]
