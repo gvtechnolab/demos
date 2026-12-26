@@ -118,5 +118,29 @@
       "gu": "નમસ્તે, GvTechnolab તરફથી Community Connect & Family Tree નો લાઈવ ડેમો તૈયાર છે: {url}",
       "en": "Hello, your Community Connect & Family Tree live demo from GvTechnolab is ready: {url}"
     }
+  },
+  {
+    "id": "smart-kirana",
+    "name": "Smart Kirana POS & Udhar Khata",
+    "category": "commerce",
+    "bannerClass": "bg-gradient-to-r from-leaf via-emerald-700 to-saffron",
+    "badgeClass": "bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300",
+    "slug": "smart-kirana/",
+    "badge": {
+      "gu": "કરિયાણા • POS & ઉધાર",
+      "en": "Kirana & POS"
+    },
+    "desc": {
+      "gu": "GST બિલિંગ, સ્ટોક અને એક્સપાયરી ટ્રેકિંગ, ઉધાર ખાતા, સપ્લાયર ખરીદી, ખર્ચ રિપોર્ટ અને WhatsApp બિલ/રિમાઈન્ડર માટે વેબ એપ.",
+      "en": "Web app for GST billing, inventory & expiry tracking, Udhar Khata ledgers, supplier purchases, expense reports, and WhatsApp sharing."
+    },
+    "features": {
+      "gu": ["POS બિલિંગ", "ઉધાર ખાતા", "સ્ટોક & GST"],
+      "en": ["POS Billing", "Udhar Khata", "Stock & GST"]
+    },
+    "waMessage": {
+      "gu": "નમસ્તે, GvTechnolab તરફથી Smart Kirana POS & Udhar Khata નો લાઈવ ડેમો તૈયાર છે: {url}",
+      "en": "Hello, your Smart Kirana POS & Udhar Khata live demo from GvTechnolab is ready: {url}"
+    }
   }
 ]

@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Kirana — Grocery Store & Udhar Khata SaaS Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0f294a",
+            saffron: "#ea580c",
+            tealbrand: "#0d9488",
+            leaf: "#15803d"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Gujarati"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @media print {
+      aside, header, #toast, .no-print { display: none !important; }
+      body, #printModal { background: #fff !important; color: #000 !important; position: static !important; }
+      #printModal { display: block !important; }
+      #printCard { box-shadow: none !important; border: 1px solid #cbd5e1 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors dark:bg-slate-950 dark:text-slate-100">
+  <div class="flex min-h-screen">
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 hidden bg-slate-950/60 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-slate-200/80 bg-white transition-transform duration-200 lg:static lg:translate-x-0 dark:border-slate-800 dark:bg-slate-900">
+      <div class="flex items-center gap-3 border-b border-slate-200/80 px-4 py-4 dark:border-slate-800">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-leaf via-emerald-700 to-saffron text-lg text-white shadow-sm">🛒</div>
+        <div class="min-w-0">
+          <div class="truncate text-sm font-extrabold tracking-tight">Smart Kirana</div>
+          <div id="storeSub" class="truncate text-[11px] font-semibold text-emerald-700 dark:text-emerald-300"></div>
+        </div>
+      </div>
+
+      <nav id="navList" class="flex-1 space-y-1 overflow-y-auto px-3 py-4 text-sm font-semibold"></nav>
+
+      <div class="space-y-2 border-t border-slate-200/80 p-3 dark:border-slate-800">
+        <button type="button" id="exportCsvBtn" class="w-full rounded-xl border border-emerald-600/30 bg-emerald-50 px-3 py-2 text-xs font-bold text-leaf hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300">⬇ Export Bills CSV</button>
+        <button type="button" id="resetDemoBtn" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"></button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+        <div class="flex items-center gap-3">
+          <button type="button" id="openSidebarBtn" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-300 lg:hidden dark:border-slate-700" aria-label="Menu">☰</button>
+          <div>
+            <h1 id="pageTitle" class="text-base font-extrabold sm:text-lg"></h1>
+            <p id="pageSub" class="text-xs text-slate-500 dark:text-slate-400"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="quickPosBtn" class="rounded-xl bg-saffron px-3.5 py-2 text-xs font-bold text-white hover:bg-orange-700"></button>
+          <button type="button" id="langToggleBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold dark:border-slate-700 dark:bg-slate-800"></button>
+          <button type="button" id="themeToggleBtn" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800">
+            <span id="themeIcon">🌙</span> <span id="themeLabel"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6">
+        <!-- DASHBOARD -->
+        <section id="sec-dashboard" class="space-y-6">
+          <div id="kpiGrid" class="grid grid-cols-2 gap-3.5 md:grid-cols-3 xl:grid-cols-6"></div>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+              <div class="mb-3 flex items-center justify-between">
+                <h2 id="salesChartTitle" class="text-sm font-extrabold"></h2>
+                <span class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-bold text-leaf dark:text-emerald-300">₹ INR</span>
+              </div>
+              <div class="h-64"><canvas id="salesChart"></canvas></div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="catChartTitle" class="mb-3 text-sm font-extrabold"></h2>
+              <div class="h-64"><canvas id="catChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="lowStockTitle" class="mb-3 text-sm font-extrabold text-amber-700 dark:text-amber-300"></h2>
+              <div id="lowStockList" class="divide-y divide-slate-200/80 text-xs dark:divide-slate-800"></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="pendingUdharTitle" class="mb-3 text-sm font-extrabold text-rose-700 dark:text-rose-300"></h2>
+              <div id="pendingUdharList" class="divide-y divide-slate-200/80 text-xs dark:divide-slate-800"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- POS BILLING -->
+        <section id="sec-pos" class="hidden space-y-4">
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div class="space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm lg:col-span-2 dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <input type="search" id="posSearch" placeholder="Search grains, oil, snacks..." class="min-w-[200px] flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-800" />
+                <select id="posCatFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-800"></select>
+              </div>
+              <div id="posProductsGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+            </div>
+
+            <div class="flex flex-col justify-between space-y-4 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 dark:border-slate-800">
+                  <h2 id="cartTitle" class="text-sm font-extrabold"></h2>
+                  <button type="button" id="clearCartBtn" class="text-xs font-bold text-rose-600 hover:underline"></button>
+                </div>
+                <select id="posCustomerSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-slate-800"></select>
+                <div id="cartItems" class="max-h-64 space-y-2 overflow-y-auto text-xs"></div>
+              </div>
+
+              <div class="space-y-2 border-t border-slate-200 pt-3 text-xs dark:border-slate-800">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="lblDiscount"></span>
+                  <input type="number" id="posDiscount" min="0" value="0" class="w-24 rounded-lg border border-slate-300 bg-white px-2 py-1 text-right font-bold dark:border-slate-700 dark:bg-slate-800" />
+                </div>
+                <div class="flex items-center justify-between">
+                  <span id="lblSubtotal"></span>
+                  <span id="posSubtotal" class="font-bold">₹0</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span id="lblGst"></span>
+                  <span id="posGst" class="font-bold">₹0</span>
+                </div>
+                <div class="flex items-center justify-between text-sm font-extrabold text-leaf dark:text-emerald-300">
+                  <span id="lblGrandTotal"></span>
+                  <span id="posGrandTotal">₹0</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                  <button type="button" data-pay="Cash" class="pay-btn rounded-xl bg-leaf py-2 text-xs font-bold text-white"></button>
+                  <button type="button" data-pay="UPI" class="pay-btn rounded-xl bg-navy py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950"></button>
+                  <button type="button" data-pay="Udhar" class="pay-btn rounded-xl bg-amber-600 py-2 text-xs font-bold text-white"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <h2 id="recentBillsTitle" class="mb-3 text-sm font-extrabold"></h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="border-b border-slate-200 text-slate-500 dark:border-slate-800">
+                  <tr>
+                    <th class="py-2 pr-3">Bill</th>
+                    <th class="py-2 pr-3">Customer</th>
+                    <th class="py-2 pr-3">Mode</th>
+                    <th class="py-2 pr-3">Total</th>
+                    <th class="py-2">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="billsTableBody" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- INVENTORY -->
+        <section id="sec-inventory" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+              <input type="search" id="invSearch" placeholder="Search inventory..." class="w-60 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+              <select id="invCatFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"></select>
+            </div>
+            <button type="button" id="openProductModalBtn" class="rounded-xl bg-leaf px-4 py-2 text-xs font-bold text-white"></button>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <table class="w-full text-left text-xs">
+              <thead class="border-b border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
+                <tr>
+                  <th class="px-4 py-3">Product</th>
+                  <th class="px-4 py-3">Category</th>
+                  <th class="px-4 py-3">Price</th>
+                  <th class="px-4 py-3">GST</th>
+                  <th class="px-4 py-3">Stock</th>
+                  <th class="px-4 py-3">Expiry</th>
+                  <th class="px-4 py-3">Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- CUSTOMERS & UDHAR KHATA -->
+        <section id="sec-customers" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <input type="search" id="custSearch" placeholder="Search customer or phone..." class="w-64 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-900" />
+            <button type="button" id="openCustomerModalBtn" class="rounded-xl bg-saffron px-4 py-2 text-xs font-bold text-white"></button>
+          </div>
+          <div id="customersGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
+
+        <!-- SUPPLIERS -->
+        <section id="sec-suppliers" class="hidden space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="supplierCountLbl" class="text-xs font-bold text-slate-500"></div>
+            <div class="flex gap-2">
+              <button type="button" id="openPurchaseModalBtn" class="rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950"></button>
+              <button type="button" id="openSupplierModalBtn" class="rounded-xl bg-leaf px-4 py-2 text-xs font-bold text-white"></button>
+            </div>
+          </div>
+          <div id="suppliersGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+          <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <h2 id="purchasesTitle" class="mb-3 text-sm font-extrabold"></h2>
+            <div id="purchasesList" class="divide-y divide-slate-200/80 text-xs dark:divide-slate-800"></div>
+          </div>
+        </section>
+
+        <!-- EXPENSES & REPORTS -->
+        <section id="sec-expenses" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex rounded-xl border border-slate-300 bg-white p-1 text-xs font-bold dark:border-slate-700 dark:bg-slate-900">
+              <button type="button" data-period="daily" class="rep-btn rounded-lg px-3 py-1.5"></button>
+              <button type="button" data-period="monthly" class="rep-btn rounded-lg px-3 py-1.5"></button>
+            </div>
+            <button type="button" id="openExpenseModalBtn" class="rounded-xl bg-saffron px-4 py-2 text-xs font-bold text-white"></button>
+          </div>
+          <div id="reportSummaryCard" class="grid grid-cols-1 gap-4 sm:grid-cols-3"></div>
+          <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <h2 id="expenseListTitle" class="mb-3 text-sm font-extrabold"></h2>
+            <div id="expensesList" class="divide-y divide-slate-200/80 text-xs dark:divide-slate-800"></div>
+          </div>
+        </section>
+
+        <!-- WHATSAPP & OFFERS -->
+        <section id="sec-whatsapp" class="hidden space-y-5">
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            <div class="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="promoTitle" class="text-sm font-extrabold"></h2>
+              <textarea id="promoMessage" rows="4" class="w-full rounded-xl border border-slate-300 bg-white p-3 text-xs dark:border-slate-700 dark:bg-slate-800"></textarea>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="sendPromoBtn" class="rounded-xl bg-leaf px-4 py-2 text-xs font-bold text-white"></button>
+                <button type="button" id="sendRemindersBtn" class="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white"></button>
+              </div>
+            </div>
+            <div class="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h2 id="waLogTitle" class="text-sm font-extrabold"></h2>
+              <div id="waLogsList" class="max-h-80 space-y-2.5 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+        <h2 class="text-sm font-extrabold">Add / Edit Product</h2>
+        <button type="button" data-close="productModal" class="text-xl">&times;</button>
+      </div>
+      <form id="productForm" class="space-y-3 text-xs">
+        <input type="hidden" id="prodId" />
+        <input type="text" id="prodName" placeholder="Product Name (e.g. Aashirvaad Atta 5kg)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <select id="prodCat" class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+            <option value="Grains">Grains / અનાજ</option>
+            <option value="Dairy">Dairy / ડેરી</option>
+            <option value="Oils">Oils / તેલ</option>
+            <option value="Spices">Spices / મસાલા</option>
+            <option value="Snacks">Snacks / નાસ્તો</option>
+          </select>
+          <input type="number" id="prodGst" placeholder="GST %" value="5" min="0" max="28" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <input type="number" id="prodPrice" placeholder="Price ₹" min="1" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          <input type="number" id="prodCost" placeholder="Cost ₹" min="0" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          <input type="number" id="prodStock" placeholder="Stock" min="0" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <input type="date" id="prodExpiry" value="2027-06-30" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" class="w-full rounded-xl bg-leaf py-2.5 font-bold text-white">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="customerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+        <h2 class="text-sm font-extrabold">Add Customer</h2>
+        <button type="button" data-close="customerModal" class="text-xl">&times;</button>
+      </div>
+      <form id="customerForm" class="space-y-3 text-xs">
+        <input type="text" id="custName" placeholder="Customer Name (e.g. હરેશભાઈ પટેલ)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="tel" id="custPhone" placeholder="Mobile (98250xxxxx)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" class="w-full rounded-xl bg-saffron py-2.5 font-bold text-white">Save Customer</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="udharModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+        <h2 class="text-sm font-extrabold">Udhar Khata Entry</h2>
+        <button type="button" data-close="udharModal" class="text-xl">&times;</button>
+      </div>
+      <form id="udharForm" class="space-y-3 text-xs">
+        <input type="hidden" id="udharCustId" />
+        <select id="udharType" class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800">
+          <option value="debit">Credit Given (ઉધાર આપ્યા)</option>
+          <option value="credit">Payment Received (જમા લીધા)</option>
+        </select>
+        <input type="number" id="udharAmount" placeholder="Amount ₹" min="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="text" id="udharNote" placeholder="Note (e.g. Monthly Ration)" class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" class="w-full rounded-xl bg-navy py-2.5 font-bold text-white dark:bg-tealbrand dark:text-slate-950">Record Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="supplierModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+        <h2 class="text-sm font-extrabold">Add Supplier</h2>
+        <button type="button" data-close="supplierModal" class="text-xl">&times;</button>
+      </div>
+      <form id="supplierForm" class="space-y-3 text-xs">
+        <input type="text" id="supName" placeholder="Distributor Name" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="tel" id="supPhone" placeholder="Phone" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="text" id="supCategory" placeholder="Category (Grains, Oils...)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" class="w-full rounded-xl bg-leaf py-2.5 font-bold text-white">Save Supplier</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="purchaseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+        <h2 class="text-sm font-extrabold">Record Purchase & Restock</h2>
+        <button type="button" data-close="purchaseModal" class="text-xl">&times;</button>
+      </div>
+      <form id="purchaseForm" class="space-y-3 text-xs">
+        <select id="purSupId" class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"></select>
+        <select id="purProdId" class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800"></select>
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="number" id="purQty" placeholder="Qty" min="1" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          <input type="number" id="purAmount" placeholder="Total Cost ₹" min="1" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-navy py-2.5 font-bold text-white dark:bg-tealbrand dark:text-slate-950">Add Stock</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="expenseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2 dark:border-slate-800">
+        <h2 class="text-sm font-extrabold">Add Store Expense</h2>
+        <button type="button" data-close="expenseModal" class="text-xl">&times;</button>
+      </div>
+      <form id="expenseForm" class="space-y-3 text-xs">
+        <input type="text" id="expTitle" placeholder="Title (e.g. Electricity Bill)" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <input type="number" id="expAmount" placeholder="Amount ₹" min="1" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          <input type="date" id="expDate" value="2026-12-26" required class="rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-saffron py-2.5 font-bold text-white">Save Expense</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="printModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
+    <div id="printCard" class="w-full max-w-md rounded-2xl bg-white p-6 text-slate-900 shadow-2xl">
+      <div id="invoiceContent" class="space-y-3 text-xs"></div>
+      <div class="no-print mt-5 flex gap-2">
+        <button type="button" onclick="window.print()" class="flex-1 rounded-xl bg-navy py-2 text-xs font-bold text-white">🖨️ Print</button>
+        <button type="button" data-close="printModal" class="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed right-5 bottom-5 z-50 translate-y-2 rounded-xl border-l-4 border-saffron bg-navy px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-xl transition-all duration-200"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "gv_smart_kirana_v2";
+      const THEME_KEY = "gv_demos_theme";
+      const CATS = ["Grains", "Dairy", "Oils", "Spices", "Snacks"];
+
+      const I18N = {
+        en: {
+          storeSub: "Bhavnagar · Kirana SaaS",
+          quickPos: "🧾 POS Billing",
+          resetDemo: "Reset Demo Data",
+          langBtn: "ગુજરાતી",
+          themeDark: "Dark",
+          themeLight: "Light",
+          nav: { dashboard: "Dashboard", pos: "POS Billing", inventory: "Inventory", customers: "Udhar Khata", suppliers: "Suppliers", expenses: "Reports & Expense", whatsapp: "WhatsApp & Offers" },
+          titles: {
+            dashboard: ["Kirana Command Center", "Sales, profit, stock alerts & udhar overview"],
+            pos: ["POS Billing", "Cart, GST, discounts & printable receipts"],
+            inventory: ["Inventory & Expiry", "Categories, pricing, stock & expiry tracking"],
+            customers: ["Customers & Udhar Khata", "Purchase history & credit/debit ledger"],
+            suppliers: ["Suppliers & Purchases", "Distributors & restock records"],
+            expenses: ["Expenses & Reports", "Daily and monthly P&L summary"],
+            whatsapp: ["WhatsApp & Offers", "Bill sharing, udhar reminders & promo log"]
+          },
+          kpi: ["Sales", "Profit", "Orders", "Expenses", "Low Stock", "Pending Udhar"],
+          salesChart: "7-Day Sales vs Profit",
+          catChart: "Stock Value by Category",
+          lowStock: "Low Stock & Expiry Alerts",
+          pendingUdhar: "Pending Udhar Khata",
+          cartTitle: "Current Bill Cart",
+          clearCart: "Clear",
+          lblDiscount: "Discount (₹)",
+          lblSubtotal: "Subtotal",
+          lblGst: "GST",
+          lblGrandTotal: "Grand Total",
+          payModes: { Cash: "Cash", UPI: "UPI", Udhar: "Udhar" },
+          recentBills: "Recent Invoices",
+          promoTitle: "Promotional Offer & Reminders",
+          promoDefault: "🙏 Namaste! Special offer at Smart Kirana: 5% off on Til, Gud & Groundnut Oil above ₹999.",
+          sendPromo: "📲 Send Offer (Demo)",
+          sendReminders: "⏰ Send Udhar Reminders",
+          waLogTitle: "WhatsApp Activity Log",
+          addProduct: "+ Add Product",
+          addCustomer: "+ Add Customer",
+          addSupplier: "+ Add Supplier",
+          addPurchase: "+ Purchase Entry",
+          addExpense: "+ Add Expense",
+          daily: "Daily",
+          monthly: "Monthly",
+          toastBill: "Invoice saved & stock updated!",
+          toastReset: "Demo data reset."
+        },
+        gu: {
+          storeSub: "ભાવનગર · કરિયાણા SaaS",
+          quickPos: "🧾 POS બિલિંગ",
+          resetDemo: "ડેમો ડેટા રીસેટ",
+          langBtn: "English",
+          themeDark: "ડાર્ક",
+          themeLight: "લાઈટ",
+          nav: { dashboard: "ડેશબોર્ડ", pos: "POS બિલિંગ", inventory: "સ્ટોક / ઈન્વેન્ટરી", customers: "ઉધાર ખાતા", suppliers: "સપ્લાયર્સ", expenses: "ખર્ચ અને રિપોર્ટ", whatsapp: "WhatsApp & ઓફર" },
+          titles: {
+            dashboard: ["સ્માર્ટ કરિયાણા ડેશબોર્ડ", "વેચાણ, નફો, સ્ટોક એલર્ટ અને ઉધાર સ્થિતિ"],
+            pos: ["POS બિલિંગ", "કાર્ટ, GST, ડિસ્કાઉન્ટ અને પ્રિન્ટેબલ બિલ"],
+            inventory: ["સ્ટોક અને એક્સપાયરી", "કેટેગરી, ભાવ, સ્ટોક અને મુદત ટ્રેકિંગ"],
+            customers: ["ગ્રાહકો અને ઉધાર ખાતા", "ખરીદી ઇતિહાસ અને જમા-ઉધાર"],
+            suppliers: ["સપ્લાયર્સ અને ખરીદી", "ડિસ્ટ્રિબ્યુટર્સ અને સ્ટોક આવક"],
+            expenses: ["ખર્ચ અને રિપોર્ટ્સ", "દૈનિક અને માસિક નફા-નુકસાન"],
+            whatsapp: ["WhatsApp અને ઓફર", "બિલ શેરિંગ, રિમાઈન્ડર અને લોગ"]
+          },
+          kpi: ["વેચાણ", "નફો", "ઓર્ડર", "ખર્ચ", "ઓછો સ્ટોક", "બાકી ઉધાર"],
+          salesChart: "૭ દિવસનું વેચાણ vs નફો",
+          catChart: "કેટેગરી મુજબ સ્ટોક મૂલ્ય",
+          lowStock: "ઓછો સ્ટોક અને એક્સપાયરી એલર્ટ",
+          pendingUdhar: "બાકી ઉધાર ખાતા",
+          cartTitle: "હાલનું બિલ કાર્ટ",
+          clearCart: "સાફ કરો",
+          lblDiscount: "ડિસ્કાઉન્ટ (₹)",
+          lblSubtotal: "સબ-ટોટલ",
+          lblGst: "GST",
+          lblGrandTotal: "કુલ રકમ",
+          payModes: { Cash: "રોકડ", UPI: "UPI", Udhar: "ઉધાર" },
+          recentBills: "તાજેતરના બિલ",
+          promoTitle: "પ્રમોશનલ ઓફર અને રિમાઈન્ડર",
+          promoDefault: "🙏 નમસ્તે! સ્માર્ટ કરિયાણામાં ખાસ ઓફર: ₹999 થી વધુની ખરીદી પર તલ, ગોળ અને સીંગતેલમાં 5% છૂટ.",
+          sendPromo: "📲 ઓફર મોકલો (ડેમો)",
+          sendReminders: "⏰ ઉધાર રિમાઈન્ડર મોકલો",
+          waLogTitle: "WhatsApp મેસેજ લોગ",
+          addProduct: "+ પ્રોડક્ટ ઉમેરો",
+          addCustomer: "+ ગ્રાહક ઉમેરો",
+          addSupplier: "+ સપ્લાયર ઉમેરો",
+          addPurchase: "+ ખરીદી નોંધ",
+          addExpense: "+ ખર્ચ ઉમેરો",
+          daily: "દૈનિક",
+          monthly: "માસિક",
+          toastBill: "બિલ સેવ થયું અને સ્ટોક અપડેટ!",
+          toastReset: "ડેમો ડેટા રીસેટ થયો."
+        }
+      };
+
+      const SEED = {
+        products: [
+          { id: "P-1", name: "Aashirvaad Chakki Atta 5kg", cat: "Grains", price: 245, cost: 205, gst: 5, stock: 28, expiry: "2027-05-15" },
+          { id: "P-2", name: "Amul Gold Milk 1L", cat: "Dairy", price: 66, cost: 58, gst: 0, stock: 7, expiry: "2026-12-30" },
+          { id: "P-3", name: "Saurashtra Groundnut Oil 15L Tin", cat: "Oils", price: 2480, cost: 2160, gst: 5, stock: 5, expiry: "2027-09-20" },
+          { id: "P-4", name: "Everest Garam Masala 100g", cat: "Spices", price: 88, cost: 68, gst: 5, stock: 34, expiry: "2027-11-01" },
+          { id: "P-5", name: "Balaji Wafers Masala 100g", cat: "Snacks", price: 20, cost: 14, gst: 12, stock: 6, expiry: "2027-02-14" },
+          { id: "P-6", name: "Kolam Rice 10kg Bag", cat: "Grains", price: 620, cost: 520, gst: 5, stock: 16, expiry: "2027-08-10" }
+        ],
+        customers: [
+          { id: "C-1", name: "હરેશભાઈ પટેલ", phone: "9825011221", balance: 1450, ledger: [{ date: "2026-12-22", type: "debit", amount: 1450, note: "Ration Khata" }] },
+          { id: "C-2", name: "મીનાબેન શાહ", phone: "9825011222", balance: 0, ledger: [{ date: "2026-12-24", type: "credit", amount: 920, note: "UPI Paid" }] },
+          { id: "C-3", name: "કિશોરભાઈ ગોહિલ", phone: "9825011223", balance: 780, ledger: [{ date: "2026-12-25", type: "debit", amount: 780, note: "Oil & Atta" }] }
+        ],
+        suppliers: [
+          { id: "S-1", name: "Saurashtra Agro Traders", phone: "9825090001", category: "Grains" },
+          { id: "S-2", name: "Girnar Edible Oils", phone: "9825090002", category: "Oils" }
+        ],
+        purchases: [
+          { id: "PO-101", supplier: "Girnar Edible Oils", item: "Saurashtra Groundnut Oil 15L Tin", qty: 5, amount: 10800, date: "2026-12-20" }
+        ],
+        expenses: [
+          { id: "EX-1", title: "Shop Electricity Bill", amount: 2850, date: "2026-12-24" },
+          { id: "EX-2", title: "Staff Tea & Packing Bags", amount: 640, date: "2026-12-26" }
+        ],
+        bills: [
+          { id: "INV-1001", customer: "મીનાબેન શાહ", mode: "UPI", total: 920, profit: 145, date: "2026-12-26", items: [{ name: "Aashirvaad Chakki Atta 5kg", qty: 2, price: 245 }, { name: "Kolam Rice 10kg Bag", qty: 1, price: 620 }] }
+        ],
+        waLogs: [
+          { time: "2026-12-26 10:15", to: "મીનાબેન શાહ", text: "Receipt INV-1001 (₹920) sent via WhatsApp." }
+        ],
+        weeklySales: [8400, 9600, 7900, 11200, 10450, 12800, 11900],
+        weeklyProfit: [1320, 1510, 1190, 1840, 1690, 2120, 1960]
+      };
+
+      let state = loadState();
+      let activeSection = "dashboard";
+      let reportPeriod = "daily";
+      let lang = "en";
+      let promoTouched = false;
+      let cart = [];
+      let salesChart = null;
+      let catChart = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return Object.assign({}, JSON.parse(JSON.stringify(SEED)), JSON.parse(raw));
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(SEED));
+      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
+      const fmtINR = (n) => "₹" + Math.round(Number(n || 0)).toLocaleString("en-IN");
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("opacity-0", "translate-y-2");
+        el.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { el.classList.remove("opacity-100", "translate-y-0"); el.classList.add("opacity-0", "translate-y-2"); }, 2200);
+      }
+
+      function openModal(id) { const el = document.getElementById(id); el.classList.remove("hidden"); el.classList.add("flex"); }
+      function closeModal(id) { const el = document.getElementById(id); el.classList.add("hidden"); el.classList.remove("flex"); }
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+
+      function syncSelect(el, options, currentVal) {
+        const prev = currentVal ?? el.value ?? "all";
+        el.innerHTML = options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
+        el.value = options.some((o) => o.value === prev) ? prev : options[0].value;
+      }
+
+      function totals() {
+        const billSales = state.bills.reduce((s, b) => s + b.total, 0);
+        const billProfit = state.bills.reduce((s, b) => s + b.profit, 0);
+        const sales = 68400 + billSales;
+        const profit = 10950 + billProfit;
+        const expenses = state.expenses.reduce((s, e) => s + e.amount, 0);
+        const lowStock = state.products.filter((p) => p.stock <= 10 || p.expiry <= "2027-01-15").length;
+        const pendingUdhar = state.customers.reduce((s, c) => s + Math.max(0, c.balance), 0);
+        return { sales, profit, orders: 42 + state.bills.length, expenses, lowStock, pendingUdhar };
+      }
+
+      function renderCharts() {
+        const c = I18N[lang];
+        const isDark = document.documentElement.classList.contains("dark");
+        const tickColor = isDark ? "#cbd5e1" : "#475569";
+        const gridColor = isDark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.08)";
+        if (salesChart) salesChart.destroy();
+        if (catChart) catChart.destroy();
+
+        const lastBill = state.bills[state.bills.length - 1];
+        const salesSeries = state.weeklySales.map((v, i) => i === 6 && lastBill ? v + lastBill.total : v);
+        const profitSeries = state.weeklyProfit.map((v, i) => i === 6 && lastBill ? v + lastBill.profit : v);
+
+        salesChart = new Chart(document.getElementById("salesChart"), {
+          type: "bar",
+          data: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Today"],
+            datasets: [
+              { label: c.kpi[0], data: salesSeries, backgroundColor: isDark ? "#14b8a6" : "#0f294a", borderRadius: 6 },
+              { label: c.kpi[1], data: profitSeries, backgroundColor: "#15803d", borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: tickColor } } },
+            scales: {
+              x: { ticks: { color: tickColor }, grid: { display: false } },
+              y: { ticks: { color: tickColor }, grid: { color: gridColor } }
+            }
+          }
+        });
+
+        const catVals = CATS.map((k) => state.products.filter((p) => p.cat === k).reduce((s, p) => s + p.price * p.stock, 0));
+        catChart = new Chart(document.getElementById("catChart"), {
+          type: "doughnut",
+          data: {
+            labels: CATS,
+            datasets: [{ data: catVals, backgroundColor: ["#15803d", "#0d9488", "#ea580c", "#d97706", "#3b82f6"] }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: tickColor } } } }
+        });
+      }
+
+      function renderCart() {
+        const discount = Math.max(0, Number(document.getElementById("posDiscount").value || 0));
+        let sub = 0, gst = 0;
+        const el = document.getElementById("cartItems");
+        if (!cart.length) {
+          el.innerHTML = `<div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-slate-400">Tap products to add to bill</div>`;
+        } else {
+          el.innerHTML = cart.map((item, idx) => {
+            const line = item.price * item.qty;
+            sub += line;
+            gst += (line * item.gst) / 100;
+            return `<div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800/70">
+              <div class="min-w-0"><div class="truncate font-bold">${esc(item.name)}</div><div class="text-[11px] text-slate-500">${fmtINR(item.price)} × ${item.qty}</div></div>
+              <div class="flex items-center gap-1">
+                <button type="button" data-q="-1" data-i="${idx}" class="h-6 w-6 rounded bg-slate-200 font-bold dark:bg-slate-700">−</button>
+                <button type="button" data-q="1" data-i="${idx}" class="h-6 w-6 rounded bg-slate-200 font-bold dark:bg-slate-700">+</button>
+              </div>
+            </div>`;
+          }).join("");
+        }
+        const total = Math.max(0, sub + gst - discount);
+        document.getElementById("posSubtotal").textContent = fmtINR(sub);
+        document.getElementById("posGst").textContent = fmtINR(gst);
+        document.getElementById("posGrandTotal").textContent = fmtINR(total);
+        el.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => {
+          const i = Number(b.dataset.i);
+          cart[i].qty += Number(b.dataset.q);
+          if (cart[i].qty <= 0) cart.splice(i, 1);
+          renderCart();
+        }));
+      }
+
+      function openInvoice(bill) {
+        document.getElementById("invoiceContent").innerHTML = `
+          <div class="border-b pb-2"><div class="text-base font-extrabold">Smart Kirana — GST Receipt</div><div class="text-slate-500">${esc(bill.id)} · ${esc(bill.date)} · ${esc(bill.mode)}</div></div>
+          <div class="font-bold">Customer: ${esc(bill.customer)}</div>
+          <div class="space-y-1 border-y py-2">${(bill.items || []).map((it) => `<div class="flex justify-between"><span>${esc(it.name)} × ${it.qty}</span><span>${fmtINR(it.price * it.qty)}</span></div>`).join("")}</div>
+          <div class="flex justify-between text-sm font-extrabold"><span>Total</span><span>${fmtINR(bill.total)}</span></div>
+        `;
+        openModal("printModal");
+      }
+
+      function render() {
+        const c = I18N[lang];
+        const t = totals();
+        document.documentElement.lang = lang;
+
+        document.getElementById("storeSub").textContent = c.storeSub;
+        document.getElementById("quickPosBtn").textContent = c.quickPos;
+        document.getElementById("resetDemoBtn").textContent = c.resetDemo;
+        document.getElementById("langToggleBtn").textContent = c.langBtn;
+        document.getElementById("pageTitle").textContent = c.titles[activeSection][0];
+        document.getElementById("pageSub").textContent = c.titles[activeSection][1];
+        document.getElementById("salesChartTitle").textContent = c.salesChart;
+        document.getElementById("catChartTitle").textContent = c.catChart;
+        document.getElementById("lowStockTitle").textContent = c.lowStock;
+        document.getElementById("pendingUdharTitle").textContent = c.pendingUdhar;
+        document.getElementById("cartTitle").textContent = c.cartTitle;
+        document.getElementById("clearCartBtn").textContent = c.clearCart;
+        document.getElementById("lblDiscount").textContent = c.lblDiscount;
+        document.getElementById("lblSubtotal").textContent = c.lblSubtotal;
+        document.getElementById("lblGst").textContent = c.lblGst;
+        document.getElementById("lblGrandTotal").textContent = c.lblGrandTotal;
+        document.getElementById("recentBillsTitle").textContent = c.recentBills;
+        document.getElementById("openProductModalBtn").textContent = c.addProduct;
+        document.getElementById("openCustomerModalBtn").textContent = c.addCustomer;
+        document.getElementById("openSupplierModalBtn").textContent = c.addSupplier;
+        document.getElementById("openPurchaseModalBtn").textContent = c.addPurchase;
+        document.getElementById("openExpenseModalBtn").textContent = c.addExpense;
+        document.getElementById("promoTitle").textContent = c.promoTitle;
+        document.getElementById("sendPromoBtn").textContent = c.sendPromo;
+        document.getElementById("sendRemindersBtn").textContent = c.sendReminders;
+        document.getElementById("waLogTitle").textContent = c.waLogTitle;
+        document.getElementById("purchasesTitle").textContent = c.nav.suppliers;
+        document.getElementById("expenseListTitle").textContent = c.nav.expenses;
+        document.getElementById("supplierCountLbl").textContent = `${state.suppliers.length} Suppliers`;
+        if (!promoTouched) document.getElementById("promoMessage").value = c.promoDefault;
+
+        const isDark = document.documentElement.classList.contains("dark");
+        document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
+        document.getElementById("themeLabel").textContent = isDark ? c.themeLight : c.themeDark;
+
+        document.querySelectorAll(".pay-btn").forEach((b) => { b.textContent = c.payModes[b.dataset.pay]; });
+
+        const navKeys = Object.keys(c.nav);
+        document.getElementById("navList").innerHTML = navKeys.map((k) =>
+          `<button type="button" data-nav="${k}" class="flex w-full rounded-xl px-3 py-2.5 text-left ${activeSection === k ? "bg-navy text-white dark:bg-tealbrand dark:text-slate-950" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"}">${esc(c.nav[k])}</button>`
+        ).join("");
+        document.querySelectorAll("[data-nav]").forEach((b) => b.addEventListener("click", () => { activeSection = b.dataset.nav; closeSidebar(); render(); }));
+        navKeys.forEach((k) => document.getElementById("sec-" + k).classList.toggle("hidden", activeSection !== k));
+
+        // KPIs
+        const kpiVals = [fmtINR(t.sales), fmtINR(t.profit), String(t.orders), fmtINR(t.expenses), String(t.lowStock), fmtINR(t.pendingUdhar)];
+        document.getElementById("kpiGrid").innerHTML = c.kpi.map((label, i) => `
+          <div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="text-[11px] font-semibold text-slate-500">${esc(label)}</div>
+            <div class="mt-1 text-xl font-extrabold">${esc(kpiVals[i])}</div>
+          </div>
+        `).join("");
+
+        // Alerts
+        document.getElementById("lowStockList").innerHTML = state.products.filter((p) => p.stock <= 10 || p.expiry <= "2027-01-15")
+          .map((p) => `<div class="flex items-center justify-between py-2.5"><span class="font-bold">${esc(p.name)}</span><span class="rounded-full bg-amber-100 px-2 py-0.5 font-bold text-amber-800">Qty ${p.stock} · Exp ${esc(p.expiry)}</span></div>`).join("") || `<div class="py-3 text-slate-400">All stock healthy</div>`;
+
+        document.getElementById("pendingUdharList").innerHTML = state.customers.filter((cu) => cu.balance > 0)
+          .map((cu) => `<div class="flex items-center justify-between py-2.5"><span class="font-bold">${esc(cu.name)}</span><span class="font-extrabold text-rose-600">${fmtINR(cu.balance)}</span></div>`).join("") || `<div class="py-3 text-slate-400">No pending udhar</div>`;
+
+        // POS filters & products
+        const catOpts = [{ value: "all", label: "All Categories" }, ...CATS.map((k) => ({ value: k, label: k }))];
+        syncSelect(document.getElementById("posCatFilter"), catOpts);
+        syncSelect(document.getElementById("invCatFilter"), catOpts);
+        syncSelect(document.getElementById("posCustomerSelect"), [{ value: "", label: "Walk-in Customer" }, ...state.customers.map((cu) => ({ value: cu.id, label: `${cu.name} (${fmtINR(cu.balance)})` }))]);
+
+        const pQ = (document.getElementById("posSearch").value || "").toLowerCase();
+        const pCat = document.getElementById("posCatFilter").value;
+        document.getElementById("posProductsGrid").innerHTML = state.products.filter((p) => (pCat === "all" || p.cat === pCat) && (!pQ || p.name.toLowerCase().includes(pQ)))
+          .map((p) => `<button type="button" data-add-cart="${esc(p.id)}" class="rounded-2xl border border-slate-200 p-3.5 text-left transition hover:border-saffron dark:border-slate-800">
+            <div class="flex items-center justify-between text-[10px] font-bold text-slate-500"><span>${esc(p.cat)}</span><span>Stock: ${p.stock}</span></div>
+            <div class="mt-1 text-xs font-extrabold">${esc(p.name)}</div>
+            <div class="mt-1 text-sm font-extrabold text-leaf dark:text-emerald-300">${fmtINR(p.price)} <span class="text-[10px] text-slate-400">+${p.gst}% GST</span></div>
+          </button>`).join("");
+        document.querySelectorAll("[data-add-cart]").forEach((b) => b.addEventListener("click", () => {
+          const p = state.products.find((x) => x.id === b.dataset.addCart);
+          if (!p || p.stock <= 0) return toast("Out of stock!");
+          const existing = cart.find((x) => x.id === p.id);
+          if (existing) existing.qty += 1; else cart.push({ id: p.id, name: p.name, price: p.price, cost: p.cost, gst: p.gst, qty: 1 });
+          renderCart();
+        }));
+        renderCart();
+
+        // Recent bills
+        document.getElementById("billsTableBody").innerHTML = state.bills.map((b) => `
+          <tr>
+            <td class="py-2.5 pr-3 font-bold">${esc(b.id)}</td>
+            <td class="py-2.5 pr-3">${esc(b.customer)}</td>
+            <td class="py-2.5 pr-3">${esc(b.mode)}</td>
+            <td class="py-2.5 pr-3 font-extrabold">${fmtINR(b.total)}</td>
+            <td class="flex gap-2 py-2.5">
+              <button type="button" data-print="${esc(b.id)}" class="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-slate-800">Print</button>
+              <button type="button" data-wa-bill="${esc(b.id)}" class="rounded-lg bg-emerald-100 px-2.5 py-1 font-bold text-leaf">WA</button>
+            </td>
+          </tr>
+        `).join("");
+        document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => openInvoice(state.bills.find((x) => x.id === b.dataset.print))));
+        document.querySelectorAll("[data-wa-bill]").forEach((b) => b.addEventListener("click", () => {
+          const bill = state.bills.find((x) => x.id === b.dataset.waBill);
+          state.waLogs.unshift({ time: "Just now", to: bill.customer, text: `Invoice ${bill.id} (${fmtINR(bill.total)}) shared.` });
+          saveState(); render(); toast("WhatsApp bill logged!");
+        }));
+
+        // Inventory
+        const iQ = (document.getElementById("invSearch").value || "").toLowerCase();
+        const iCat = document.getElementById("invCatFilter").value;
+        document.getElementById("inventoryTableBody").innerHTML = state.products.filter((p) => (iCat === "all" || p.cat === iCat) && (!iQ || p.name.toLowerCase().includes(iQ)))
+          .map((p) => `<tr>
+            <td class="px-4 py-3 font-bold">${esc(p.name)}</td>
+            <td class="px-4 py-3">${esc(p.cat)}</td>
+            <td class="px-4 py-3 font-bold">${fmtINR(p.price)}</td>
+            <td class="px-4 py-3">${p.gst}%</td>
+            <td class="px-4 py-3"><span class="rounded-full px-2 py-0.5 font-bold ${p.stock <= 10 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-leaf"}">${p.stock}</span></td>
+            <td class="px-4 py-3">${esc(p.expiry)}</td>
+            <td class="flex gap-1.5 px-4 py-3">
+              <button type="button" data-edit-prod="${esc(p.id)}" class="rounded-lg border border-slate-300 px-2.5 py-1 font-bold dark:border-slate-700">Edit</button>
+              <button type="button" data-del-prod="${esc(p.id)}" class="rounded-lg bg-rose-50 px-2.5 py-1 font-bold text-rose-600 dark:bg-rose-950/50">Del</button>
+            </td>
+          </tr>`).join("");
+        document.querySelectorAll("[data-edit-prod]").forEach((b) => b.addEventListener("click", () => {
+          const p = state.products.find((x) => x.id === b.dataset.editProd);
+          if (!p) return;
+          document.getElementById("prodId").value = p.id;
+          document.getElementById("prodName").value = p.name;
+          document.getElementById("prodCat").value = p.cat;
+          document.getElementById("prodGst").value = p.gst;
+          document.getElementById("prodPrice").value = p.price;
+          document.getElementById("prodCost").value = p.cost;
+          document.getElementById("prodStock").value = p.stock;
+          document.getElementById("prodExpiry").value = p.expiry;
+          openModal("productModal");
+        }));
+        document.querySelectorAll("[data-del-prod]").forEach((b) => b.addEventListener("click", () => {
+          state.products = state.products.filter((x) => x.id !== b.dataset.delProd);
+          saveState(); render(); toast("Product deleted.");
+        }));
+
+        // Customers & Udhar + ledger history
+        const cQ = (document.getElementById("custSearch").value || "").toLowerCase();
+        document.getElementById("customersGrid").innerHTML = state.customers.filter((cu) => !cQ || `${cu.name} ${cu.phone}`.toLowerCase().includes(cQ))
+          .map((cu) => `<div class="space-y-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-start justify-between">
+              <div><div class="text-sm font-extrabold">${esc(cu.name)}</div><div class="text-xs text-slate-500">${esc(cu.phone)}</div></div>
+              <div class="text-right"><div class="text-[10px] text-slate-400">Udhar</div><div class="text-sm font-extrabold ${cu.balance > 0 ? "text-rose-600" : "text-leaf"}">${fmtINR(cu.balance)}</div></div>
+            </div>
+            <div class="space-y-1 rounded-xl bg-slate-50 p-2 text-[11px] dark:bg-slate-800/60">
+              ${(cu.ledger || []).slice(0, 3).map((l) => `<div class="flex justify-between"><span>${esc(l.note)} (${esc(l.date)})</span><span class="font-bold ${l.type === "debit" ? "text-rose-600" : "text-leaf"}">${l.type === "debit" ? "+" : "-"}${fmtINR(l.amount)}</span></div>`).join("") || `<div class="text-slate-400">No ledger entries</div>`}
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-udhar="${esc(cu.id)}" class="flex-1 rounded-xl bg-navy py-1.5 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950">Khata Entry</button>
+              <button type="button" data-rem="${esc(cu.id)}" class="rounded-xl bg-emerald-100 px-3 py-1.5 text-xs font-bold text-leaf">Remind</button>
+            </div>
+          </div>`).join("");
+        document.querySelectorAll("[data-udhar]").forEach((b) => b.addEventListener("click", () => { document.getElementById("udharCustId").value = b.dataset.udhar; openModal("udharModal"); }));
+        document.querySelectorAll("[data-rem]").forEach((b) => b.addEventListener("click", () => {
+          const cu = state.customers.find((x) => x.id === b.dataset.rem);
+          state.waLogs.unshift({ time: "Just now", to: cu.name, text: `Udhar reminder (${fmtINR(cu.balance)}) queued.` });
+          saveState(); render(); toast("Reminder logged!");
+        }));
+
+        // Suppliers & Purchases
+        document.getElementById("suppliersGrid").innerHTML = state.suppliers.map((s) => `<div class="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div class="font-extrabold">${esc(s.name)}</div><div class="text-xs text-slate-500">${esc(s.category)} · ${esc(s.phone)}</div></div>`).join("");
+        document.getElementById("purchasesList").innerHTML = state.purchases.map((po) => `<div class="flex items-center justify-between py-2.5"><div><span class="font-bold">${esc(po.item)}</span> · <span class="text-slate-500">${esc(po.supplier)} (${po.qty})</span></div><span class="font-extrabold">${fmtINR(po.amount)}</span></div>`).join("");
+
+        // Reports & Expenses
+        const mult = reportPeriod === "monthly" ? 26 : 1;
+        document.querySelectorAll(".rep-btn").forEach((b) => {
+          b.textContent = c[b.dataset.period];
+          b.className = `rep-btn rounded-lg px-3 py-1.5 ${reportPeriod === b.dataset.period ? "bg-leaf text-white" : "text-slate-600 dark:text-slate-300"}`;
+        });
+        const repSales = t.sales * mult, repExp = t.expenses * mult, repNet = t.profit * mult - repExp;
+        document.getElementById("reportSummaryCard").innerHTML = [
+          [c.kpi[0], fmtINR(repSales)],
+          [c.kpi[3], fmtINR(repExp)],
+          ["Net", fmtINR(repNet)]
+        ].map(([l, v]) => `<div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"><div class="text-xs text-slate-500">${esc(l)}</div><div class="mt-1 text-xl font-extrabold">${esc(v)}</div></div>`).join("");
+        document.getElementById("expensesList").innerHTML = state.expenses.map((e) => `<div class="flex items-center justify-between py-2.5"><div><span class="font-bold">${esc(e.title)}</span> · <span class="text-slate-500">${esc(e.date)}</span></div><span class="font-extrabold text-rose-600">${fmtINR(e.amount)}</span></div>`).join("");
+
+        // WA Logs
+        document.getElementById("waLogsList").innerHTML = state.waLogs.map((l) => `<div class="rounded-xl border border-slate-200 p-3 dark:border-slate-800"><div class="flex justify-between text-[10px] text-slate-400"><span>${esc(l.to)}</span><span>${esc(l.time)}</span></div><div class="mt-1 font-semibold">${esc(l.text)}</div></div>`).join("");
+
+        if (activeSection === "dashboard") renderCharts();
+      }
+
+      // POS Checkout
+      document.querySelectorAll(".pay-btn").forEach((btn) => btn.addEventListener("click", () => {
+        if (!cart.length) return toast("Cart is empty!");
+        const mode = btn.dataset.pay;
+        const custId = document.getElementById("posCustomerSelect").value;
+        const cust = state.customers.find((x) => x.id === custId);
+        const custName = cust ? cust.name : "Walk-in Customer";
+        const discount = Math.max(0, Number(document.getElementById("posDiscount").value || 0));
+        let sub = 0, gst = 0, costTotal = 0;
+        cart.forEach((it) => {
+          sub += it.price * it.qty;
+          gst += (it.price * it.qty * it.gst) / 100;
+          costTotal += it.cost * it.qty;
+          const prod = state.products.find((p) => p.id === it.id);
+          if (prod) prod.stock = Math.max(0, prod.stock - it.qty);
+        });
+        const total = Math.max(0, sub + gst - discount);
+        const bill = { id: "INV-" + Math.floor(1002 + Math.random() * 8990), customer: custName, mode, total, profit: Math.max(0, sub - discount - costTotal), date: "2026-12-26", items: JSON.parse(JSON.stringify(cart)) };
+        state.bills.unshift(bill);
+        if (mode === "Udhar" && cust) {
+          cust.balance += total;
+          cust.ledger.unshift({ date: bill.date, type: "debit", amount: total, note: bill.id });
+        }
+        state.waLogs.unshift({ time: "Just now", to: custName, text: `Bill ${bill.id} (${fmtINR(total)}, ${mode}) sent.` });
+        cart = [];
+        document.getElementById("posDiscount").value = "0";
+        saveState(); render(); toast(I18N[lang].toastBill);
+        openInvoice(bill);
+      }));
+
+      // Forms
+      document.getElementById("openProductModalBtn").addEventListener("click", () => { document.getElementById("productForm").reset(); document.getElementById("prodId").value = ""; openModal("productModal"); });
+      document.getElementById("productForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const id = document.getElementById("prodId").value;
+        const payload = {
+          id: id || "P-" + Math.floor(100 + Math.random() * 899),
+          name: document.getElementById("prodName").value.trim(),
+          cat: document.getElementById("prodCat").value,
+          gst: Number(document.getElementById("prodGst").value || 0),
+          price: Number(document.getElementById("prodPrice").value || 0),
+          cost: Number(document.getElementById("prodCost").value || 0),
+          stock: Number(document.getElementById("prodStock").value || 0),
+          expiry: document.getElementById("prodExpiry").value
+        };
+        const idx = state.products.findIndex((p) => p.id === id);
+        if (idx >= 0) state.products[idx] = payload; else state.products.unshift(payload);
+        saveState(); closeModal("productModal"); render(); toast("Product saved!");
+      });
+
+      document.getElementById("openCustomerModalBtn").addEventListener("click", () => openModal("customerModal"));
+      document.getElementById("customerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.customers.unshift({ id: "C-" + Math.floor(100 + Math.random() * 899), name: document.getElementById("custName").value.trim(), phone: document.getElementById("custPhone").value.trim(), balance: 0, ledger: [] });
+        saveState(); closeModal("customerModal"); e.target.reset(); render(); toast("Customer added!");
+      });
+
+      document.getElementById("udharForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cu = state.customers.find((x) => x.id === document.getElementById("udharCustId").value);
+        if (!cu) return;
+        const type = document.getElementById("udharType").value;
+        const amt = Number(document.getElementById("udharAmount").value || 0);
+        const note = document.getElementById("udharNote").value.trim() || "Khata Entry";
+        cu.balance = type === "debit" ? cu.balance + amt : Math.max(0, cu.balance - amt);
+        cu.ledger.unshift({ date: "2026-12-26", type, amount: amt, note });
+        saveState(); closeModal("udharModal"); e.target.reset(); render(); toast("Khata updated!");
+      });
+
+      document.getElementById("openSupplierModalBtn").addEventListener("click", () => openModal("supplierModal"));
+      document.getElementById("supplierForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.suppliers.unshift({ id: "S-" + Math.floor(10 + Math.random() * 89), name: document.getElementById("supName").value.trim(), phone: document.getElementById("supPhone").value.trim(), category: document.getElementById("supCategory").value.trim() });
+        saveState(); closeModal("supplierModal"); e.target.reset(); render(); toast("Supplier saved!");
+      });
+
+      document.getElementById("openPurchaseModalBtn").addEventListener("click", () => {
+        document.getElementById("purSupId").innerHTML = state.suppliers.map((s) => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("");
+        document.getElementById("purProdId").innerHTML = state.products.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+        openModal("purchaseModal");
+      });
+      document.getElementById("purchaseForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const supName = document.getElementById("purSupId").value;
+        const prod = state.products.find((p) => p.id === document.getElementById("purProdId").value);
+        const qty = Number(document.getElementById("purQty").value || 0);
+        const amount = Number(document.getElementById("purAmount").value || 0);
+        if (prod) prod.stock += qty;
+        state.purchases.unshift({ id: "PO-" + Math.floor(102 + Math.random() * 890), supplier: supName, item: prod ? prod.name : "Stock", qty, amount, date: "2026-12-26" });
+        saveState(); closeModal("purchaseModal"); e.target.reset(); render(); toast("Stock restocked!");
+      });
+
+      document.getElementById("openExpenseModalBtn").addEventListener("click", () => openModal("expenseModal"));
+      document.getElementById("expenseForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.expenses.unshift({ id: "EX-" + Math.floor(10 + Math.random() * 89), title: document.getElementById("expTitle").value.trim(), amount: Number(document.getElementById("expAmount").value || 0), date: document.getElementById("expDate").value });
+        saveState(); closeModal("expenseModal"); e.target.reset(); render(); toast("Expense recorded!");
+      });
+
+      document.getElementById("sendPromoBtn").addEventListener("click", () => {
+        const msg = document.getElementById("promoMessage").value.trim();
+        state.waLogs.unshift({ time: "Just now", to: `All (${state.customers.length})`, text: msg });
+        saveState(); render(); toast("Promo sent (demo)!");
+      });
+      document.getElementById("sendRemindersBtn").addEventListener("click", () => {
+        const debtors = state.customers.filter((c) => c.balance > 0);
+        debtors.forEach((d) => state.waLogs.unshift({ time: "Just now", to: d.name, text: `Reminder: Pending Udhar ${fmtINR(d.balance)}.` }));
+        saveState(); render(); toast(`Sent ${debtors.length} reminders!`);
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const rows = [["Bill ID", "Customer", "Mode", "Total", "Profit", "Date"], ...state.bills.map((b) => [b.id, b.customer, b.mode, b.total, b.profit, b.date])];
+        const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "smart-kirana-bills.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        toast("Bills CSV exported!");
+      });
+
+      document.querySelectorAll(".rep-btn").forEach((b) => b.addEventListener("click", () => { reportPeriod = b.dataset.period; render(); }));
+      document.getElementById("quickPosBtn").addEventListener("click", () => { activeSection = "pos"; render(); });
+      document.getElementById("clearCartBtn").addEventListener("click", () => { cart = []; renderCart(); });
+      document.getElementById("posDiscount").addEventListener("input", renderCart);
+      document.getElementById("promoMessage").addEventListener("input", () => { promoTouched = true; });
+      ["posSearch", "posCatFilter", "invSearch", "invCatFilter", "custSearch"].forEach((id) => document.getElementById(id).addEventListener("input", render));
+      document.getElementById("resetDemoBtn").addEventListener("click", () => { state = JSON.parse(JSON.stringify(SEED)); cart = []; promoTouched = false; saveState(); render(); toast(I18N[lang].toastReset); });
+      document.getElementById("langToggleBtn").addEventListener("click", () => { lang = lang === "en" ? "gu" : "en"; promoTouched = false; render(); });
+
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      function closeSidebar() { sidebar.classList.add("-translate-x-full"); backdrop.classList.add("hidden"); }
+      document.getElementById("openSidebarBtn").addEventListener("click", () => { sidebar.classList.remove("-translate-x-full"); backdrop.classList.remove("hidden"); });
+      backdrop.addEventListener("click", closeSidebar);
+
+      function applyTheme(theme) {
+        const dark = theme === "dark";
+        document.documentElement.classList.toggle("dark", dark);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+        render();
+      }
+      document.getElementById("themeToggleBtn").addEventListener("click", () => applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark"));
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+        document.documentElement.classList.toggle("dark", savedTheme === "dark");
+      } catch (_) {}
+
+      render();
+    })();
+  </script>
+</body>
+</html>
