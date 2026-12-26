@@ -116,6 +116,7 @@
           pageDesc: "તમારા બિઝનેસ મુજબ મોબાઈલ અને વેબ ડેમો ખોલીને ચેક કરો.",
           searchPlaceholder: "ડેમો શોધો (e.g. Transport, Marcha)...",
           emptyText: "કોઈ ડેમો મળ્યો નથી. Search અથવા Filter બદલીને જુઓ.",
+          loadError: "ડેમો લિસ્ટ લોડ થઈ શક્યું નથી. થોડી વાર પછી પ્રયાસ કરો.",
           openDemo: "ડેમો ખોલો ↗",
           themeDark: "Dark",
           themeLight: "Light",
@@ -133,6 +134,7 @@
           pageDesc: "Open a mobile-first web demo tailored to your business workflow.",
           searchPlaceholder: "Search demo (e.g. Transport, Marcha)...",
           emptyText: "No matching demos found. Try another filter or search term.",
+          loadError: "Unable to load demo list right now.",
           openDemo: "Open Demo ↗",
           themeDark: "Dark",
           themeLight: "Light",
@@ -144,49 +146,7 @@
         }
       };
 
-      const DEMOS = [
-        {
-          id: "brhamhani-marcha",
-          name: "Brhamhani marcha",
-          category: "retail",
-          bannerClass: "bg-gradient-to-r from-orange-600 to-amber-500",
-          badgeClass: "bg-orange-500/10 text-orange-700 dark:bg-orange-400/15 dark:text-orange-300",
-          path: "./brhamhani-marcha/",
-          badge: {
-            gu: "રિટેલ • Retail",
-            en: "Retail & Orders"
-          },
-          desc: {
-            gu: "સીઝનલ મસાલા અને ઓર્ડર માટે મોબાઈલ-ફ્રેન્ડલી વેબસાઈટ અને 4-સ્ટેટસ ઓર્ડર ટ્રેકિંગ બોર્ડ.",
-            en: "Mobile-first storefront and 4-status order tracking board for seasonal spice businesses."
-          },
-          features: {
-            gu: ["મોબાઈલ વેબસાઈટ", "4-સ્ટેટસ ઓર્ડર", "ગુજરાતી UI"],
-            en: ["Mobile Website", "4-Status Orders", "Gujarati UI"]
-          }
-        },
-        {
-          id: "sitaram-transports",
-          name: "SitaramTransports",
-          category: "transport",
-          bannerClass: "bg-gradient-to-r from-navy to-tealbrand",
-          badgeClass: "bg-teal-500/10 text-teal-700 dark:bg-teal-400/15 dark:text-teal-300",
-          path: "./sitaram-transports/",
-          badge: {
-            gu: "ટ્રાન્સપોર્ટ • Transport",
-            en: "Transport & ERP"
-          },
-          desc: {
-            gu: "ટ્રક, ટ્રીપ, ડીઝલ અને પાર્ટી ખાતા માટે રિસ્પોન્સિવ વેબ તથા મોબાઈલ Dashboard.",
-            en: "Responsive web and mobile dashboard for trucks, trip groups, diesel, and party accounts."
-          },
-          features: {
-            gu: ["Dashboard & Tables", "મોબાઈલ કાર્ડ્સ", "Light / Dark Mode"],
-            en: ["Dashboard & Tables", "Mobile Cards", "Light / Dark Mode"]
-          }
-        }
-      ];
-
+      let DEMOS = [];
       let activeLang = "gu";
       let activeCategory = "all";
       let searchQuery = "";
@@ -263,13 +223,14 @@
           if (!q) return true;
           const haystack = [
             demo.name,
-            demo.badge.gu,
-            demo.badge.en,
-            demo.desc.gu,
-            demo.desc.en,
-            ...demo.features.gu,
-            ...demo.features.en
+            demo.badge && demo.badge.gu,
+            demo.badge && demo.badge.en,
+            demo.desc && demo.desc.gu,
+            demo.desc && demo.desc.en,
+            ...((demo.features && demo.features.gu) || []),
+            ...((demo.features && demo.features.en) || [])
           ]
+            .filter(Boolean)
             .join(" ")
             .toLowerCase();
           return haystack.includes(q);
@@ -282,24 +243,29 @@
 
         demoGrid.innerHTML = filtered
           .map((demo) => {
-            const feats = demo.features[activeLang] || demo.features.en;
+            const feats = (demo.features && (demo.features[activeLang] || demo.features.en)) || [];
+            const rawSlug = String(demo.slug || demo.path || "").replace(/^(\.\/|\/)+/, "");
+            const href = "./" + rawSlug;
+            const badgeText = (demo.badge && (demo.badge[activeLang] || demo.badge.en)) || "";
+            const descText = (demo.desc && (demo.desc[activeLang] || demo.desc.en)) || "";
+
             return `
               <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
                 <div>
-                  <div class="h-1.5 w-full ${demo.bannerClass}"></div>
+                  <div class="h-1.5 w-full ${escapeHtml(demo.bannerClass || "bg-navy")}"></div>
                   <div class="p-5">
-                    <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold ${demo.badgeClass}">
-                      ${escapeHtml(demo.badge[activeLang])}
+                    <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold ${escapeHtml(demo.badgeClass || "")}">
+                      ${escapeHtml(badgeText)}
                     </span>
                     <h2 class="mt-3 text-xl font-extrabold text-slate-900 dark:text-white">${escapeHtml(demo.name)}</h2>
-                    <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(demo.desc[activeLang])}</p>
+                    <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">${escapeHtml(descText)}</p>
                     <ul class="mt-4 flex flex-wrap gap-1.5">
                       ${feats.map((f) => `<li class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">${escapeHtml(f)}</li>`).join("")}
                     </ul>
                   </div>
                 </div>
                 <div class="border-t border-slate-200 bg-slate-50/70 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900/70">
-                  <a href="${escapeHtml(demo.path)}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 dark:bg-blue-700">
+                  <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 dark:bg-blue-700">
                     ${escapeHtml(t.openDemo)}
                   </a>
                 </div>
@@ -307,6 +273,20 @@
             `;
           })
           .join("");
+      }
+
+      async function loadDemos() {
+        try {
+          const res = await fetch("./demos.json", { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          DEMOS = Array.isArray(data) ? data : [];
+          renderDemos();
+        } catch (err) {
+          console.error("Failed to load demos.json:", err);
+          const t = I18N[activeLang];
+          demoGrid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">${escapeHtml(t.loadError)}</div>`;
+        }
       }
 
       document.getElementById("langToggleBtn").addEventListener("click", () => {
@@ -336,6 +316,7 @@
         activeLang = savedLang === "en" ? "en" : "gu";
         document.documentElement.classList.toggle("dark", savedTheme === "dark");
         renderI18n();
+        loadDemos();
       })();
     })();
   </script>

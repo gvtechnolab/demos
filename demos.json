@@ -1,0 +1,50 @@
+[
+  {
+    "id": "brhamhani-marcha",
+    "name": "Brhamhani marcha",
+    "category": "retail",
+    "bannerClass": "bg-gradient-to-r from-orange-600 to-amber-500",
+    "badgeClass": "bg-orange-500/10 text-orange-700 dark:bg-orange-400/15 dark:text-orange-300",
+    "slug": "brhamhani-marcha/",
+    "badge": {
+      "gu": "રિટેલ • Retail",
+      "en": "Retail & Orders"
+    },
+    "desc": {
+      "gu": "સીઝનલ મસાલા અને ઓર્ડર માટે મોબાઈલ-ફ્રેન્ડલી વેબસાઈટ અને 4-સ્ટેટસ ઓર્ડર ટ્રેકિંગ બોર્ડ.",
+      "en": "Mobile-first storefront and 4-status order tracking board for seasonal spice businesses."
+    },
+    "features": {
+      "gu": ["મોબાઈલ વેબસાઈટ", "4-સ્ટેટસ ઓર્ડર", "ગુજરાતી UI"],
+      "en": ["Mobile Website", "4-Status Orders", "Gujarati UI"]
+    },
+    "waMessage": {
+      "gu": "નમસ્તે Brhamhani marcha ટીમ, GvTechnolab તરફથી તમારો લાઈવ મોબાઈલ ડેમો તૈયાર છે: {url} — સીઝન ઓર્ડર અને સિમ્પલ કેટલોગ જોઈ શકો છો.",
+      "en": "Hello Brhamhani marcha team, your live mobile demo from GvTechnolab is ready: {url}"
+    }
+  },
+  {
+    "id": "sitaram-transports",
+    "name": "SitaramTransports",
+    "category": "transport",
+    "bannerClass": "bg-gradient-to-r from-navy to-tealbrand",
+    "badgeClass": "bg-teal-500/10 text-teal-700 dark:bg-teal-400/15 dark:text-teal-300",
+    "slug": "sitaram-transports/",
+    "badge": {
+      "gu": "ટ્રાન્સપોર્ટ • Transport",
+      "en": "Transport & ERP"
+    },
+    "desc": {
+      "gu": "ટ્રક, ટ્રીપ, ડીઝલ અને પાર્ટી ખાતા માટે રિસ્પોન્સિવ વેબ તથા મોબાઈલ Dashboard (MySQL schema આધારિત).",
+      "en": "Responsive web and mobile dashboard for trucks, trip groups, diesel, and party accounts (MySQL schema)."
+    },
+    "features": {
+      "gu": ["Dashboard & Tables", "મોબાઈલ કાર્ડ્સ", "Light / Dark Mode"],
+      "en": ["Dashboard & Tables", "Mobile Cards", "Light / Dark Mode"]
+    },
+    "waMessage": {
+      "gu": "નમસ્તે SitaramTransports ટીમ, GvTechnolab તરફથી તમારા હાલના ડેટા માળખા પર આધારિત વેબ/મોબાઈલ ડેમો તૈયાર છે: {url}",
+      "en": "Hello SitaramTransports team, your web/mobile dashboard demo from GvTechnolab is ready: {url}"
+    }
+  }
+]
