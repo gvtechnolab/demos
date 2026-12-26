@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GvTechnolab — Client Demos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -13,18 +16,43 @@
           colors: {
             navy: "#0f294a",
             saffron: "#ea580c",
-            tealbrand: "#0d9488"
+            tealbrand: "#0d9488",
+            leaf: "#15803d"
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Gujarati"', "system-ui", "sans-serif"]
           }
         }
       }
     };
   </script>
+    <meta name="description" content="Customized ERP, POS, Solar AMC, Transport, Library, and Community web/mobile demos by GvTechnolab (Bhavnagar, Gujarat)." />
+    <link rel="canonical" href="https://gvtechnolab.in/demos/" />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GvTechnolab" />
+    <meta property="og:locale" content="gu_IN" />
+    <meta property="og:locale:alternate" content="en_IN" />
+    <meta property="og:url" content="https://gvtechnolab.in/demos/" />
+    <meta property="og:title" content="GvTechnolab — Client Demos | ક્લાયન્ટ ડેમો" />
+    <meta property="og:description" content="તમારા બિઝનેસ મુજબ મોબાઈલ અને વેબ ડેમો — ERP, POS, Solar AMC, Transport & Library." />
+    <meta property="og:image" content="https://gvtechnolab.in/demos/og-demos.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GvTechnolab Client Demos Showcase" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GvTechnolab — Client Demos | ક્લાયન્ટ ડેમો" />
+    <meta name="twitter:description" content="Customized web, mobile, ERP, and POS demos by GvTechnolab." />
+    <meta name="twitter:image" content="https://gvtechnolab.in/demos/og-demos.png" />
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
   <!-- Header -->
   <header class="sticky top-0 z-20 border-b border-slate-200/90 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-      <div class="flex items-center gap-3">
+      <div class="flex min-w-0 items-center gap-3">
         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-navy to-tealbrand text-white shadow-sm">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -33,27 +61,17 @@
             <path d="M14 17.5h7M17.5 14v7" />
           </svg>
         </div>
-        <div>
-          <div class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">GvTechnolab</div>
-          <div id="brandSub" class="text-xs text-slate-500 dark:text-slate-400">Demo Showcase • ડેમો લિસ્ટિંગ</div>
+        <div class="min-w-0">
+          <div class="truncate text-base font-extrabold tracking-tight text-slate-900 dark:text-white">GvTechnolab</div>
+          <div id="brandSub" class="truncate text-xs text-slate-500 dark:text-slate-400">Demo Showcase • ડેમો લિસ્ટિંગ</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          id="langToggleBtn"
-          class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-          aria-label="Switch Language between Gujarati and English"
-        >
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" id="langToggleBtn" class="whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
           EN / ગુજ
         </button>
-        <button
-          type="button"
-          id="themeToggleBtn"
-          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-          aria-label="Toggle Light or Dark Theme"
-        >
+        <button type="button" id="themeToggleBtn" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
           <span id="themeIcon" aria-hidden="true">🌙</span>
           <span id="themeLabel">Dark</span>
         </button>
@@ -63,20 +81,33 @@
 
   <!-- Main -->
   <main class="mx-auto max-w-5xl px-4">
-    <section class="pt-8 pb-2">
-      <h1 id="pageTitle" class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-        Client Demos — ક્લાયન્ટ ડેમો
-      </h1>
-      <p id="pageDesc" class="mt-1.5 text-sm text-slate-600 sm:text-base dark:text-slate-300">
-        તમારા બિઝનેસ મુજબ મોબાઈલ અને વેબ ડેમો ખોલીને ચેક કરો.
-      </p>
+    <!-- Hero Slider Banner -->
+    <section id="heroSlider" class="relative mt-6 overflow-hidden rounded-3xl border border-slate-200/80 shadow-md dark:border-slate-800" aria-label="Customized Solutions Showcase">
+      <div id="sliderTrack" class="flex transition-transform duration-500 ease-out"></div>
+
+      <button type="button" id="prevSlideBtn" aria-label="Previous slide" class="absolute top-1/2 left-2.5 -translate-y-1/2 rounded-full bg-slate-950/50 px-3 py-2 text-sm font-bold text-white backdrop-blur transition hover:bg-slate-950/80 sm:left-3">‹</button>
+      <button type="button" id="nextSlideBtn" aria-label="Next slide" class="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full bg-slate-950/50 px-3 py-2 text-sm font-bold text-white backdrop-blur transition hover:bg-slate-950/80 sm:right-3">›</button>
+
+      <div id="sliderDots" class="absolute bottom-3.5 left-1/2 flex -translate-x-1/2 items-center gap-2"></div>
+    </section>
+
+    <section class="flex flex-wrap items-end justify-between gap-2 pt-7 pb-2">
+      <div>
+        <h1 id="pageTitle" class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+          Client Demos — ક્લાયન્ટ ડેમો
+        </h1>
+        <p id="pageDesc" class="mt-1.5 text-sm text-slate-600 sm:text-base dark:text-slate-300">
+          તમારા બિઝનેસ મુજબ મોબાઈલ અને વેબ ડેમો ખોલીને ચેક કરો.
+        </p>
+      </div>
+      <span id="demoCountBadge" class="rounded-full bg-slate-200/80 px-3 py-1 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300"></span>
     </section>
 
     <!-- Filters & Search -->
-    <section class="my-5 flex flex-wrap items-center justify-between gap-3" aria-label="Search and Category Filters">
+    <section class="my-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" aria-label="Search and Category Filters">
       <div id="filterPills" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Demo Categories"></div>
 
-      <div class="relative min-w-[230px] flex-1 sm:max-w-xs">
+      <div class="relative w-full sm:w-72">
         <svg class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
@@ -84,10 +115,11 @@
         <input
           type="search"
           id="searchInput"
-          class="w-full rounded-xl border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm text-slate-900 shadow-sm outline-none transition focus:border-tealbrand focus:ring-2 focus:ring-teal-500/25 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+          class="w-full rounded-xl border border-slate-300 bg-white py-2 pr-8 pl-9 text-sm text-slate-900 shadow-sm outline-none transition focus:border-tealbrand focus:ring-2 focus:ring-teal-500/25 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           placeholder="Search demo / ડેમો શોધો..."
           aria-label="Search demos"
         />
+        <button type="button" id="clearSearchBtn" aria-label="Clear search" class="absolute top-1/2 right-2.5 hidden -translate-y-1/2 rounded-full px-1.5 py-0.5 text-xs font-bold text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200">✕</button>
       </div>
     </section>
 
@@ -98,7 +130,7 @@
   <!-- Footer -->
   <footer class="mt-12 border-t border-slate-200 py-6 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4">
-      <div><strong class="text-slate-700 dark:text-slate-200">GvTechnolab</strong> — Web &amp; Mobile Solutions</div>
+      <div><strong class="text-slate-700 dark:text-slate-200">GvTechnolab</strong> — Customized Web, Mobile &amp; ERP Solutions</div>
       <div>Bhavnagar, Gujarat</div>
     </div>
   </footer>
@@ -107,6 +139,49 @@
     (function () {
       "use strict";
 
+      // Update with your actual WhatsApp number (with country code, no +)
+      const WHATSAPP_NUMBER = "919537779278";
+
+      const SLIDES = [
+        {
+          gradient: "from-navy via-slate-900 to-tealbrand",
+          tag: { gu: "કસ્ટમાઈઝ્ડ સોલ્યુશન પ્રોવાઈડર • GvTechnolab", en: "Custom Solution Provider • GvTechnolab" },
+          title: { gu: "તમારા બિઝનેસ મુજબ ERP, POS અને Web Apps", en: "Tailored ERP, POS & Web Apps for Your Business" },
+          subtitle: { gu: "કરિયાણા, સોલાર AMC, ટ્રાન્સપોર્ટ, લાઈબ્રેરી અને સમાજ પોર્ટલ માટે રેડી-ટુ-ડેમો સિસ્ટમ્સ.", en: "Ready-to-test workflows for kirana POS, solar AMC, transport, libraries, and community portals." },
+          cta: { gu: "બધા ડેમો જુઓ ↓", en: "Browse All Demos ↓" },
+          waText: { gu: "નમસ્તે GvTechnolab, મને મારા બિઝનેસ માટે કસ્ટમાઈઝ્ડ વેબ/મોબાઈલ સોલ્યુશન વિશે માહિતી જોઈએ છે.", en: "Hello GvTechnolab, I would like to inquire about a customized web/mobile solution for my business." },
+          targetCat: "all"
+        },
+        {
+          gradient: "from-orange-600 via-amber-600 to-navy",
+          tag: { gu: "રિટેલ & કોમર્સ", en: "Retail & Commerce" },
+          title: { gu: "GST બિલિંગ, ઉધાર ખાતા અને ઓર્ડર ટ્રેકિંગ", en: "GST Billing, Udhar Khata & Order Tracking" },
+          subtitle: { gu: "WhatsApp શેરિંગ, સ્ટોક એલર્ટ અને મોબાઈલ-ફ્રેન્ડલી ડેશબોર્ડ સાથે.", en: "Built with WhatsApp sharing, stock alerts, and mobile-first dashboards." },
+          cta: { gu: "રિટેલ ડેમો જુઓ", en: "View Retail Demos" },
+          waText: { gu: "નમસ્તે GvTechnolab, મને રિટેલ/POS અને ઓર્ડર ટ્રેકિંગ ડેમો વિશે વાત કરવી છે.", en: "Hello GvTechnolab, I'd like to discuss a custom Retail/POS & order tracking solution." },
+          targetCat: "retail"
+        },
+        {
+          gradient: "from-tealbrand via-navy to-slate-950",
+          tag: { gu: "સંસ્થા & ઓપરેશન્સ", en: "Institutions & Operations" },
+          title: { gu: "લાઈબ્રેરી, સોલાર AMC અને ટ્રાન્સપોર્ટ ERP", en: "Library, Solar AMC & Transport ERP" },
+          subtitle: { gu: "ISBN સ્કેન, ટેકનિશિયન ડિસ્પેચ, ડીઝલ-ટ્રીપ હિસાબ અને રિપોર્ટ્સ એક જ જગ્યાએ.", en: "ISBN scanning, technician dispatch, trip ledgers, and analytics in one place." },
+          cta: { gu: "એજ્યુકેશન ડેમો જુઓ", en: "Explore Education" },
+          waText: { gu: "નમસ્તે GvTechnolab, મને ERP / લાઈબ્રેરી / AMC મેનેજમેન્ટ સિસ્ટમ માટે ડેમો જોઈએ છે.", en: "Hello GvTechnolab, I'd like a demo for a custom ERP / Library / AMC management system." },
+          targetCat: "education"
+        }
+      ];
+
+      const CATEGORY_LABELS = {
+        all: { gu: "બધા • All", en: "All" },
+        solar: { gu: "સોલાર • Solar", en: "Solar & AMC" },
+        retail: { gu: "રિટેલ • Retail", en: "Retail & Orders" },
+        transport: { gu: "ટ્રાન્સપોર્ટ • Transport", en: "Transport & ERP" },
+        community: { gu: "સમાજ • Community", en: "Community" },
+        education: { gu: "લાઈબ્રેરી • Education", en: "Education & Library" },
+        commerce: { gu: "POS • Commerce", en: "POS & Commerce" }
+      };
+
       const I18N = {
         gu: {
           htmlLang: "gu",
@@ -114,17 +189,16 @@
           langBtn: "English",
           pageTitle: "Client Demos — ક્લાયન્ટ ડેમો",
           pageDesc: "તમારા બિઝનેસ મુજબ મોબાઈલ અને વેબ ડેમો ખોલીને ચેક કરો.",
-          searchPlaceholder: "ડેમો શોધો (e.g. Transport, Marcha)...",
+          searchPlaceholder: "ડેમો શોધો (e.g. Library, Kirana, Solar)...",
           emptyText: "કોઈ ડેમો મળ્યો નથી. Search અથવા Filter બદલીને જુઓ.",
+          resetFilters: "ફિલ્ટર રીસેટ કરો",
           loadError: "ડેમો લિસ્ટ લોડ થઈ શક્યું નથી. થોડી વાર પછી પ્રયાસ કરો.",
           openDemo: "ડેમો ખોલો ↗",
+          shareWa: "WhatsApp શેર",
+          inquireWa: "💬 WhatsApp પર પૂછો",
+          countFmt: (shown, total) => `${total} માંથી ${shown} ડેમો`,
           themeDark: "Dark",
-          themeLight: "Light",
-          categories: {
-            all: "બધા • All",
-            retail: "રિટેલ • Retail",
-            transport: "ટ્રાન્સપોર્ટ • Transport"
-          }
+          themeLight: "Light"
         },
         en: {
           htmlLang: "en",
@@ -132,17 +206,16 @@
           langBtn: "ગુજરાતી",
           pageTitle: "Client Demos",
           pageDesc: "Open a mobile-first web demo tailored to your business workflow.",
-          searchPlaceholder: "Search demo (e.g. Transport, Marcha)...",
+          searchPlaceholder: "Search demo (e.g. Library, Kirana, Solar)...",
           emptyText: "No matching demos found. Try another filter or search term.",
+          resetFilters: "Reset Filters",
           loadError: "Unable to load demo list right now.",
           openDemo: "Open Demo ↗",
+          shareWa: "Share",
+          inquireWa: "💬 Inquire on WhatsApp",
+          countFmt: (shown, total) => `Showing ${shown} of ${total} demos`,
           themeDark: "Dark",
-          themeLight: "Light",
-          categories: {
-            all: "All",
-            retail: "Retail & Orders",
-            transport: "Transport & ERP"
-          }
+          themeLight: "Light"
         }
       };
 
@@ -150,13 +223,20 @@
       let activeLang = "gu";
       let activeCategory = "all";
       let searchQuery = "";
+      let slideIndex = 0;
+      let sliderTimer = null;
+      let touchStartX = 0;
 
       const demoGrid = document.getElementById("demoGrid");
       const filterPills = document.getElementById("filterPills");
       const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const sliderTrack = document.getElementById("sliderTrack");
+      const sliderDots = document.getElementById("sliderDots");
+      const demoCountBadge = document.getElementById("demoCountBadge");
 
       function escapeHtml(str) {
-        return String(str)
+        return String(str || "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
@@ -169,25 +249,102 @@
         const t = I18N[activeLang];
         document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
         document.getElementById("themeLabel").textContent = isDark ? t.themeLight : t.themeDark;
-        try {
-          localStorage.setItem("gv_demos_theme", theme);
-        } catch (_) {}
+        try { localStorage.setItem("gv_demos_theme", theme); } catch (_) {}
       }
 
       function getCurrentTheme() {
         return document.documentElement.classList.contains("dark") ? "dark" : "light";
       }
 
-      function renderPills() {
+      function renderSlider() {
         const t = I18N[activeLang];
-        const cats = ["all", "retail", "transport"];
+        sliderTrack.innerHTML = SLIDES.map((s) => {
+          const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(s.waText[activeLang] || s.waText.en)}`;
+          return `
+            <div class="w-full shrink-0 bg-gradient-to-r ${s.gradient} px-6 py-9 text-white sm:px-12 sm:py-11">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur-sm">${escapeHtml(s.tag[activeLang] || s.tag.en)}</span>
+                <h2 class="mt-3 text-xl font-extrabold tracking-tight sm:text-3xl">${escapeHtml(s.title[activeLang] || s.title.en)}</h2>
+                <p class="mt-2 text-xs leading-relaxed text-white/90 sm:text-sm">${escapeHtml(s.subtitle[activeLang] || s.subtitle.en)}</p>
+                <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                  <button type="button" data-slide-cat="${escapeHtml(s.targetCat)}" class="inline-flex items-center rounded-xl bg-white px-4 py-2 text-xs font-extrabold text-slate-900 shadow-sm transition hover:bg-slate-100 sm:text-sm">
+                    ${escapeHtml(s.cta[activeLang] || s.cta.en)}
+                  </button>
+                  <a href="${escapeHtml(waHref)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-xl border border-white/40 bg-emerald-600/90 px-4 py-2 text-xs font-bold text-white shadow-sm backdrop-blur-sm transition hover:bg-emerald-500 sm:text-sm">
+                    ${escapeHtml(t.inquireWa)}
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        sliderTrack.querySelectorAll("[data-slide-cat]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cat = btn.dataset.slideCat;
+            const availableCats = new Set(["all", ...DEMOS.map((d) => d.category).filter(Boolean)]);
+            activeCategory = availableCats.has(cat) ? cat : "all";
+            renderPills();
+            renderDemos();
+            demoGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        sliderDots.innerHTML = SLIDES.map((_, i) => `
+          <button type="button" data-dot="${i}" aria-label="Go to slide ${i + 1}" class="h-2.5 rounded-full transition-all ${i === slideIndex ? "w-7 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"}"></button>
+        `).join("");
+
+        sliderDots.querySelectorAll("[data-dot]").forEach((dot) => {
+          dot.addEventListener("click", () => goToSlide(Number(dot.dataset.dot)));
+        });
+
+        sliderTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+      }
+
+      function goToSlide(idx) {
+        slideIndex = (idx + SLIDES.length) % SLIDES.length;
+        sliderTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+        sliderDots.querySelectorAll("[data-dot]").forEach((dot, i) => {
+          dot.className = `h-2.5 rounded-full transition-all ${i === slideIndex ? "w-7 bg-white" : "w-2.5 bg-white/50 hover:bg-white/80"}`;
+        });
+      }
+
+      function startAutoSlider() {
+        stopAutoSlider();
+        sliderTimer = setInterval(() => goToSlide(slideIndex + 1), 5000);
+      }
+
+      function stopAutoSlider() {
+        if (sliderTimer) clearInterval(sliderTimer);
+      }
+
+      function getCategories() {
+        const seen = new Set();
+        const dynamicCats = [];
+        DEMOS.forEach((d) => {
+          if (d.category && !seen.has(d.category)) {
+            seen.add(d.category);
+            dynamicCats.push(d.category);
+          }
+        });
+        return ["all", ...dynamicCats];
+      }
+
+      function formatCategoryLabel(cat) {
+        if (CATEGORY_LABELS[cat]) return CATEGORY_LABELS[cat][activeLang] || CATEGORY_LABELS[cat].en;
+        return cat.charAt(0).toUpperCase() + cat.slice(1);
+      }
+
+      function renderPills() {
+        const cats = getCategories();
+        if (!cats.includes(activeCategory)) activeCategory = "all";
         filterPills.innerHTML = cats
           .map((cat) => {
             const isActive = activeCategory === cat;
             const cls = isActive
               ? "bg-navy text-white border-navy dark:bg-tealbrand dark:text-slate-950 dark:border-tealbrand"
               : "bg-white text-slate-600 border-slate-300 hover:border-tealbrand dark:bg-slate-900 dark:text-slate-300 dark:border-slate-700";
-            return `<button type="button" role="tab" aria-selected="${isActive}" data-category="${cat}" class="rounded-full border px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${cls}">${escapeHtml(t.categories[cat])}</button>`;
+            return `<button type="button" role="tab" aria-selected="${isActive}" data-category="${escapeHtml(cat)}" class="rounded-full border px-3.5 py-1.5 text-xs font-semibold transition sm:text-sm ${cls}">${escapeHtml(formatCategoryLabel(cat))}</button>`;
           })
           .join("");
 
@@ -209,6 +366,7 @@
         document.getElementById("pageDesc").textContent = t.pageDesc;
         searchInput.placeholder = t.searchPlaceholder;
         applyTheme(getCurrentTheme());
+        renderSlider();
         renderPills();
         renderDemos();
       }
@@ -216,6 +374,7 @@
       function renderDemos() {
         const t = I18N[activeLang];
         const q = searchQuery.trim().toLowerCase();
+        clearSearchBtn.classList.toggle("hidden", !searchQuery);
 
         const filtered = DEMOS.filter((demo) => {
           const matchesCat = activeCategory === "all" || demo.category === activeCategory;
@@ -223,6 +382,7 @@
           if (!q) return true;
           const haystack = [
             demo.name,
+            demo.category,
             demo.badge && demo.badge.gu,
             demo.badge && demo.badge.en,
             demo.desc && demo.desc.gu,
@@ -236,18 +396,40 @@
           return haystack.includes(q);
         });
 
+        demoCountBadge.textContent = DEMOS.length ? t.countFmt(filtered.length, DEMOS.length) : "";
+
         if (!filtered.length) {
-          demoGrid.innerHTML = `<div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">${escapeHtml(t.emptyText)}</div>`;
+          demoGrid.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+              <p>${escapeHtml(t.emptyText)}</p>
+              <button type="button" id="resetFiltersBtn" class="mt-3 rounded-xl bg-navy px-4 py-2 text-xs font-bold text-white dark:bg-tealbrand dark:text-slate-950">${escapeHtml(t.resetFilters)}</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById("resetFiltersBtn");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              activeCategory = "all";
+              searchQuery = "";
+              searchInput.value = "";
+              renderPills();
+              renderDemos();
+            });
+          }
           return;
         }
+
+        const baseUrl = window.location.href.replace(/\/[^/]*$/, "/");
 
         demoGrid.innerHTML = filtered
           .map((demo) => {
             const feats = (demo.features && (demo.features[activeLang] || demo.features.en)) || [];
             const rawSlug = String(demo.slug || demo.path || "").replace(/^(\.\/|\/)+/, "");
             const href = "./" + rawSlug;
+            const fullUrl = baseUrl + rawSlug;
             const badgeText = (demo.badge && (demo.badge[activeLang] || demo.badge.en)) || "";
             const descText = (demo.desc && (demo.desc[activeLang] || demo.desc.en)) || "";
+            const waTemplate = (demo.waMessage && (demo.waMessage[activeLang] || demo.waMessage.en)) || `${demo.name}: {url}`;
+            const waShareHref = `https://wa.me/?text=${encodeURIComponent(waTemplate.replace("{url}", fullUrl))}`;
 
             return `
               <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
@@ -264,9 +446,12 @@
                     </ul>
                   </div>
                 </div>
-                <div class="border-t border-slate-200 bg-slate-50/70 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900/70">
-                  <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 dark:bg-blue-700">
+                <div class="flex items-center gap-2 border-t border-slate-200 bg-slate-50/70 px-5 py-3.5 dark:border-slate-800 dark:bg-slate-900/70">
+                  <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="flex flex-1 items-center justify-center rounded-xl bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 dark:bg-blue-700">
                     ${escapeHtml(t.openDemo)}
+                  </a>
+                  <a href="${escapeHtml(waShareHref)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(t.shareWa)}" aria-label="${escapeHtml(t.shareWa)} ${escapeHtml(demo.name)}" class="inline-flex shrink-0 items-center justify-center rounded-xl border border-emerald-600/30 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-leaf transition hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300">
+                    💬 ${escapeHtml(t.shareWa)}
                   </a>
                 </div>
               </article>
@@ -281,6 +466,7 @@
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
           DEMOS = Array.isArray(data) ? data : [];
+          renderPills();
           renderDemos();
         } catch (err) {
           console.error("Failed to load demos.json:", err);
@@ -289,11 +475,21 @@
         }
       }
 
+      // Slider controls + swipe support
+      document.getElementById("prevSlideBtn").addEventListener("click", () => goToSlide(slideIndex - 1));
+      document.getElementById("nextSlideBtn").addEventListener("click", () => goToSlide(slideIndex + 1));
+      const heroEl = document.getElementById("heroSlider");
+      heroEl.addEventListener("mouseenter", stopAutoSlider);
+      heroEl.addEventListener("mouseleave", startAutoSlider);
+      heroEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      heroEl.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) goToSlide(diff < 0 ? slideIndex + 1 : slideIndex - 1);
+      }, { passive: true });
+
       document.getElementById("langToggleBtn").addEventListener("click", () => {
         activeLang = activeLang === "gu" ? "en" : "gu";
-        try {
-          localStorage.setItem("gv_demos_lang", activeLang);
-        } catch (_) {}
+        try { localStorage.setItem("gv_demos_lang", activeLang); } catch (_) {}
         renderI18n();
       });
 
@@ -304,6 +500,13 @@
       searchInput.addEventListener("input", (e) => {
         searchQuery = e.target.value;
         renderDemos();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        renderDemos();
+        searchInput.focus();
       });
 
       (function init() {
@@ -317,6 +520,7 @@
         document.documentElement.classList.toggle("dark", savedTheme === "dark");
         renderI18n();
         loadDemos();
+        startAutoSlider();
       })();
     })();
   </script>
