@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>સમાજસેતુ ભવન — બુકિંગ અને હિસાબ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0f294a",
+            saffron: "#ea580c",
+            tealbrand: "#0d9488",
+            leaf: "#15803d"
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Gujarati"', '"Plus Jakarta Sans"', "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-200/70 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+  <div class="mx-auto flex min-h-screen max-w-md flex-col bg-slate-50 shadow-2xl dark:bg-slate-900">
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-navy px-4 py-3.5 text-white dark:border-slate-800">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span id="badgeText" class="rounded-lg bg-saffron px-2 py-0.5 text-[10px] font-extrabold tracking-wider">ભવન ERP</span>
+          <h1 id="appTitle" class="truncate text-base font-extrabold">સમાજસેતુ ભવન</h1>
+        </div>
+        <p id="appSub" class="truncate text-[11px] text-slate-300">ગ્રાઉન્ડ ફ્લોર હોલ • ૫ રૂમ • હિસાબ</p>
+      </div>
+      <div class="flex shrink-0 items-center gap-1.5">
+        <button type="button" id="langBtn" class="rounded-lg bg-white/15 px-2.5 py-1.5 text-[11px] font-bold hover:bg-white/25">English</button>
+        <button type="button" id="themeBtn" class="rounded-lg bg-white/15 px-2.5 py-1.5 text-xs hover:bg-white/25" aria-label="થીમ બદલો">🌙</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 space-y-4 px-3.5 py-4 pb-24">
+      <!-- BOOKING TAB -->
+      <section id="tab-booking" class="space-y-4">
+        <div id="spaceChips" class="flex gap-2 overflow-x-auto pb-1"></div>
+
+        <!-- Calendar Card -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
+          <div class="mb-3 flex items-center justify-between">
+            <button type="button" id="prevMonthBtn" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold dark:border-slate-700">‹</button>
+            <h2 id="monthLabel" class="text-sm font-extrabold"></h2>
+            <button type="button" id="nextMonthBtn" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-bold dark:border-slate-700">›</button>
+          </div>
+          <div id="weekDaysRow" class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400"></div>
+          <div id="calendarGrid" class="mt-1.5 grid grid-cols-7 gap-1 text-center text-xs"></div>
+          <div class="mt-2.5 flex items-center justify-end gap-3 text-[10px] font-semibold text-slate-500">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-sm border border-tealbrand bg-teal-500/20"></span>
+              <span id="legendBooked">બુકિંગ છે</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-2.5 w-2.5 rounded-sm bg-saffron"></span>
+              <span id="legendSelected">પસંદ કરેલ</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Selected Date Bookings -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 id="selectedDateHeading" class="text-sm font-extrabold"></h3>
+            <span id="dayBookingCount" class="rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-bold text-tealbrand dark:bg-teal-950/60 dark:text-teal-300"></span>
+          </div>
+          <div id="dayBookingsList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- HISAB SHEET TAB -->
+      <section id="tab-hisab" class="hidden space-y-4">
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-3 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+            <div id="lblIncome" class="text-[10px] font-bold text-leaf dark:text-emerald-300">કુલ આવક</div>
+            <div id="sumIncome" class="mt-1 text-sm font-extrabold text-leaf dark:text-emerald-300">₹0</div>
+          </div>
+          <div class="rounded-2xl border border-rose-200 bg-rose-50/80 p-3 dark:border-rose-900/60 dark:bg-rose-950/30">
+            <div id="lblExpense" class="text-[10px] font-bold text-rose-700 dark:text-rose-300">કુલ ખર્ચ</div>
+            <div id="sumExpense" class="mt-1 text-sm font-extrabold text-rose-700 dark:text-rose-300">₹0</div>
+          </div>
+          <button type="button" id="silakCardBtn" class="rounded-2xl border border-navy/25 bg-white p-3 text-left shadow-sm transition hover:border-tealbrand dark:border-teal-800/70 dark:bg-slate-950/60">
+            <div class="flex items-center justify-between gap-1">
+              <span id="lblBalance" class="text-[10px] font-bold text-slate-500">સિલક</span>
+              <span class="rounded bg-teal-50 px-1.5 py-0.5 text-[9px] font-extrabold text-tealbrand dark:bg-teal-950 dark:text-teal-300">1·2·3</span>
+            </div>
+            <div id="sumBalance" class="mt-1 text-sm font-extrabold text-navy dark:text-teal-300">₹0</div>
+          </button>
+        </div>
+
+        <!-- Period & Type Filter Controls -->
+        <div class="space-y-2 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="periodMode" class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold dark:border-slate-700 dark:bg-slate-900">
+              <option value="all">બધા રેકોર્ડ</option>
+              <option value="monthly">મહિનાવાર</option>
+              <option value="yearly">વર્ષવાર</option>
+              <option value="range">તારીખ રેન્જ</option>
+            </select>
+            <select id="hisabFilter" class="flex-1 rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold dark:border-slate-700 dark:bg-slate-900">
+              <option value="all">બધી નોંધ</option>
+              <option value="income">માત્ર આવક</option>
+              <option value="expense">માત્ર ખર્ચ</option>
+            </select>
+            <button type="button" id="openHisabModalBtn" class="shrink-0 rounded-xl bg-leaf px-3 py-2 text-xs font-bold text-white hover:bg-green-800">+ નોંધ</button>
+          </div>
+
+          <div id="periodMonthWrap" class="hidden">
+            <input type="month" id="hisabMonth" value="2026-12" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900" />
+          </div>
+          <div id="periodYearWrap" class="hidden">
+            <select id="hisabYear" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900"></select>
+          </div>
+          <div id="periodRangeWrap" class="hidden grid grid-cols-2 gap-2">
+            <input type="date" id="hisabFrom" value="2026-12-01" class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-900" />
+            <input type="date" id="hisabTo" value="2026-12-31" class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-900" />
+          </div>
+
+          <div class="flex items-center justify-between pt-1 text-[11px] text-slate-500">
+            <span id="hisabPeriodTotals"></span>
+            <span id="hisabCountBadge" class="font-bold"></span>
+          </div>
+        </div>
+
+        <div id="hisabList" class="space-y-2"></div>
+      </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button type="button" id="openBookingModalBtn" class="fixed right-4 bottom-20 z-20 flex h-12 items-center gap-1.5 rounded-full bg-saffron px-4 text-xs font-extrabold text-white shadow-lg hover:bg-orange-700 sm:right-[calc(50%-12.5rem)]">
+      <span>+</span> <span id="fabLabel">બુકિંગ</span>
+    </button>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="sticky bottom-0 z-20 grid grid-cols-2 border-t border-slate-200 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
+      <button type="button" data-tab="booking" id="navBooking" class="flex flex-col items-center py-2.5 text-xs font-extrabold text-navy dark:text-teal-300">
+        <span>📅</span>
+        <span id="navBookingLabel" class="mt-0.5">કેલેન્ડર</span>
+      </button>
+      <button type="button" data-tab="hisab" id="navHisab" class="flex flex-col items-center py-2.5 text-xs font-semibold text-slate-400">
+        <span>📒</span>
+        <span id="navHisabLabel" class="mt-0.5">હિસાબ શીટ</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: MANAGER SILAK BREAKDOWN -->
+  <div id="silakModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 sm:items-center">
+    <div class="w-full max-w-md rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 id="silakModalTitle" class="text-sm font-extrabold">મેનેજર મુજબ સિલક</h2>
+        <button type="button" data-close="silakModal" class="text-xl leading-none">&times;</button>
+      </div>
+      <div id="silakModalBody" class="space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW COMBO / RANGE BOOKING -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 sm:items-center">
+    <div class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 id="bkModalTitle" class="text-sm font-extrabold">નવું ભવન / કોમ્બો બુકિંગ</h2>
+        <button type="button" data-close="bookingModal" class="text-xl leading-none">&times;</button>
+      </div>
+      <form id="bookingForm" class="space-y-3 text-xs">
+        <div>
+          <div id="bkSpacesLabel" class="mb-1.5 font-bold text-slate-600 dark:text-slate-300">વિભાગ પસંદ કરો (Combo):</div>
+          <div id="bkSpaceCheckboxes" class="grid grid-cols-2 gap-1.5"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label id="bkFromLabel" class="mb-1 block text-[10px] font-bold text-slate-500">શરૂ તારીખ</label>
+            <input type="date" id="bkFromDate" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label id="bkToLabel" class="mb-1 block text-[10px] font-bold text-slate-500">અંતિમ તારીખ (Range)</label>
+            <input type="date" id="bkToDate" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="bkSlot" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800"></select>
+          <select id="bkManager" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800"></select>
+        </div>
+        <input type="text" id="bkWho" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="tel" id="bkPhone" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="text" id="bkPurpose" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label id="bkTotalLabel" class="mb-1 block text-[10px] font-bold text-slate-500">નક્કી કરેલ રકમ (₹)</label>
+            <input type="number" id="bkTotal" min="0" value="11000" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label id="bkAdvLabel" class="mb-1 block text-[10px] font-bold text-slate-500">એડવાન્સ રકમ (₹)</label>
+            <input type="number" id="bkAdvance" min="0" value="3000" required class="w-full rounded-xl border border-slate-300 px-3 py-2 dark:border-slate-700 dark:bg-slate-800" />
+          </div>
+        </div>
+        <button type="submit" id="bkSubmitBtn" class="w-full rounded-xl bg-saffron py-3 text-xs font-extrabold text-white">બુકિંગ કન્ફર્મ કરો</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DAMAGE FINE -->
+  <div id="damageModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 sm:items-center">
+    <div class="w-full max-w-md rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 id="dmgModalTitle" class="text-sm font-extrabold">નુકસાન / ખોવાયેલ વસ્તુનો દંડ</h2>
+        <button type="button" data-close="damageModal" class="text-xl leading-none">&times;</button>
+      </div>
+      <form id="damageForm" class="space-y-3 text-xs">
+        <input type="hidden" id="dmgBookingId" />
+        <select id="dmgManager" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800"></select>
+        <input type="text" id="dmgReason" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="number" id="dmgAmount" min="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" id="dmgSubmitBtn" class="w-full rounded-xl bg-rose-600 py-3 text-xs font-extrabold text-white">દંડ નોંધો અને હિસાબમાં ઉમેરો</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: HISAB ENTRY -->
+  <div id="hisabModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/60 sm:items-center">
+    <div class="w-full max-w-md rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl dark:bg-slate-900">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 id="hsModalTitle" class="text-sm font-extrabold">હિસાબની નવી નોંધ</h2>
+        <button type="button" data-close="hisabModal" class="text-xl leading-none">&times;</button>
+      </div>
+      <form id="hisabForm" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <select id="hsType" class="rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800"></select>
+          <input type="date" id="hsDate" value="2026-12-26" required class="rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+        </div>
+        <select id="hsManager" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800"></select>
+        <input type="text" id="hsParty" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="text" id="hsTitle" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+        <input type="number" id="hsAmount" min="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 dark:border-slate-700 dark:bg-slate-800" />
+        <button type="submit" id="hsSubmitBtn" class="w-full rounded-xl bg-leaf py-3 text-xs font-extrabold text-white">નોંધ સાચવો</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "samajsetu_bhavan_v5";
+      const MANAGERS = ["manager1", "manager2", "manager3"];
+      const SPACES = [
+        { id: "ground", gu: "ગ્રાઉન્ડ ફ્લોર હોલ", en: "Ground Floor Hall" },
+        { id: "room-1", gu: "રૂમ ૧૦૧", en: "Room 101" },
+        { id: "room-2", gu: "રૂમ ૧૦૨", en: "Room 102" },
+        { id: "room-3", gu: "રૂમ ૧૦૩", en: "Room 103" },
+        { id: "room-4", gu: "રૂમ ૧૦૪", en: "Room 104" },
+        { id: "room-5", gu: "રૂમ ૧૦૫", en: "Room 105" }
+      ];
+      const SLOTS = [
+        { value: "Full Day", gu: "આખો દિવસ", en: "Full Day" },
+        { value: "Morning (8 AM - 2 PM)", gu: "સવાર (૮ થી ૨)", en: "Morning (8 AM - 2 PM)" },
+        { value: "Evening (4 PM - 11 PM)", gu: "સાંજ (૪ થી ૧૧)", en: "Evening (4 PM - 11 PM)" }
+      ];
+
+      const I18N = {
+        gu: {
+          title: "સમાજસેતુ ભવન", badge: "ભવન ERP", sub: "ગ્રાઉન્ડ ફ્લોર હોલ • ૫ રૂમ • હિસાબ", langBtn: "English",
+          allSpaces: "બધા", days: ["રવિ", "સોમ", "મંગળ", "બુધ", "ગુરુ", "શુક્ર", "શનિ"],
+          months: ["જાન્યુઆરી", "ફેબ્રુઆરી", "માર્ચ", "એપ્રિલ", "મે", "જૂન", "જુલાઈ", "ઓગસ્ટ", "સપ્ટેમ્બર", "ઓક્ટોબર", "નવેમ્બર", "ડિસેમ્બર"],
+          legendBooked: "બુકિંગ છે", legendSelected: "પસંદ કરેલ",
+          bookingHeading: "બુકિંગ — ", noBooking: "આ તારીખ અને વિભાગ માટે કોઈ બુકિંગ નથી.",
+          income: "કુલ આવક", expense: "કુલ ખર્ચ", balance: "સિલક",
+          silakModalTitle: "મેનેજર મુજબ સિલક", filterByManager: "હિસાબ જુઓ",
+          periodAll: "બધા રેકોર્ડ", periodMonthly: "મહિનાવાર", periodYearly: "વર્ષવાર", periodRange: "તારીખ રેન્જ",
+          hisabAll: "બધી નોંધ", hisabIncome: "માત્ર આવક", hisabExpense: "માત્ર ખર્ચ",
+          addEntryBtn: "+ નોંધ", fab: "બુકિંગ", navBooking: "કેલેન્ડર", navHisab: "હિસાબ શીટ",
+          bkModalTitle: "નવું ભવન / કોમ્બો બુકિંગ", bkSpacesLabel: "વિભાગ પસંદ કરો (Combo):",
+          bkFromLabel: "શરૂ તારીખ", bkToLabel: "અંતિમ તારીખ (Range)",
+          bkWhoPh: "બુક કરનારનું નામ", bkPhonePh: "મોબાઈલ નંબર", bkPurposePh: "કાર્યક્રમ / હેતુ",
+          bkTotalLabel: "નક્કી કરેલ રકમ (₹)", bkAdvLabel: "એડવાન્સ રકમ (₹)", bkSubmit: "બુકિંગ કન્ફર્મ કરો",
+          dmgModalTitle: "નુકસાન / ખોવાયેલ વસ્તુનો દંડ", dmgReasonPh: "વિગત (દા.ત. ૨ ખુરશી તૂટી)", dmgAmountPh: "દંડની રકમ (₹)", dmgSubmit: "દંડ નોંધો અને હિસાબમાં ઉમેરો",
+          hsModalTitle: "હિસાબની નવી નોંધ", hsIncomeOpt: "આવક", hsExpenseOpt: "ખર્ચ",
+          hsPartyPh: "પાર્ટી / સભ્યનું નામ (વૈકલ્પિક)", hsTitlePh: "વિગત (દા.ત. લાઈટ બિલ)", hsAmountPh: "રકમ (₹)", hsSubmit: "નોંધ સાચવો",
+          selectSpaceMsg: "ઓછામાં ઓછો એક વિભાગ પસંદ કરો.", conflictMsg: "પસંદ કરેલી તારીખ અને સ્લોટમાં પહેલેથી બુકિંગ છે: ",
+          cancelledBadge: "રદ થયેલ", damageBtn: "+ દંડ", cancelBtn: "રદ કરો",
+          totalLbl: "નક્કી", advLbl: "એડવાન્સ", pendingLbl: "બાકી", fineLbl: "દંડ",
+          refundPrefix: "એડવાન્સ રિફંડ"
+        },
+        en: {
+          title: "SamajSetu Bhavan", badge: "Bhavan ERP", sub: "Ground Floor Hall • 5 Rooms • Hisab", langBtn: "ગુજરાતી",
+          allSpaces: "All Spaces", days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+          months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+          legendBooked: "Has booking", legendSelected: "Selected",
+          bookingHeading: "Bookings — ", noBooking: "No bookings for this date and space.",
+          income: "Income", expense: "Expense", balance: "Balance",
+          silakModalTitle: "Silak by Manager", filterByManager: "View Hisab",
+          periodAll: "All Records", periodMonthly: "Monthly", periodYearly: "Yearly", periodRange: "Date Range",
+          hisabAll: "All Entries", hisabIncome: "Income Only", hisabExpense: "Expense Only",
+          addEntryBtn: "+ Entry", fab: "Book", navBooking: "Calendar", navHisab: "Hisab Sheet",
+          bkModalTitle: "New Bhavan / Combo Booking", bkSpacesLabel: "Select Spaces (Combo):",
+          bkFromLabel: "From Date", bkToLabel: "To Date (Range)",
+          bkWhoPh: "Booked by", bkPhonePh: "Mobile number", bkPurposePh: "Purpose",
+          bkTotalLabel: "Agreed Amount (₹)", bkAdvLabel: "Advance Paid (₹)", bkSubmit: "Confirm Booking",
+          dmgModalTitle: "Damage / Missing Item Fine", dmgReasonPh: "Reason (e.g. 2 chairs broken)", dmgAmountPh: "Fine Amount (₹)", dmgSubmit: "Record Fine & Add to Hisab",
+          hsModalTitle: "Add Hisab Entry", hsIncomeOpt: "Income", hsExpenseOpt: "Expense",
+          hsPartyPh: "Party / Member name (optional)", hsTitlePh: "Details (e.g. Light Bill)", hsAmountPh: "Amount (₹)", hsSubmit: "Save Entry",
+          selectSpaceMsg: "Select at least one space.", conflictMsg: "Conflict on date/slot for: ",
+          cancelledBadge: "Cancelled", damageBtn: "+ Fine", cancelBtn: "Cancel",
+          totalLbl: "Total", advLbl: "Advance", pendingLbl: "Pending", fineLbl: "Fine",
+          refundPrefix: "Advance Refund"
+        }
+      };
+
+      const SEED = {
+        bookings: [
+          { id: "BK-1", spaces: ["ground", "room-1", "room-2"], fromDate: "2026-12-26", toDate: "2026-12-26", slot: "Full Day", manager: "manager1", who: "મહેશભાઈ ગોહિલ", phone: "9825011001", purpose: "સમાજ વાર્ષિક સભા + મહેમાન રૂમ", totalAmount: 14000, advanceAmount: 6000, damageFine: 0, status: "active", refunded: false }
+        ],
+        hisab: [
+          { id: "HS-1", type: "income", date: "2026-12-20", manager: "manager1", party: "મહેશભાઈ ગોહિલ", title: "એડવાન્સ — BK-1", amount: 6000 },
+          { id: "HS-2", type: "income", date: "2026-12-21", manager: "manager2", party: "સમાજ ફંડ", title: "રૂમ ડિપોઝિટ", amount: 4500 },
+          { id: "HS-3", type: "expense", date: "2026-12-22", manager: "manager2", party: "DGVCL", title: "લાઈટ બિલ", amount: 1800 },
+          { id: "HS-4", type: "income", date: "2026-12-24", manager: "manager3", party: "ટ્રસ્ટ", title: "દાન / ફાળો", amount: 3200 }
+        ]
+      };
+
+      let lang = "gu", activeTab = "booking", activeSpace = "all", activeManagerFilter = "";
+      let viewYear = 2026, viewMonth = 11, selectedDate = "2026-12-26";
+
+      let state = (() => {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? Object.assign({}, SEED, JSON.parse(raw)) : JSON.parse(JSON.stringify(SEED));
+        } catch (_) { return JSON.parse(JSON.stringify(SEED)); }
+      })();
+
+      const save = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} };
+      const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const fmtINR = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+      const spaceName = (id) => SPACES.find((s) => s.id === id)?.[lang] || id;
+      const slotName = (val) => SLOTS.find((s) => s.value === val)?.[lang] || val;
+
+      function openModal(id) { const el = document.getElementById(id); el.classList.remove("hidden"); el.classList.add("flex"); }
+      function closeModal(id) { const el = document.getElementById(id); el.classList.add("hidden"); el.classList.remove("flex"); }
+      document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => closeModal(b.dataset.close)));
+
+      function datesInRange(fromIso, toIso) {
+        const out = [], start = new Date(fromIso + "T00:00:00"), end = new Date(toIso + "T00:00:00");
+        if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end < start) return [fromIso];
+        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) out.push(d.toISOString().slice(0, 10));
+        return out;
+      }
+
+      function overlapsBooking(b, dateIso, slot, selectedSpaces) {
+        if (b.status === "cancelled") return false;
+        if (!datesInRange(b.fromDate, b.toDate).includes(dateIso)) return false;
+        if (!(b.slot === "Full Day" || slot === "Full Day" || b.slot === slot)) return false;
+        return (b.spaces || []).some((sp) => selectedSpaces.includes(sp));
+      }
+
+      function fillManagerSelects() {
+        const opts = MANAGERS.map((m) => `<option value="${m}">${m}</option>`).join("");
+        ["bkManager", "dmgManager", "hsManager"].forEach((id) => {
+          const el = document.getElementById(id);
+          const prev = el.value;
+          el.innerHTML = opts;
+          if (prev && MANAGERS.includes(prev)) el.value = prev;
+        });
+      }
+
+      function openSilakModal() {
+        const t = I18N[lang];
+        document.getElementById("silakModalTitle").textContent = t.silakModalTitle;
+        document.getElementById("silakModalBody").innerHTML = MANAGERS.map((mgr) => {
+          const rows = state.hisab.filter((x) => (x.manager || "manager1") === mgr);
+          const inc = rows.filter((x) => x.type === "income").reduce((s, x) => s + Number(x.amount || 0), 0);
+          const exp = rows.filter((x) => x.type === "expense").reduce((s, x) => s + Number(x.amount || 0), 0);
+          const bal = inc - exp;
+          return `<div class="flex items-center justify-between rounded-2xl border border-slate-200 p-3.5 dark:border-slate-800">
+            <div>
+              <div class="font-extrabold text-navy dark:text-teal-300">${esc(mgr)}</div>
+              <div class="text-[11px] text-slate-500">${t.income}: ${fmtINR(inc)} • ${t.expense}: ${fmtINR(exp)}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold ${bal >= 0 ? "text-leaf dark:text-emerald-300" : "text-rose-600"}">${fmtINR(bal)}</span>
+              <button type="button" data-mgr-filter="${mgr}" class="rounded-lg bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200">${esc(t.filterByManager)}</button>
+            </div>
+          </div>`;
+        }).join("");
+
+        document.querySelectorAll("[data-mgr-filter]").forEach((btn) => btn.addEventListener("click", () => {
+          activeManagerFilter = btn.dataset.mgrFilter;
+          closeModal("silakModal");
+          renderHisab();
+        }));
+        openModal("silakModal");
+      }
+
+      function renderBooking() {
+        const t = I18N[lang];
+        document.getElementById("weekDaysRow").innerHTML = t.days.map((d) => `<div>${d}</div>`).join("");
+        const chipItems = [{ id: "all", label: t.allSpaces }, ...SPACES.map((s) => ({ id: s.id, label: s[lang] }))];
+        document.getElementById("spaceChips").innerHTML = chipItems.map((s) => `<button type="button" data-space="${s.id}" class="shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${s.id === activeSpace ? "border-navy bg-navy text-white dark:border-tealbrand dark:bg-tealbrand dark:text-slate-950" : "border-slate-300 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"}">${esc(s.label)}</button>`).join("");
+        document.querySelectorAll("[data-space]").forEach((b) => b.addEventListener("click", () => { activeSpace = b.dataset.space; renderBooking(); }));
+
+        document.getElementById("monthLabel").textContent = `${t.months[viewMonth]} ${viewYear}`;
+        const firstDay = new Date(viewYear, viewMonth, 1).getDay(), daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate(), cells = [];
+        for (let i = 0; i < firstDay; i++) cells.push(`<div></div>`);
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const hasBk = state.bookings.some((b) => b.status !== "cancelled" && datesInRange(b.fromDate, b.toDate).includes(iso) && (activeSpace === "all" || (b.spaces || []).includes(activeSpace)));
+          const isSel = iso === selectedDate;
+          const cls = isSel
+            ? "bg-saffron text-white border-saffron shadow-sm"
+            : hasBk
+              ? "bg-teal-500/15 text-navy border-tealbrand font-extrabold dark:bg-teal-500/20 dark:text-teal-200"
+              : "border-transparent hover:bg-slate-100 dark:hover:bg-slate-800";
+          const cornerDot = hasBk
+            ? `<span class="absolute top-1 right-1 h-1.5 w-1.5 rounded-full ${isSel ? "bg-white" : "bg-tealbrand"}"></span>`
+            : "";
+          cells.push(`<button type="button" data-date="${iso}" class="relative flex h-10 flex-col items-center justify-center rounded-xl border font-bold transition ${cls}"><span>${d}</span>${cornerDot}</button>`);
+        }
+        document.getElementById("calendarGrid").innerHTML = cells.join("");
+        document.querySelectorAll("[data-date]").forEach((b) => b.addEventListener("click", () => { selectedDate = b.dataset.date; renderBooking(); }));
+
+        const dayBookings = state.bookings.filter((b) => datesInRange(b.fromDate, b.toDate).includes(selectedDate) && (activeSpace === "all" || (b.spaces || []).includes(activeSpace)));
+        document.getElementById("selectedDateHeading").textContent = t.bookingHeading + selectedDate;
+        document.getElementById("dayBookingCount").textContent = `${dayBookings.length}`;
+
+        document.getElementById("dayBookingsList").innerHTML = dayBookings.length ? dayBookings.map((b) => {
+          const isCancelled = b.status === "cancelled";
+          const pending = Math.max(0, Number(b.totalAmount || 0) - Number(b.advanceAmount || 0) + Number(b.damageFine || 0));
+          const rangeText = b.fromDate === b.toDate ? b.fromDate : `${b.fromDate} → ${b.toDate}`;
+          return `<div class="rounded-2xl border p-3.5 shadow-sm ${isCancelled ? "border-rose-200 bg-rose-50/50 opacity-75 dark:border-rose-900/50 dark:bg-rose-950/20" : "border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950/60"}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap gap-1">
+                  ${(b.spaces || []).map((sp) => `<span class="rounded-md bg-navy/10 px-2 py-0.5 text-[10px] font-extrabold text-navy dark:bg-teal-950 dark:text-teal-300">${esc(spaceName(sp))}</span>`).join("")}
+                  <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">${esc(b.manager || "manager1")}</span>
+                  ${isCancelled ? `<span class="rounded-md bg-rose-600 px-2 py-0.5 text-[10px] font-extrabold text-white">${esc(t.cancelledBadge)}</span>` : ""}
+                </div>
+                <div class="mt-1.5 text-sm font-extrabold">${esc(b.purpose)}</div>
+              </div>
+              <div class="text-right text-[11px]">
+                <div class="font-extrabold text-leaf">${t.totalLbl}: ${fmtINR(b.totalAmount)}</div>
+                <div class="text-slate-500">${t.advLbl}: ${fmtINR(b.advanceAmount)}</div>
+              </div>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <span>👤 <strong>${esc(b.who)}</strong> (${esc(b.phone)})</span>
+              <span>📅 ${esc(rangeText)}</span>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 text-[11px] dark:border-slate-800">
+              <span>🕒 ${esc(slotName(b.slot))}${!isCancelled ? ` • <strong class="text-amber-700 dark:text-amber-300">${t.pendingLbl}: ${fmtINR(pending)}</strong>` : ""}${Number(b.damageFine || 0) > 0 ? ` • <strong class="text-rose-600">${t.fineLbl}: ${fmtINR(b.damageFine)}</strong>` : ""}</span>
+              ${!isCancelled ? `<div class="flex gap-1.5"><button type="button" data-dmg="${esc(b.id)}" class="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">${esc(t.damageBtn)}</button><button type="button" data-cancel-bk="${esc(b.id)}" class="rounded-lg bg-rose-100 px-2.5 py-1 font-bold text-rose-700">${esc(t.cancelBtn)}</button></div>` : ""}
+            </div>
+          </div>`;
+        }).join("") : `<div class="rounded-2xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-400">${esc(t.noBooking)}</div>`;
+
+        document.querySelectorAll("[data-dmg]").forEach((btn) => btn.addEventListener("click", () => {
+          const bk = state.bookings.find((x) => x.id === btn.dataset.dmg);
+          document.getElementById("dmgBookingId").value = btn.dataset.dmg;
+          fillManagerSelects();
+          document.getElementById("dmgManager").value = bk?.manager || "manager1";
+          document.getElementById("dmgReason").value = "";
+          document.getElementById("dmgAmount").value = "";
+          openModal("damageModal");
+        }));
+        document.querySelectorAll("[data-cancel-bk]").forEach((btn) => btn.addEventListener("click", () => {
+          const bk = state.bookings.find((x) => x.id === btn.dataset.cancelBk);
+          if (!bk) return;
+          bk.status = "cancelled";
+          if (!bk.refunded && Number(bk.advanceAmount || 0) > 0) {
+            bk.refunded = true;
+            state.hisab.unshift({ id: "HS-" + Date.now(), type: "expense", date: selectedDate, manager: bk.manager || "manager1", party: bk.who, title: `${t.refundPrefix} — ${bk.id}`, amount: Number(bk.advanceAmount) });
+          }
+          save(); render();
+        }));
+      }
+
+      function renderHisab() {
+        const t = I18N[lang];
+        const totalIncome = state.hisab.filter((x) => x.type === "income").reduce((s, x) => s + Number(x.amount || 0), 0);
+        const totalExpense = state.hisab.filter((x) => x.type === "expense").reduce((s, x) => s + Number(x.amount || 0), 0);
+        document.getElementById("sumIncome").textContent = fmtINR(totalIncome);
+        document.getElementById("sumExpense").textContent = fmtINR(totalExpense);
+        document.getElementById("sumBalance").textContent = fmtINR(totalIncome - totalExpense);
+
+        const years = Array.from(new Set(["2026", "2025", ...state.hisab.map((x) => String(x.date || "").slice(0, 4)).filter(Boolean)])).sort().reverse();
+        const yearEl = document.getElementById("hisabYear"), prevYear = yearEl.value || "2026";
+        yearEl.innerHTML = years.map((y) => `<option value="${y}">${y}</option>`).join("");
+        yearEl.value = years.includes(prevYear) ? prevYear : years[0];
+
+        const mode = document.getElementById("periodMode").value, typeFilter = document.getElementById("hisabFilter").value;
+        document.getElementById("periodMonthWrap").classList.toggle("hidden", mode !== "monthly");
+        document.getElementById("periodYearWrap").classList.toggle("hidden", mode !== "yearly");
+        document.getElementById("periodRangeWrap").classList.toggle("hidden", mode !== "range");
+
+        const monthVal = document.getElementById("hisabMonth").value, yearVal = yearEl.value, fromVal = document.getElementById("hisabFrom").value, toVal = document.getElementById("hisabTo").value;
+        const rows = state.hisab.filter((x) => {
+          if (typeFilter !== "all" && x.type !== typeFilter) return false;
+          if (activeManagerFilter && (x.manager || "manager1") !== activeManagerFilter) return false;
+          if (mode === "monthly" && monthVal) return String(x.date || "").startsWith(monthVal);
+          if (mode === "yearly" && yearVal) return String(x.date || "").startsWith(yearVal);
+          if (mode === "range" && fromVal && toVal) return x.date >= fromVal && x.date <= toVal;
+          return true;
+        });
+
+        const pInc = rows.filter((x) => x.type === "income").reduce((s, x) => s + Number(x.amount || 0), 0);
+        const pExp = rows.filter((x) => x.type === "expense").reduce((s, x) => s + Number(x.amount || 0), 0);
+        const mgrTag = activeManagerFilter ? ` • ${activeManagerFilter}` : "";
+        document.getElementById("hisabPeriodTotals").textContent = `${t.income}: ${fmtINR(pInc)} • ${t.expense}: ${fmtINR(pExp)}${mgrTag}`;
+        document.getElementById("hisabCountBadge").textContent = `${rows.length}`;
+
+        document.getElementById("hisabList").innerHTML = rows.length ? rows.map((x) => `
+          <div class="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <div><div class="text-xs font-extrabold">${esc(x.title)}</div><div class="text-[11px] text-slate-400">${esc(x.date)} • <span class="font-bold text-slate-600 dark:text-slate-300">${esc(x.manager || "manager1")}</span>${x.party ? ` • ${esc(x.party)}` : ""}</div></div>
+            <div class="text-xs font-extrabold ${x.type === "income" ? "text-leaf" : "text-rose-600"}">${x.type === "income" ? "+" : "-"}${fmtINR(x.amount)}</div>
+          </div>
+        `).join("") : `<div class="rounded-2xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-400">કોઈ રેકોર્ડ મળ્યો નથી.</div>`;
+      }
+
+      function render() {
+        const t = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = `${t.title} — ${t.navBooking} & ${t.navHisab}`;
+        ["appTitle", "badgeText", "appSub", "langBtn", "legendBooked", "legendSelected", "lblIncome", "lblExpense", "lblBalance", "openHisabModalBtn", "fabLabel", "navBookingLabel", "navHisabLabel", "bkModalTitle", "bkSpacesLabel", "bkFromLabel", "bkToLabel", "bkTotalLabel", "bkAdvLabel", "bkSubmitBtn", "dmgModalTitle", "dmgSubmitBtn", "hsModalTitle", "hsSubmitBtn"].forEach((id) => {
+          const keyMap = { appTitle: "title", badgeText: "badge", appSub: "sub", langBtn: "langBtn", legendBooked: "legendBooked", legendSelected: "legendSelected", lblIncome: "income", lblExpense: "expense", lblBalance: "balance", openHisabModalBtn: "addEntryBtn", fabLabel: "fab", navBookingLabel: "navBooking", navHisabLabel: "navHisab", bkModalTitle: "bkModalTitle", bkSpacesLabel: "bkSpacesLabel", bkFromLabel: "bkFromLabel", bkToLabel: "bkToLabel", bkTotalLabel: "bkTotalLabel", bkAdvLabel: "bkAdvLabel", bkSubmitBtn: "bkSubmit", dmgModalTitle: "dmgModalTitle", dmgSubmitBtn: "dmgSubmit", hsModalTitle: "hsModalTitle", hsSubmitBtn: "hsSubmit" };
+          document.getElementById(id).textContent = t[keyMap[id]];
+        });
+
+        document.getElementById("bkWho").placeholder = t.bkWhoPh; document.getElementById("bkPhone").placeholder = t.bkPhonePh;
+        document.getElementById("bkPurpose").placeholder = t.bkPurposePh; document.getElementById("dmgReason").placeholder = t.dmgReasonPh;
+        document.getElementById("dmgAmount").placeholder = t.dmgAmountPh; document.getElementById("hsParty").placeholder = t.hsPartyPh;
+        document.getElementById("hsTitle").placeholder = t.hsTitlePh; document.getElementById("hsAmount").placeholder = t.hsAmountPh;
+
+        const pm = document.getElementById("periodMode"), prevPm = pm.value || "all";
+        pm.innerHTML = `<option value="all">${esc(t.periodAll)}</option><option value="monthly">${esc(t.periodMonthly)}</option><option value="yearly">${esc(t.periodYearly)}</option><option value="range">${esc(t.periodRange)}</option>`;
+        pm.value = prevPm;
+
+        const hf = document.getElementById("hisabFilter"), prevHf = hf.value || "all";
+        hf.innerHTML = `<option value="all">${esc(t.hisabAll)}</option><option value="income">${esc(t.hisabIncome)}</option><option value="expense">${esc(t.hisabExpense)}</option>`;
+        hf.value = prevHf;
+
+        const hsTypeEl = document.getElementById("hsType"), prevHs = hsTypeEl.value || "income";
+        hsTypeEl.innerHTML = `<option value="income">${esc(t.hsIncomeOpt)}</option><option value="expense">${esc(t.hsExpenseOpt)}</option>`;
+        hsTypeEl.value = prevHs;
+
+        document.getElementById("tab-booking").classList.toggle("hidden", activeTab !== "booking");
+        document.getElementById("tab-hisab").classList.toggle("hidden", activeTab !== "hisab");
+        document.getElementById("openBookingModalBtn").classList.toggle("hidden", activeTab !== "booking");
+        document.querySelectorAll("[data-tab]").forEach((btn) => { btn.className = `flex flex-col items-center py-2.5 text-xs ${btn.dataset.tab === activeTab ? "font-extrabold text-navy dark:text-teal-300" : "font-semibold text-slate-400"}`; });
+
+        renderBooking();
+        renderHisab();
+      }
+
+      document.getElementById("silakCardBtn").addEventListener("click", openSilakModal);
+      document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { activeTab = b.dataset.tab; render(); }));
+      document.getElementById("langBtn").addEventListener("click", () => { lang = lang === "gu" ? "en" : "gu"; render(); });
+      document.getElementById("themeBtn").addEventListener("click", () => { const dark = document.documentElement.classList.toggle("dark"); document.getElementById("themeBtn").textContent = dark ? "☀️" : "🌙"; });
+      document.getElementById("prevMonthBtn").addEventListener("click", () => { viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderBooking(); });
+      document.getElementById("nextMonthBtn").addEventListener("click", () => { viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderBooking(); });
+      ["periodMode", "hisabFilter", "hisabMonth", "hisabYear", "hisabFrom", "hisabTo"].forEach((id) => document.getElementById(id).addEventListener("change", renderHisab));
+
+      document.getElementById("openBookingModalBtn").addEventListener("click", () => {
+        const defaultSpace = activeSpace !== "all" ? activeSpace : "ground";
+        document.getElementById("bkSpaceCheckboxes").innerHTML = SPACES.map((s) => `<label class="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-2.5 py-2 dark:border-slate-700"><input type="checkbox" name="bkSpace" value="${s.id}" ${s.id === defaultSpace ? "checked" : ""} class="rounded text-saffron" /><span class="truncate font-semibold">${esc(s[lang])}</span></label>`).join("");
+        document.getElementById("bkSlot").innerHTML = SLOTS.map((s) => `<option value="${s.value}">${esc(s[lang])}</option>`).join("");
+        fillManagerSelects();
+        document.getElementById("bkFromDate").value = selectedDate;
+        document.getElementById("bkToDate").value = selectedDate;
+        openModal("bookingModal");
+      });
+
+      document.getElementById("bookingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = I18N[lang];
+        const spaces = Array.from(document.querySelectorAll('input[name="bkSpace"]:checked')).map((i) => i.value);
+        if (!spaces.length) return alert(t.selectSpaceMsg);
+        const fromDate = document.getElementById("bkFromDate").value, toDate = document.getElementById("bkToDate").value || fromDate;
+        const slot = document.getElementById("bkSlot").value, manager = document.getElementById("bkManager").value, who = document.getElementById("bkWho").value.trim(), phone = document.getElementById("bkPhone").value.trim(), purpose = document.getElementById("bkPurpose").value.trim();
+        const totalAmount = Number(document.getElementById("bkTotal").value || 0), advanceAmount = Number(document.getElementById("bkAdvance").value || 0);
+        for (const dIso of datesInRange(fromDate, toDate)) {
+          const clash = state.bookings.find((b) => overlapsBooking(b, dIso, slot, spaces));
+          if (clash) return alert(`${t.conflictMsg}${dIso} (${clash.who})`);
+        }
+        const bkId = "BK-" + Date.now();
+        state.bookings.push({ id: bkId, spaces, fromDate, toDate, slot, manager, who, phone, purpose, totalAmount, advanceAmount, damageFine: 0, status: "active", refunded: false });
+        if (advanceAmount > 0) state.hisab.unshift({ id: "HS-" + Date.now(), type: "income", date: fromDate, manager, party: who, title: `એડવાન્સ — ${bkId}`, amount: advanceAmount });
+        save(); selectedDate = fromDate; closeModal("bookingModal"); e.target.reset(); render();
+      });
+
+      document.getElementById("damageForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const bk = state.bookings.find((x) => x.id === document.getElementById("dmgBookingId").value);
+        const manager = document.getElementById("dmgManager").value, reason = document.getElementById("dmgReason").value.trim(), amount = Number(document.getElementById("dmgAmount").value || 0);
+        if (!bk || amount <= 0) return;
+        bk.damageFine = Number(bk.damageFine || 0) + amount;
+        state.hisab.unshift({ id: "HS-" + Date.now(), type: "income", date: selectedDate, manager, party: bk.who, title: `દંડ (${bk.id}) — ${reason}`, amount });
+        save(); closeModal("damageModal"); render();
+      });
+
+      document.getElementById("openHisabModalBtn").addEventListener("click", () => { fillManagerSelects(); openModal("hisabModal"); });
+      document.getElementById("hisabForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.hisab.unshift({ id: "HS-" + Date.now(), type: document.getElementById("hsType").value, date: document.getElementById("hsDate").value, manager: document.getElementById("hsManager").value, party: document.getElementById("hsParty").value.trim(), title: document.getElementById("hsTitle").value.trim(), amount: Number(document.getElementById("hsAmount").value || 0) });
+        save(); closeModal("hisabModal"); e.target.reset(); renderHisab();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
